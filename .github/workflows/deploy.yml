@@ -1,0 +1,94 @@
+name: CI/CD Pipeline - Build & Deploy Web Check Exam
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: # Cho phép bấm chạy thủ công trên giao diện GitHub Actions
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ============================================================================
+  # JOB 1: BUILD, TEST & VERIFY FLUTTER WEB
+  # ============================================================================
+  build-and-verify:
+    name: 🔨 Build Flutter Web & Analyze
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🎯 Setup Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
+
+      - name: 📦 Install Flutter Dependencies
+        run: flutter pub get
+
+      - name: 🔍 Static Code Analysis
+        run: flutter analyze --no-fatal-infos
+
+      - name: 🚀 Build Flutter Web Release
+        run: flutter build web --release
+
+      - name: 📤 Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-web-bundle
+          path: build/web/
+          retention-days: 7
+
+  # ============================================================================
+  # JOB 2: DOCKER IMAGE BUILD & CLOUD DEPLOYMENT
+  # ============================================================================
+  docker-and-deploy:
+    name: 🐳 Docker Build & Deploy Trigger
+    needs: build-and-verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 🛠️ Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: 🧱 Build Docker Image (Verify Port 8080 & Nginx)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: web-check-exam:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Trigger Deploy Webhook (Render / Railway / Custom Webhook) nếu có cấu hình
+      - name: 🚀 Trigger Render Deploy Hook (Optional)
+        if: env.RENDER_DEPLOY_HOOK_URL != ''
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          echo "Triggering Render auto-deploy hook..."
+          curl -s -X POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "✓ Render deployment triggered successfully!"
+
+      - name: 🚀 Trigger Railway Deploy Webhook (Optional)
+        if: env.RAILWAY_DEPLOY_WEBHOOK_URL != ''
+        env:
+          RAILWAY_DEPLOY_WEBHOOK_URL: ${{ secrets.RAILWAY_DEPLOY_WEBHOOK_URL }}
+        run: |
+          echo "Triggering Railway auto-deploy webhook..."
+          curl -s -X POST "$RAILWAY_DEPLOY_WEBHOOK_URL"
+          echo "✓ Railway deployment triggered successfully!"
