@@ -166,6 +166,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                         // Active Screen with IndexedStack or Animated Switcher
                         Expanded(
                           child: IndexedStack(
+                            key: ValueKey(service.isDarkMode),
                             index: _currentIndex,
                             children: [
                               DashboardScreen(onNavigateTab: _onNavigate),
