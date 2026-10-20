@@ -195,6 +195,17 @@ class AppSidebar extends StatelessWidget {
                   badge: 'ONLINE',
                   badgeColor: AppColors.mossAccent,
                 ),
+
+                const SizedBox(height: 12),
+                _navGroupLabel(isCollapsed ? '' : 'TRỢ LÝ AI HỌC ĐƯỜNG'),
+                _navItem(
+                  index: 9,
+                  icon: Icons.forum_outlined,
+                  activeIcon: Icons.forum_rounded,
+                  title: 'EduBot AI Học Tập',
+                  badge: '🛡️ CHỈ GD',
+                  badgeColor: AppColors.mossAccent,
+                ),
               ],
             ),
           ),

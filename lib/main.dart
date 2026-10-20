@@ -11,6 +11,7 @@ import 'screens/tuition_screen.dart';
 import 'screens/analytics_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/student_exam_room_screen.dart';
+import 'screens/educational_chat_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,6 +53,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     'Phân Tích Phổ Điểm & Báo Cáo Sư Phạm',
     'Cài Đặt Hệ Thống & Tích Hợp AI Engine',
     'Cổng Học Sinh Làm Bài Thi Online',
+    'EduBot AI • Trợ Lý Giáo Dục & Ôn Thi (Chỉ Kiến Thức Học Đường)',
   ];
 
   final List<String> _pageSubtitles = [
@@ -64,6 +66,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     'Phổ điểm chuẩn Bell Curve, phát hiện câu hỏi bẫy và tối ưu chất lượng',
     'Cấu hình mô hình Gemini Pro Vision, OpenAI, Zalo OA và bảo mật thi',
     'Phòng thi trực tuyến thời gian thực, đồng hồ đếm ngược và nhận kết quả AI tức thì',
+    'Giải bài tập, công thức môn học, định hướng đại học • Khiên an toàn nghiêm cấm chính trị, tôn giáo, giới tính',
   ];
 
   void _onNavigate(int index) {
@@ -143,6 +146,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                           const AnalyticsScreen(),
                           const SettingsScreen(),
                           StudentExamRoomScreen(onBackToTeacherStudio: () => _onNavigate(0)),
+                          const EducationalChatScreen(),
                         ],
                       ),
                     ),
@@ -151,6 +155,31 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
               ),
             ],
           ),
+          floatingActionButton: _currentIndex == 9
+              ? null
+              : FloatingActionButton.extended(
+                  onPressed: () {
+                    EducationalChatScreen.showAsDialog(context);
+                  },
+                  backgroundColor: AppColors.mossAccent,
+                  foregroundColor: AppColors.background,
+                  elevation: 6,
+                  icon: const Icon(Icons.school_rounded, size: 20),
+                  label: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'AI Học Tập',
+                        style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
+                      ),
+                      SizedBox(width: 5),
+                      Text(
+                        '🛡️',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
           // Mobile Bottom Bar if not on desktop
           bottomNavigationBar: isDesktop
               ? null
