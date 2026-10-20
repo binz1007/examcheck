@@ -212,8 +212,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               colors: _isDraggingChatButton
-                                  ? [const Color(0xFF86EFAC), AppColors.mossAccent]
-                                  : [AppColors.mossAccent, const Color(0xFF22C55E)],
+                                  ? [AppColors.cream, AppColors.cyan]
+                                  : [AppColors.cyan, AppColors.teal],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
                             ),

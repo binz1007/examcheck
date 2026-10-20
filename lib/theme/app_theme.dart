@@ -2,62 +2,87 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
-  // Deep Dark Backgrounds
-  static const Color background = Color(0xFF090D0B);
-  static const Color canvas = Color(0xFF0F1513);
-  static const Color card = Color(0xFF141D19);
-  static const Color cardHover = Color(0xFF1A2621);
-  static const Color elevated = Color(0xFF1F2F29);
-  static const Color modal = Color(0xFF111916);
+  // ===========================================================================
+  // 4 MÀU CHỦ ĐẠO TỪ BẢNG MÀU THIẾT KẾ CỦA BẠN:
+  // 1. #007979 (rgb 0, 121, 121)   - Deep Teal / Dark Cyan
+  // 2. #24B1B1 (rgb 36, 177, 177)  - Bright Teal / Cyan Accent
+  // 3. #FFE2AF (rgb 255, 226, 175) - Warm Cream / Sand
+  // 4. #E37434 (rgb 227, 116, 52)  - Terracotta / Coral Orange
+  // ===========================================================================
 
-  // Moss Green Palette (Tone chủ đạo trang trọng)
-  static const Color mossDeep = Color(0xFF1B382B);
-  static const Color mossDark = Color(0xFF234C3A);
-  static const Color mossPrimary = Color(0xFF2E7D56);
-  static const Color mossAccent = Color(0xFF4ADE80);
-  static const Color mossLight = Color(0xFF86EFAC);
-  static const Color mossMint = Color(0xFFA7F3D0);
-  static const Color mossGlow = Color(0x334ADE80);
+  static const Color teal = Color(0xFF007979);         // #007979
+  static const Color cyan = Color(0xFF24B1B1);         // #24B1B1
+  static const Color cream = Color(0xFFFFE2AF);        // #FFE2AF
+  static const Color terracotta = Color(0xFFE37434);   // #E37434
+
+  // Deep Teal Obsidian Backgrounds (Nền đen ánh lục lam sang trọng)
+  static const Color background = Color(0xFF071414);
+  static const Color canvas = Color(0xFF0C1B1B);
+  static const Color card = Color(0xFF102323);
+  static const Color cardHover = Color(0xFF152D2D);
+  static const Color elevated = Color(0xFF1B3838);
+  static const Color modal = Color(0xFF0D1E1E);
+
+  // Teal & Cyan Primary Accents (Ánh xạ tương thích cho toàn bộ màn hình)
+  static const Color mossDeep = Color(0xFF004343);
+  static const Color mossDark = Color(0xFF005A5A);
+  static const Color mossPrimary = Color(0xFF007979);   // #007979
+  static const Color mossAccent = Color(0xFF24B1B1);    // #24B1B1
+  static const Color mossLight = Color(0xFF5ED4D4);
+  static const Color mossMint = Color(0xFFFFE2AF);     // #FFE2AF (Warm Cream)
+  static const Color mossGlow = Color(0x3324B1B1);
 
   // Borders & Dividers
-  static const Color border = Color(0xFF22352D);
-  static const Color borderLight = Color(0xFF2F4A3F);
-  static const Color borderActive = Color(0xFF4ADE80);
+  static const Color border = Color(0xFF193A3A);
+  static const Color borderLight = Color(0xFF224B4B);
+  static const Color borderActive = Color(0xFF24B1B1);
 
-  // Text Colors
-  static const Color textPrimary = Color(0xFFF3F7F5);
-  static const Color textSecondary = Color(0xFF9AA7A1);
-  static const Color textMuted = Color(0xFF6B7B75);
+  // Text Colors (Nền tối chữ sáng với độ tương phản sắc nét)
+  static const Color textPrimary = Color(0xFFF6FAF9);
+  static const Color textSecondary = Color(0xFFA2B7B6);
+  static const Color textMuted = Color(0xFF6E8887);
 
-  // Status Colors
-  static const Color success = Color(0xFF22C55E);
-  static const Color warning = Color(0xFFF59E0B);
+  // Status Colors (Tích hợp Terracotta và Cream)
+  static const Color success = Color(0xFF24B1B1);      // #24B1B1
+  static const Color warning = Color(0xFFE37434);      // #E37434
   static const Color danger = Color(0xFFEF4444);
   static const Color info = Color(0xFF38BDF8);
   static const Color purple = Color(0xFFA855F7);
-  static const Color gold = Color(0xFFFBBF24);
+  static const Color gold = Color(0xFFFFE2AF);         // #FFE2AF
 
-  // Gradients
+  // Gradients mang phong cách Teal & Terracotta đẳng cấp
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF2E7D56), Color(0xFF1B5339)],
+    colors: [Color(0xFF007979), Color(0xFF005858)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient glowGradient = LinearGradient(
-    colors: [Color(0xFF4ADE80), Color(0xFF2E7D56)],
+    colors: [Color(0xFF24B1B1), Color(0xFF007979)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient warmGradient = LinearGradient(
+    colors: [Color(0xFFE37434), Color(0xFFFFE2AF)],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient terracottaGradient = LinearGradient(
+    colors: [Color(0xFFE37434), Color(0xFFEA864C)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient heroGradient = LinearGradient(
-    colors: [Color(0xFF172922), Color(0xFF0B120F)],
+    colors: [Color(0xFF102323), Color(0xFF071414)],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
 
   static const LinearGradient cardGradient = LinearGradient(
-    colors: [Color(0xFF16231E), Color(0xFF111A16)],
+    colors: [Color(0xFF132B2B), Color(0xFF0D1E1E)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -78,7 +103,8 @@ class AppTheme {
       colorScheme: const ColorScheme.dark(
         primary: AppColors.mossAccent,
         onPrimary: AppColors.background,
-        secondary: AppColors.mossLight,
+        secondary: AppColors.cream,
+        tertiary: AppColors.terracotta,
         surface: AppColors.card,
         background: AppColors.background,
         error: AppColors.danger,
@@ -151,14 +177,6 @@ class AppTheme {
           borderRadius: BorderRadius.circular(8),
           side: const BorderSide(color: AppColors.border),
         ),
-      ),
-      tooltipTheme: TooltipThemeData(
-        decoration: BoxDecoration(
-          color: AppColors.elevated,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.border),
-        ),
-        textStyle: const TextStyle(color: AppColors.textPrimary, fontSize: 12),
       ),
     );
   }
