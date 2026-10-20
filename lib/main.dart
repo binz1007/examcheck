@@ -43,6 +43,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int _currentIndex = 0;
   bool _isSidebarCollapsed = false;
 
+  // Draggable Chatbox Button state (Tự do kéo thả dọc theo mép ngoài cùng bên phải)
+  double _chatButtonY = 460.0;
+  double _chatButtonRight = 16.0;
+  bool _isDraggingChatButton = false;
+  bool _hasDraggedChatButton = false;
+
   final List<String> _pageTitles = [
     'Tổng Quan Studio Giảng Dạy',
     'AI Chấm Bài Tự Động (OMR & Tự Luận)',
@@ -107,79 +113,160 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                     isCollapsed: false,
                   ),
                 ),
-          body: Row(
+          body: Stack(
             children: [
-              // Desktop Sidebar
-              if (isDesktop)
-                AppSidebar(
-                  selectedIndex: _currentIndex,
-                  isCollapsed: _isSidebarCollapsed,
-                  onDestinationSelected: _onNavigate,
-                ),
-
-              // Main Application View Area
-              Expanded(
-                child: Column(
-                  children: [
-                    // Top App Header
-                    AppHeader(
-                      title: _pageTitles[_currentIndex],
-                      subtitle: _pageSubtitles[_currentIndex],
-                      onQuickAction: _handleQuickAction,
-                      quickActionLabel: _currentIndex == 1 ? 'Quét Phiếu Mới' : '⚡ Chấm Bài AI',
-                      onNavigateToStudentPortal: () => _onNavigate(8),
-                      onNavigateToTeacherStudio: () => _onNavigate(0),
-                      isStudentPortalActive: _currentIndex == 8,
+              Row(
+                children: [
+                  // Desktop Sidebar
+                  if (isDesktop)
+                    AppSidebar(
+                      selectedIndex: _currentIndex,
+                      isCollapsed: _isSidebarCollapsed,
+                      onDestinationSelected: _onNavigate,
                     ),
 
-                    // Active Screen with IndexedStack or Animated Switcher
-                    Expanded(
-                      child: IndexedStack(
-                        index: _currentIndex,
-                        children: [
-                          DashboardScreen(onNavigateTab: _onNavigate),
-                          const AiGradingScreen(),
-                          AiExamCreatorScreen(onNavigateTab: _onNavigate),
-                          const AttendanceScreen(),
-                          const StudentManagementScreen(),
-                          const TuitionScreen(),
-                          const AnalyticsScreen(),
-                          const SettingsScreen(),
-                          StudentExamRoomScreen(onBackToTeacherStudio: () => _onNavigate(0)),
-                          const EducationalChatScreen(),
-                        ],
-                      ),
+                  // Main Application View Area
+                  Expanded(
+                    child: Column(
+                      children: [
+                        // Top App Header
+                        AppHeader(
+                          title: _pageTitles[_currentIndex],
+                          subtitle: _pageSubtitles[_currentIndex],
+                          onQuickAction: _handleQuickAction,
+                          quickActionLabel: _currentIndex == 1 ? 'Quét Phiếu Mới' : '⚡ Chấm Bài AI',
+                          onNavigateToStudentPortal: () => _onNavigate(8),
+                          onNavigateToTeacherStudio: () => _onNavigate(0),
+                          isStudentPortalActive: _currentIndex == 8,
+                        ),
+
+                        // Active Screen with IndexedStack or Animated Switcher
+                        Expanded(
+                          child: IndexedStack(
+                            index: _currentIndex,
+                            children: [
+                              DashboardScreen(onNavigateTab: _onNavigate),
+                              const AiGradingScreen(),
+                              AiExamCreatorScreen(onNavigateTab: _onNavigate),
+                              const AttendanceScreen(),
+                              const StudentManagementScreen(),
+                              const TuitionScreen(),
+                              const AnalyticsScreen(),
+                              const SettingsScreen(),
+                              StudentExamRoomScreen(onBackToTeacherStudio: () => _onNavigate(0)),
+                              const EducationalChatScreen(),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          floatingActionButton: _currentIndex == 9
-              ? null
-              : FloatingActionButton.extended(
-                  onPressed: () {
-                    EducationalChatScreen.showAsDialog(context);
-                  },
-                  backgroundColor: AppColors.mossAccent,
-                  foregroundColor: AppColors.background,
-                  elevation: 6,
-                  icon: const Icon(Icons.school_rounded, size: 20),
-                  label: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        'AI Học Tập',
-                        style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13),
+
+              // ===============================================================
+              // DRAGGABLE CHATBOX BUTTON ANCHORED AT THE RIGHT EDGE
+              // ===============================================================
+              if (_currentIndex != 9)
+                Positioned(
+                  top: _chatButtonY.clamp(75.0, (constraints.maxHeight - 85.0).clamp(75.0, double.infinity)),
+                  right: _chatButtonRight,
+                  child: GestureDetector(
+                    onPanStart: (details) {
+                      _hasDraggedChatButton = false;
+                      setState(() {
+                        _isDraggingChatButton = true;
+                      });
+                    },
+                    onPanUpdate: (details) {
+                      if (details.delta.distance > 0.8) {
+                        _hasDraggedChatButton = true;
+                      }
+                      setState(() {
+                        _chatButtonY = (_chatButtonY + details.delta.dy).clamp(
+                          75.0,
+                          (constraints.maxHeight - 85.0).clamp(75.0, double.infinity),
+                        );
+                        // Cho phép di chuyển nhẹ theo chiều ngang khi kéo nhưng giữ ở ngoài cùng bên phải
+                        _chatButtonRight = (_chatButtonRight - details.delta.dx).clamp(10.0, 90.0);
+                      });
+                    },
+                    onPanEnd: (details) {
+                      setState(() {
+                        _isDraggingChatButton = false;
+                        // Tự động hít sát lại ngoài cùng bên phải (16px)
+                        _chatButtonRight = 16.0;
+                      });
+                    },
+                    onTap: () {
+                      if (!_hasDraggedChatButton) {
+                        EducationalChatScreen.showAsDialog(context);
+                      }
+                    },
+                    child: AnimatedScale(
+                      scale: _isDraggingChatButton ? 1.08 : 1.0,
+                      duration: const Duration(milliseconds: 150),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: _isDraggingChatButton
+                                ? [const Color(0xFF86EFAC), AppColors.mossAccent]
+                                : [AppColors.mossAccent, const Color(0xFF22C55E)],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(30),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.mossAccent.withOpacity(_isDraggingChatButton ? 0.6 : 0.35),
+                              blurRadius: _isDraggingChatButton ? 20 : 12,
+                              spreadRadius: _isDraggingChatButton ? 3 : 1,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                          border: Border.all(
+                            color: Colors.white.withOpacity(0.4),
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.drag_indicator_rounded,
+                              size: 16,
+                              color: AppColors.background.withOpacity(0.75),
+                            ),
+                            const SizedBox(width: 4),
+                            const Icon(
+                              Icons.school_rounded,
+                              size: 18,
+                              color: AppColors.background,
+                            ),
+                            const SizedBox(width: 6),
+                            const Text(
+                              'AI Học Tập',
+                              style: TextStyle(
+                                color: AppColors.background,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 13,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            const Text(
+                              '🛡️',
+                              style: TextStyle(fontSize: 12),
+                            ),
+                          ],
+                        ),
                       ),
-                      SizedBox(width: 5),
-                      Text(
-                        '🛡️',
-                        style: TextStyle(fontSize: 12),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
+            ],
+          ),
           // Mobile Bottom Bar if not on desktop
           bottomNavigationBar: isDesktop
               ? null
