@@ -132,11 +132,11 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: AppColors.mossAccent),
+          side: BorderSide(color: AppColors.mossAccent),
         ),
         content: Row(
           children: [
-            const Icon(Icons.check_circle, color: AppColors.mossAccent),
+            Icon(Icons.check_circle, color: AppColors.mossAccent),
             const SizedBox(width: 10),
             Text(
               '✓ Nộp bài thành công! AI đã chấm: ${result.score} / 10 điểm.',
@@ -203,7 +203,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.mossAccent),
                       ),
-                      child: const Icon(Icons.school, color: AppColors.textPrimary, size: 28),
+                      child: Icon(Icons.school, color: AppColors.textPrimary, size: 28),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -212,7 +212,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                         children: [
                           Row(
                             children: [
-                              const Text(
+                              Text(
                                 'CỔNG HỌC SINH LÀM BÀI THI',
                                 style: TextStyle(
                                   fontSize: 18,
@@ -229,12 +229,12 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                   borderRadius: BorderRadius.circular(6),
                                   border: Border.all(color: AppColors.mossAccent),
                                 ),
-                                child: const Text('Trực Tuyến', style: TextStyle(color: AppColors.mossAccent, fontSize: 10, fontWeight: FontWeight.bold)),
+                                child: Text('Trực Tuyến', style: TextStyle(color: AppColors.mossAccent, fontSize: 10, fontWeight: FontWeight.bold)),
                               ),
                             ],
                           ),
                           const SizedBox(height: 3),
-                          const Text(
+                          Text(
                             'Điền thông tin học sinh để vào làm bài thi và nhận kết quả tức thì',
                             style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                           ),
@@ -244,7 +244,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                   ],
                 ),
 
-                const Divider(height: 32, color: AppColors.border),
+                Divider(height: 32, color: AppColors.border),
 
                 // Card Tài Khoản Học Sinh (Student Account Badge)
                 Container(
@@ -267,7 +267,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           (service.currentStudent?.name ?? _nameController.text.trim())
                               .split(' ')
                               .last[0],
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.mossLight,
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
@@ -287,7 +287,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                       : (_nameController.text.isNotEmpty
                                           ? _nameController.text
                                           : 'Khách (Chưa đăng nhập)'),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.textPrimary,
@@ -302,7 +302,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                   ),
                                   child: Text(
                                     service.currentStudent?.code ?? _codeController.text,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppColors.mossAccent,
                                       fontSize: 10,
                                       fontWeight: FontWeight.bold,
@@ -316,7 +316,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                               service.currentStudent != null
                                   ? '${service.currentStudent!.className} • ${service.currentStudent!.schoolName}'
                                   : 'Đăng ký tài khoản để tự động lưu kết quả thi & bài tập',
-                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                             ),
                           ],
                         ),
@@ -328,23 +328,23 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                             onPressed: () => _openStudentAuthModal(true),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.mossAccent,
-                              side: const BorderSide(color: AppColors.mossAccent),
+                              side: BorderSide(color: AppColors.mossAccent),
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                             ),
-                            icon: const Icon(Icons.person_add_alt_1, size: 14),
-                            label: const Text('Đăng Ký', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                            icon: Icon(Icons.person_add_alt_1, size: 14),
+                            label: Text('Đăng Ký', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                           ),
                           OutlinedButton.icon(
                             onPressed: () => _openStudentAuthModal(false),
                             style: OutlinedButton.styleFrom(
                               foregroundColor: AppColors.mossLight,
-                              side: const BorderSide(color: AppColors.border),
+                              side: BorderSide(color: AppColors.border),
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                             ),
-                            icon: const Icon(Icons.login, size: 14),
-                            label: const Text('Đổi TK', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                            icon: Icon(Icons.login, size: 14),
+                            label: Text('Đổi TK', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
                           ),
                         ],
                       ),
@@ -364,7 +364,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.assignment, color: AppColors.mossAccent, size: 24),
+                      Icon(Icons.assignment, color: AppColors.mossAccent, size: 24),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -372,14 +372,14 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           children: [
                             Text(
                               exam.title,
-                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
                             const SizedBox(height: 3),
                             Text(
                               '${exam.subject} • ${exam.grade} • ${exam.totalQuestions} câu • Thời gian: ${exam.durationMinutes} phút • ${exam.examCode}',
-                              style: const TextStyle(fontSize: 11.5, color: AppColors.mossLight),
+                              style: TextStyle(fontSize: 11.5, color: AppColors.mossLight),
                             ),
                           ],
                         ),
@@ -391,7 +391,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                 const SizedBox(height: 20),
 
                 // Chọn Bài Thi Khác (Nếu có)
-                const Text('Chọn bài kiểm tra cần làm:', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                Text('Chọn bài kiểm tra cần làm:', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<String>(
                   value: _selectedExamId,
@@ -415,11 +415,11 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                 const SizedBox(height: 16),
 
                 // Họ và tên học sinh
-                const Text('Họ và tên học sinh *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                Text('Họ và tên học sinh *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: _nameController,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText: 'VD: Nguyễn Minh An',
                     prefixIcon: Icon(Icons.person_outline, size: 18, color: AppColors.textMuted),
                   ),
@@ -434,11 +434,11 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Số báo danh / Mã HS *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                          Text('Số báo danh / Mã HS *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                           const SizedBox(height: 6),
                           TextField(
                             controller: _codeController,
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               hintText: 'VD: HS-1201',
                               prefixIcon: Icon(Icons.badge_outlined, size: 18, color: AppColors.textMuted),
                             ),
@@ -451,11 +451,11 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Lớp học *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                          Text('Lớp học *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                           const SizedBox(height: 6),
                           TextField(
                             controller: _classController,
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               hintText: 'VD: Lớp 12A1',
                               prefixIcon: Icon(Icons.class_outlined, size: 18, color: AppColors.textMuted),
                             ),
@@ -469,11 +469,11 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                 const SizedBox(height: 14),
 
                 // Số điện thoại phụ huynh
-                const Text('Số điện thoại phụ huynh (để nhận kết quả qua Zalo) *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                Text('Số điện thoại phụ huynh (để nhận kết quả qua Zalo) *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: _phoneController,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     hintText: '0912 345 678',
                     prefixIcon: Icon(Icons.phone_outlined, size: 18, color: AppColors.textMuted),
                   ),
@@ -506,8 +506,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 15),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     ),
-                    icon: const Icon(Icons.play_arrow, size: 20, color: AppColors.background),
-                    label: const Text(
+                    icon: Icon(Icons.play_arrow, size: 20, color: AppColors.background),
+                    label: Text(
                       '🚀 BẮT ĐẦU LÀM BÀI THI NGAY',
                       style: TextStyle(fontWeight: FontWeight.w900, fontSize: 14),
                     ),
@@ -520,8 +520,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                 Center(
                   child: TextButton.icon(
                     onPressed: widget.onBackToTeacherStudio,
-                    icon: const Icon(Icons.arrow_back, size: 16, color: AppColors.textMuted),
-                    label: const Text(
+                    icon: Icon(Icons.arrow_back, size: 16, color: AppColors.textMuted),
+                    label: Text(
                       'Quay lại Studio Giảng Dạy Của Giáo Viên',
                       style: TextStyle(color: AppColors.textMuted, fontSize: 12.5),
                     ),
@@ -529,7 +529,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                 ),
 
                 const SizedBox(height: 28),
-                const Divider(height: 1, color: AppColors.border),
+                Divider(height: 1, color: AppColors.border),
                 const SizedBox(height: 24),
 
                 // =============================================================
@@ -547,13 +547,13 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: AppColors.mossAccent.withValues(alpha: 0.4)),
                           ),
-                          child: const Icon(Icons.menu_book_rounded, color: AppColors.mossAccent, size: 18),
+                          child: Icon(Icons.menu_book_rounded, color: AppColors.mossAccent, size: 18),
                         ),
                         const SizedBox(width: 10),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
+                            Text(
                               'Bài Tập Về Nhà Giáo Viên Giao',
                               style: TextStyle(
                                 fontSize: 15,
@@ -563,7 +563,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                             ),
                             Text(
                               '${service.assignments.length} bài tập được giao cho ${service.currentStudent?.className ?? 'Lớp 12A1'}',
-                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                             ),
                           ],
                         ),
@@ -578,7 +578,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       ),
                       child: Text(
                         '${service.assignments.where((a) => !a.isCompleted).length} chưa làm',
-                        style: const TextStyle(color: AppColors.gold, fontSize: 11, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: AppColors.gold, fontSize: 11, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -618,7 +618,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                 ),
                                 child: Text(
                                   item.subject,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.mossAccent,
@@ -665,7 +665,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           const SizedBox(height: 8),
                           Text(
                             item.title,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w800,
                               color: AppColors.textPrimary,
@@ -674,7 +674,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           const SizedBox(height: 4),
                           Text(
                             item.description,
-                            style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                            style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
                           ),
                           const SizedBox(height: 12),
                           Row(
@@ -682,7 +682,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                             children: [
                               Text(
                                 '${item.questionCount} câu • Thời gian: ${item.durationMinutes} phút',
-                                style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                                style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                               ),
                               ElevatedButton.icon(
                                 onPressed: () {
@@ -703,7 +703,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: item.isCompleted ? AppColors.canvas : AppColors.mossAccent,
                                   foregroundColor: item.isCompleted ? AppColors.mossLight : AppColors.background,
-                                  side: item.isCompleted ? const BorderSide(color: AppColors.mossAccent) : BorderSide.none,
+                                  side: item.isCompleted ? BorderSide(color: AppColors.mossAccent) : BorderSide.none,
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                                   minimumSize: Size.zero,
@@ -773,7 +773,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           exam.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -784,8 +784,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           foregroundColor: AppColors.background,
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         ),
-                        icon: const Icon(Icons.send_rounded, size: 14),
-                        label: const Text('Nộp Bài', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                        icon: Icon(Icons.send_rounded, size: 14),
+                        label: Text('Nộp Bài', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                       ),
                     ],
                   ),
@@ -861,12 +861,12 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       children: [
                         Text(
                           exam.title,
-                          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           'Thí sinh: ${_nameController.text} (${_codeController.text}) • ${_classController.text}',
-                          style: const TextStyle(fontSize: 12, color: AppColors.mossLight),
+                          style: TextStyle(fontSize: 12, color: AppColors.mossLight),
                         ),
                       ],
                     ),
@@ -968,12 +968,12 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                 ),
                                 child: Text(
                                   'CÂU ${_currentQuestionIndex + 1} / ${exam.questions.length}',
-                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: AppColors.mossAccent),
+                                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: AppColors.mossAccent),
                                 ),
                               ),
                               Text(
                                 '${question.difficulty.label} • ${question.points} điểm',
-                                style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                                style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                               ),
                             ],
                           ),
@@ -983,7 +983,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           // Question Content Text
                           Text(
                             question.content,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
@@ -1064,15 +1064,15 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                 onPressed: _currentQuestionIndex > 0
                                     ? () => setState(() => _currentQuestionIndex--)
                                     : null,
-                                icon: const Icon(Icons.arrow_back, size: 16),
-                                label: const Text('Câu Trước'),
+                                icon: Icon(Icons.arrow_back, size: 16),
+                                label: Text('Câu Trước'),
                               ),
                               if (_currentQuestionIndex < exam.questions.length - 1)
                                 ElevatedButton.icon(
                                   onPressed: () => setState(() => _currentQuestionIndex++),
                                   style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary),
-                                  icon: const Icon(Icons.arrow_forward, size: 16),
-                                  label: const Text('Câu Kế Tiếp'),
+                                  icon: Icon(Icons.arrow_forward, size: 16),
+                                  label: Text('Câu Kế Tiếp'),
                                 )
                               else
                                 ElevatedButton.icon(
@@ -1100,13 +1100,13 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
+                              Text(
                                 'Bảng Câu Hỏi',
                                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                               ),
                               Text(
                                 'Đã làm: ${_selectedAnswers.length}/${exam.questions.length}',
-                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.mossAccent),
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.mossAccent),
                               ),
                             ],
                           ),
@@ -1208,7 +1208,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
       builder: (context) {
         return AlertDialog(
           backgroundColor: AppColors.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: const BorderSide(color: AppColors.border)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: AppColors.border)),
           title: const Text('Xác Nhận Nộp Bài Thi', style: TextStyle(fontWeight: FontWeight.w900)),
           content: Text(
             'Em đã trả lời $answered/$total câu hỏi. Em có chắc chắn muốn nộp bài thi để AI chấm điểm ngay lập tức?',
@@ -1259,7 +1259,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                   ),
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: AppColors.mossAccent.withValues(alpha: 0.6), width: 1.5),
-                  boxShadow: const [BoxShadow(color: AppColors.mossGlow, blurRadius: 24)],
+                  boxShadow: [BoxShadow(color: AppColors.mossGlow, blurRadius: 24)],
                 ),
                 child: Row(
                   children: [
@@ -1268,15 +1268,15 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       decoration: BoxDecoration(
                         gradient: AppColors.primaryGradient,
                         borderRadius: BorderRadius.circular(20),
-                        boxShadow: const [BoxShadow(color: AppColors.mossGlow, blurRadius: 16)],
+                        boxShadow: [BoxShadow(color: AppColors.mossGlow, blurRadius: 16)],
                       ),
                       child: Column(
                         children: [
                           Text(
                             '${sub.score}',
-                            style: const TextStyle(fontSize: 42, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -1),
+                            style: TextStyle(fontSize: 42, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: -1),
                           ),
-                          const Text('ĐIỂM / 10', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.mossLight)),
+                          Text('ĐIỂM / 10', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.mossLight)),
                         ],
                       ),
                     ),
@@ -1287,17 +1287,17 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                         children: [
                           Text(
                             isHigh ? '🎉 KẾT QUẢ XUẤT SẮC!' : '👍 ĐÃ HOÀN THÀNH BÀI THI',
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
+                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Học sinh: ${sub.studentName} (${sub.studentCode}) • ${sub.className}',
-                            style: const TextStyle(fontSize: 13, color: AppColors.mossLight, fontWeight: FontWeight.bold),
+                            style: TextStyle(fontSize: 13, color: AppColors.mossLight, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Đúng ${sub.correctCount}/${sub.totalCount} câu hỏi (${((sub.correctCount / sub.totalCount) * 100).toStringAsFixed(1)}%) • Điểm đã được gửi về Sổ Điểm Giáo Viên',
-                            style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                            style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                           ),
                         ],
                       ),
@@ -1319,8 +1319,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                         });
                       },
                       style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossDark),
-                      icon: const Icon(Icons.replay, size: 16),
-                      label: const Text('Làm Bài Thi Khác'),
+                      icon: Icon(Icons.replay, size: 16),
+                      label: Text('Làm Bài Thi Khác'),
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -1328,8 +1328,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                     child: ElevatedButton.icon(
                       onPressed: widget.onBackToTeacherStudio,
                       style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: Colors.black),
-                      icon: const Icon(Icons.school, size: 16),
-                      label: const Text('Về Studio Giáo Viên (Xem Sổ Điểm)', style: TextStyle(fontWeight: FontWeight.bold)),
+                      icon: Icon(Icons.school, size: 16),
+                      label: Text('Về Studio Giáo Viên (Xem Sổ Điểm)', style: TextStyle(fontWeight: FontWeight.bold)),
                     ),
                   ),
                 ],
@@ -1338,7 +1338,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
               const SizedBox(height: 24),
 
               // Detailed Solutions and Review for Each Question
-              const Text(
+              Text(
                 'Lời Giải Chi Tiết Của AI Cho Từng Câu Hỏi:',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
               ),
@@ -1396,7 +1396,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                         const SizedBox(height: 8),
                         Text(
                           q.content,
-                          style: const TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                          style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
                         ),
                         const SizedBox(height: 8),
                         Container(
@@ -1407,7 +1407,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           ),
                           child: Text(
                             '💡 Lời giải AI: ${q.explanation}',
-                            style: const TextStyle(fontSize: 11.5, color: AppColors.mossLight, fontStyle: FontStyle.italic),
+                            style: TextStyle(fontSize: 11.5, color: AppColors.mossLight, fontStyle: FontStyle.italic),
                           ),
                         ),
                       ],

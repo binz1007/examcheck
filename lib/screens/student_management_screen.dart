@@ -64,7 +64,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                   child: TextField(
                     controller: _searchController,
                     onChanged: (_) => setState(() {}),
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       hintText: 'Tìm kiếm học sinh theo họ tên hoặc mã định danh (HS-xxxx)...',
                       prefixIcon: Icon(Icons.search, size: 20, color: AppColors.textMuted),
                     ),
@@ -113,7 +113,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                             children: [
                               Text(
                                 'Danh Sách Học Sinh (${filtered.length})',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.textPrimary,
@@ -121,7 +121,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                               ),
                               Text(
                                 service.selectedClass,
-                                style: const TextStyle(fontSize: 12.5, color: AppColors.mossAccent, fontWeight: FontWeight.bold),
+                                style: TextStyle(fontSize: 12.5, color: AppColors.mossAccent, fontWeight: FontWeight.bold),
                               ),
                             ],
                           ),
@@ -130,7 +130,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: filtered.length,
-                            separatorBuilder: (_, __) => const Divider(color: AppColors.border, height: 16),
+                            separatorBuilder: (_, __) => Divider(color: AppColors.border, height: 16),
                             itemBuilder: (context, index) {
                               final student = filtered[index];
                               final isSelected = _selectedStudent?.id == student.id;
@@ -154,7 +154,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                                         backgroundColor: AppColors.mossDark,
                                         child: Text(
                                           student.name.split(' ').last[0],
-                                          style: const TextStyle(color: AppColors.mossLight, fontWeight: FontWeight.bold),
+                                          style: TextStyle(color: AppColors.mossLight, fontWeight: FontWeight.bold),
                                         ),
                                       ),
                                       const SizedBox(width: 12),
@@ -164,11 +164,11 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                                           children: [
                                             Text(
                                               student.name,
-                                              style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                                              style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
                                             ),
                                             Text(
                                               '${student.code} • Phụ huynh: ${student.parentPhone}',
-                                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                                             ),
                                           ],
                                         ),
@@ -178,11 +178,11 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                                         children: [
                                           Text(
                                             'GPA: ${student.gpa}',
-                                            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: AppColors.mossAccent),
+                                            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w900, color: AppColors.mossAccent),
                                           ),
                                           Text(
                                             'Chuyên cần: ${student.attendanceRate.toInt()}%',
-                                            style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                            style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                                           ),
                                         ],
                                       ),
@@ -235,7 +235,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                 backgroundColor: AppColors.mossDeep,
                 child: Text(
                   s.name.split(' ').last[0],
-                  style: const TextStyle(fontSize: 20, color: AppColors.mossAccent, fontWeight: FontWeight.w900),
+                  style: TextStyle(fontSize: 20, color: AppColors.mossAccent, fontWeight: FontWeight.w900),
                 ),
               ),
               const SizedBox(width: 14),
@@ -245,11 +245,11 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                   children: [
                     Text(
                       s.name,
-                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
                     ),
                     Text(
                       '${s.code} • ${s.className}',
-                      style: const TextStyle(fontSize: 12, color: AppColors.mossLight),
+                      style: TextStyle(fontSize: 12, color: AppColors.mossLight),
                     ),
                   ],
                 ),
@@ -261,12 +261,12 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                   borderRadius: BorderRadius.circular(6),
                   border: Border.all(color: AppColors.mossAccent),
                 ),
-                child: const Text('Học Sinh Giỏi', style: TextStyle(fontSize: 10.5, color: AppColors.mossAccent, fontWeight: FontWeight.bold)),
+                child: Text('Học Sinh Giỏi', style: TextStyle(fontSize: 10.5, color: AppColors.mossAccent, fontWeight: FontWeight.bold)),
               ),
             ],
           ),
 
-          const Divider(height: 24, color: AppColors.border),
+          Divider(height: 24, color: AppColors.border),
 
           _dossierRow('Phụ huynh giám hộ:', s.parentName),
           _dossierRow('Số điện thoại liên lạc:', s.parentPhone),
@@ -283,7 +283,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
@@ -328,8 +328,8 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
-          Text(val, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+          Text(label, style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+          Text(val, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         ],
       ),
     );
@@ -341,8 +341,8 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
       builder: (context) {
         return AlertDialog(
           backgroundColor: AppColors.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: const BorderSide(color: AppColors.border)),
-          title: const Text('Thêm Học Sinh Mới', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.textPrimary)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: AppColors.border)),
+          title: Text('Thêm Học Sinh Mới', style: TextStyle(fontWeight: FontWeight.w900, color: AppColors.textPrimary)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

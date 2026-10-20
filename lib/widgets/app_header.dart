@@ -34,7 +34,7 @@ class AppHeader extends StatelessWidget {
     if (isMobile) {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.background,
           border: Border(bottom: BorderSide(color: AppColors.border, width: 1.2)),
         ),
@@ -44,7 +44,7 @@ class AppHeader extends StatelessWidget {
             children: [
               // Drawer Menu Hamburger Button
               IconButton(
-                icon: const Icon(Icons.menu_rounded, color: AppColors.mossAccent, size: 24),
+                icon: Icon(Icons.menu_rounded, color: AppColors.mossAccent, size: 24),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 tooltip: 'Mở danh mục chức năng',
@@ -64,7 +64,7 @@ class AppHeader extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textPrimary,
@@ -74,7 +74,7 @@ class AppHeader extends StatelessWidget {
                       isStudentPortalActive ? '🎓 Phòng Thi Trực Tuyến' : '👨‍🏫 ${service.selectedClass} · Studio',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 11, color: AppColors.mossLight, fontWeight: FontWeight.w600),
+                      style: TextStyle(fontSize: 11, color: AppColors.mossLight, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -85,22 +85,35 @@ class AppHeader extends StatelessWidget {
               // Student / Teacher Portal Switch Button
               if (isStudentPortalActive)
                 IconButton(
-                  icon: const Icon(Icons.dashboard_rounded, color: AppColors.mossAccent, size: 22),
+                  icon: Icon(Icons.dashboard_rounded, color: AppColors.mossAccent, size: 22),
                   tooltip: 'Về Studio Giáo Viên',
                   onPressed: onNavigateToTeacherStudio,
                 )
               else
                 IconButton(
-                  icon: const Icon(Icons.school_rounded, color: AppColors.mossAccent, size: 22),
+                  icon: Icon(Icons.school_rounded, color: AppColors.mossAccent, size: 22),
                   tooltip: 'Cổng Học Sinh Vào Thi',
                   onPressed: onNavigateToStudentPortal,
                 ),
 
               // Auth / Register Icon Button
               IconButton(
-                icon: const Icon(Icons.account_circle_outlined, color: AppColors.mossLight, size: 24),
+                icon: Icon(Icons.account_circle_outlined, color: AppColors.mossLight, size: 24),
                 tooltip: 'Đăng ký / Đăng nhập tài khoản',
                 onPressed: () => _openTeacherAuthModal(context, true),
+              ),
+
+              // Theme Toggle Button (Sáng / Tối)
+              IconButton(
+                icon: Icon(
+                  service.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  color: service.isDarkMode ? AppColors.cream : AppColors.teal,
+                  size: 22,
+                ),
+                tooltip: service.isDarkMode ? 'Chuyển sang Giao diện Sáng tươi tắn' : 'Chuyển sang Giao diện Tối',
+                onPressed: () {
+                  service.toggleTheme();
+                },
               ),
             ],
           ),
@@ -110,7 +123,7 @@ class AppHeader extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.background,
         border: Border(bottom: BorderSide(color: AppColors.border, width: 1.2)),
       ),
@@ -129,7 +142,7 @@ class AppHeader extends StatelessWidget {
                         title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                           color: AppColors.textPrimary,
@@ -162,7 +175,7 @@ class AppHeader extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 5),
-                          const Text(
+                          Text(
                             'AI Vision 2.5',
                             style: TextStyle(
                               color: AppColors.mossLight,
@@ -180,7 +193,7 @@ class AppHeader extends StatelessWidget {
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textMuted,
                   ),
@@ -212,7 +225,7 @@ class AppHeader extends StatelessWidget {
                     color: AppColors.mossDeep,
                     borderRadius: BorderRadius.circular(6),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.school_rounded,
                     size: 13,
                     color: AppColors.mossLight,
@@ -233,7 +246,7 @@ class AppHeader extends StatelessWidget {
                         size: 16,
                       ),
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
@@ -255,7 +268,7 @@ class AppHeader extends StatelessWidget {
                             ),
                             if (isCurrent) ...[
                               const SizedBox(width: 8),
-                              const Icon(Icons.check, size: 14, color: AppColors.mossAccent),
+                              Icon(Icons.check, size: 14, color: AppColors.mossAccent),
                             ],
                           ],
                         ),
@@ -283,12 +296,12 @@ class AppHeader extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.mossDeep,
                   foregroundColor: AppColors.mossLight,
-                  side: const BorderSide(color: AppColors.mossAccent),
+                  side: BorderSide(color: AppColors.mossAccent),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                icon: const Icon(Icons.dashboard_rounded, size: 15, color: AppColors.mossAccent),
-                label: const Text(
+                icon: Icon(Icons.dashboard_rounded, size: 15, color: AppColors.mossAccent),
+                label: Text(
                   '🏫 Studio Giáo Viên',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
                 ),
@@ -301,12 +314,12 @@ class AppHeader extends StatelessWidget {
                 onPressed: onNavigateToStudentPortal,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.mossLight,
-                  side: const BorderSide(color: AppColors.mossPrimary, width: 1.1),
+                  side: BorderSide(color: AppColors.mossPrimary, width: 1.1),
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                icon: const Icon(Icons.school_rounded, size: 15, color: AppColors.mossAccent),
-                label: const Text(
+                icon: Icon(Icons.school_rounded, size: 15, color: AppColors.mossAccent),
+                label: Text(
                   '🎓 Cổng Học Sinh Vào Thi',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
                 ),
@@ -326,9 +339,37 @@ class AppHeader extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              icon: const Icon(Icons.person_add_alt_1, size: 15, color: AppColors.mossAccent),
-              label: const Text(
+              icon: Icon(Icons.person_add_alt_1, size: 15, color: AppColors.mossAccent),
+              label: Text(
                 'Đăng Ký / Đăng Nhập',
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+              ),
+            ),
+          ),
+
+          const SizedBox(width: 10),
+
+          // Theme Toggle Button (Giao diện Sáng ☀️ / Tối 🌙)
+          SizedBox(
+            height: 38,
+            child: OutlinedButton.icon(
+              onPressed: () {
+                service.toggleTheme();
+              },
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.textPrimary,
+                backgroundColor: AppColors.cardHover,
+                side: BorderSide(color: AppColors.border),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              icon: Icon(
+                service.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                size: 16,
+                color: service.isDarkMode ? AppColors.cream : AppColors.teal,
+              ),
+              label: Text(
+                service.isDarkMode ? '☀️ Giao Diện Sáng' : '🌙 Giao Diện Tối',
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
               ),
             ),
@@ -354,7 +395,7 @@ class AppHeader extends StatelessWidget {
               icon: Icon(quickActionIcon, size: 16, color: AppColors.background),
               label: Text(
                 quickActionLabel,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 13,
                   color: AppColors.background,

@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart';
 import '../models/all_models.dart';
+import '../theme/app_theme.dart';
 
 class DataService extends ChangeNotifier {
   // Singleton pattern for easy global state access
@@ -11,6 +12,15 @@ class DataService extends ChangeNotifier {
   }
 
   // ----------------- STATE -----------------
+  // Theme state: false = Sáng (Tươi tắn, sáng sủa, rực rỡ), true = Tối
+  bool isDarkMode = false;
+
+  void toggleTheme() {
+    isDarkMode = !isDarkMode;
+    AppColors.isDark = isDarkMode;
+    notifyListeners();
+  }
+
   List<ExamPaper> exams = [];
   List<OmrGradingResult> omrResults = [];
   List<EssayGradingResult> essayResults = [];

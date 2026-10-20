@@ -39,7 +39,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(Icons.tune, color: AppColors.mossAccent, size: 24),
                 SizedBox(width: 12),
@@ -80,7 +80,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   '1. AI Vision Model (Bộ Xử Lý Thị Giác Chấm Thi)',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                 ),
@@ -101,7 +101,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 TextField(
                   controller: _apiKeyController,
                   obscureText: true,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'API Secret Key',
                     suffixIcon: Icon(Icons.visibility_off, color: AppColors.textMuted, size: 18),
                   ),
@@ -123,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   '2. Tích Hợp Zalo OA & Sổ Liên Lạc Phụ Huynh',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                 ),
@@ -137,31 +137,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   value: _enableAutoZalo,
                   activeColor: AppColors.mossAccent,
-                  title: const Text('Tự động gửi thông báo điểm & điểm danh cho phụ huynh qua Zalo',
+                  title: Text('Tự động gửi thông báo điểm & điểm danh cho phụ huynh qua Zalo',
                       style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: const Text('Gửi tức thì khi giáo viên lưu điểm danh hoặc khóa sổ điểm',
+                  subtitle: Text('Gửi tức thì khi giáo viên lưu điểm danh hoặc khóa sổ điểm',
                       style: TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
                   onChanged: (v) => setState(() => _enableAutoZalo = v),
                 ),
-                const Divider(height: 20, color: AppColors.border),
+                Divider(height: 20, color: AppColors.border),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   value: _enableAntiCheating,
                   activeColor: AppColors.mossAccent,
-                  title: const Text('Giám sát chống gian lận trong các bài thi online',
+                  title: Text('Giám sát chống gian lận trong các bài thi online',
                       style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: const Text('Ghi log mỗi khi học sinh chuyển tab hoặc thoát toàn màn hình',
+                  subtitle: Text('Ghi log mỗi khi học sinh chuyển tab hoặc thoát toàn màn hình',
                       style: TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
                   onChanged: (v) => setState(() => _enableAntiCheating = v),
                 ),
-                const Divider(height: 20, color: AppColors.border),
+                Divider(height: 20, color: AppColors.border),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   value: _enableOcrHandwriting,
                   activeColor: AppColors.mossAccent,
-                  title: const Text('Kích hoạt nhận diện chữ viết tay tiếng Việt tự luận (OCR V-Handwriting)',
+                  title: Text('Kích hoạt nhận diện chữ viết tay tiếng Việt tự luận (OCR V-Handwriting)',
                       style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600)),
-                  subtitle: const Text('Tự động trích xuất nội dung bài làm văn và đối chiếu barem điểm',
+                  subtitle: Text('Tự động trích xuất nội dung bài làm văn và đối chiếu barem điểm',
                       style: TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
                   onChanged: (v) => setState(() => _enableOcrHandwriting = v),
                 ),

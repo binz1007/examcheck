@@ -28,7 +28,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
               borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(Icons.insights, color: AppColors.mossAccent, size: 24),
                 SizedBox(width: 12),
@@ -79,7 +79,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Row(
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
@@ -117,7 +117,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                             padding: const EdgeInsets.only(top: 8),
                                             child: Text(
                                               labels[idx],
-                                              style: const TextStyle(fontSize: 11, color: AppColors.textMuted, fontWeight: FontWeight.bold),
+                                              style: TextStyle(fontSize: 11, color: AppColors.textMuted, fontWeight: FontWeight.bold),
                                             ),
                                           );
                                         }
@@ -131,7 +131,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                       interval: 2,
                                       getTitlesWidget: (v, m) => Text(
                                         '${v.toInt()}',
-                                        style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                        style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                                       ),
                                     ),
                                   ),
@@ -175,7 +175,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Mức Độ Nắm Vững Theo Chuyên Đề',
                             style: TextStyle(
                               fontSize: 15,
@@ -211,7 +211,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
                     Icon(Icons.warning_amber_rounded, color: AppColors.warning, size: 22),
                     SizedBox(width: 8),
@@ -268,7 +268,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(topic, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
+              Text(topic, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
               Text('${(pct * 100).toInt()}%', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: color)),
             ],
           ),
@@ -304,16 +304,16 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   color: AppColors.warning.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(q, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warning)),
+                child: Text(q, style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warning)),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(detail, style: const TextStyle(fontSize: 12, color: AppColors.textPrimary, height: 1.4)),
+                child: Text(detail, style: TextStyle(fontSize: 12, color: AppColors.textPrimary, height: 1.4)),
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Text('💡 $advice', style: const TextStyle(fontSize: 11.5, color: AppColors.mossLight, fontStyle: FontStyle.italic)),
+          Text('💡 $advice', style: TextStyle(fontSize: 11.5, color: AppColors.mossLight, fontStyle: FontStyle.italic)),
         ],
       ),
     );

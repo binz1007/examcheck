@@ -186,21 +186,21 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.card,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.delete_outline, color: AppColors.mossAccent),
             SizedBox(width: 8),
             Text('Làm mới cuộc trò chuyện?', style: TextStyle(color: AppColors.textPrimary, fontSize: 16)),
           ],
         ),
-        content: const Text(
+        content: Text(
           'Toàn bộ lịch sử trao đổi hiện tại sẽ được xóa và đặt lại về trạng thái ban đầu.',
           style: TextStyle(color: AppColors.textMuted, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Hủy', style: TextStyle(color: AppColors.textMuted)),
+            child: Text('Hủy', style: TextStyle(color: AppColors.textMuted)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -223,15 +223,15 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: const BorderSide(color: AppColors.mossAccent)),
-        title: const Row(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: AppColors.mossAccent)),
+        title: Row(
           children: [
             Icon(Icons.security_rounded, color: AppColors.mossAccent, size: 24),
             SizedBox(width: 10),
             Text('Chính Sách Khiên An Toàn Giáo Dục', style: TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w800)),
           ],
         ),
-        content: const Column(
+        content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -326,7 +326,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
   Widget _buildHeader(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.canvas,
         border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
@@ -337,7 +337,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
             decoration: BoxDecoration(
               gradient: AppColors.primaryGradient,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: const [
+              boxShadow: [
                 BoxShadow(
                   color: AppColors.mossGlow,
                   blurRadius: 10,
@@ -345,7 +345,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                 ),
               ],
             ),
-            child: const Icon(Icons.school_rounded, color: AppColors.textPrimary, size: 20),
+            child: Icon(Icons.school_rounded, color: AppColors.textPrimary, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -354,7 +354,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
               children: [
                 Row(
                   children: [
-                    const Text(
+                    Text(
                       'EduBot AI • Trợ Lý Giáo Dục',
                       style: TextStyle(
                         fontSize: 15,
@@ -389,7 +389,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                   ],
                 ),
                 const SizedBox(height: 2),
-                const Text(
+                Text(
                   'Giải bài tập • Phương pháp ôn thi • Nghiêm cấm chính trị & tôn giáo',
                   style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                   overflow: TextOverflow.ellipsis,
@@ -399,18 +399,18 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
           ),
           IconButton(
             onPressed: _showSafetyPolicyModal,
-            icon: const Icon(Icons.shield_outlined, color: AppColors.mossAccent, size: 20),
+            icon: Icon(Icons.shield_outlined, color: AppColors.mossAccent, size: 20),
             tooltip: 'Xem quy chuẩn an toàn',
           ),
           IconButton(
             onPressed: _clearChatHistory,
-            icon: const Icon(Icons.refresh_rounded, color: AppColors.textMuted, size: 20),
+            icon: Icon(Icons.refresh_rounded, color: AppColors.textMuted, size: 20),
             tooltip: 'Làm mới cuộc trò chuyện',
           ),
           if (widget.isStandaloneDialog)
             IconButton(
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.close_rounded, color: AppColors.textMuted, size: 20),
+              icon: Icon(Icons.close_rounded, color: AppColors.textMuted, size: 20),
               tooltip: 'Đóng',
             ),
         ],
@@ -424,7 +424,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.mossDeep.withOpacity(0.4),
-        border: const Border(bottom: BorderSide(color: AppColors.border)),
+        border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
       child: const Row(
         children: [
@@ -519,7 +519,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                             color: const Color(0xFFEF4444),
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text(
+                          child: Text(
                             '🛡️ CẢNH BÁO BẢO MẬT HỌC ĐƯỜNG',
                             style: TextStyle(
                               fontSize: 10,
@@ -567,7 +567,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                               ),
                             );
                           },
-                          child: const Icon(Icons.copy_rounded, size: 12, color: AppColors.textMuted),
+                          child: Icon(Icons.copy_rounded, size: 12, color: AppColors.textMuted),
                         ),
                       ],
                     ],
@@ -584,7 +584,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                 color: AppColors.mossAccent,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.person_rounded, color: AppColors.background, size: 16),
+              child: Icon(Icons.person_rounded, color: AppColors.background, size: 16),
             ),
           ],
         ],
@@ -599,11 +599,11 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
         children: [
           Container(
             padding: const EdgeInsets.all(6),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.mossDeep,
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.school_rounded, color: AppColors.mossAccent, size: 14),
+            child: Icon(Icons.school_rounded, color: AppColors.mossAccent, size: 14),
           ),
           const SizedBox(width: 10),
           Container(
@@ -613,7 +613,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 SizedBox(
@@ -673,7 +673,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
   Widget _buildInputBar() {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.canvas,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -692,10 +692,10 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                     controller: _inputController,
                     focusNode: _inputFocusNode,
                     onSubmitted: (_) => _sendMessage(),
-                    style: const TextStyle(fontSize: 13.5, color: AppColors.textPrimary),
+                    style: TextStyle(fontSize: 13.5, color: AppColors.textPrimary),
                     maxLines: 2,
                     minLines: 1,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       hintText: 'Đặt câu hỏi về bài tập, ôn thi, công thức (Toán, Lý, Hóa, Văn, Anh)...',
                       hintStyle: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
                       border: InputBorder.none,
@@ -709,7 +709,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                 decoration: BoxDecoration(
                   gradient: AppColors.primaryGradient,
                   borderRadius: BorderRadius.circular(14),
-                  boxShadow: const [
+                  boxShadow: [
                     BoxShadow(
                       color: AppColors.mossGlow,
                       blurRadius: 10,
@@ -719,14 +719,14 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                 ),
                 child: IconButton(
                   onPressed: _isLoading ? null : () => _sendMessage(),
-                  icon: const Icon(Icons.send_rounded, color: AppColors.textPrimary, size: 20),
+                  icon: Icon(Icons.send_rounded, color: AppColors.textPrimary, size: 20),
                   tooltip: 'Gửi câu hỏi',
                 ),
               ),
             ],
           ),
           const SizedBox(height: 6),
-          const Text(
+          Text(
             '🛡️ EduBot AI tuân thủ nghiêm ngặt chuẩn mực giáo dục. Nghiêm cấm chính trị, tôn giáo, giới tính & các vấn đề xã hội.',
             style: TextStyle(fontSize: 10.5, color: AppColors.textMuted),
             textAlign: TextAlign.center,
@@ -760,7 +760,7 @@ class _PolicyBullet extends StatelessWidget {
         Expanded(
           child: RichText(
             text: TextSpan(
-              style: const TextStyle(fontSize: 12, color: AppColors.textPrimary, height: 1.3),
+              style: TextStyle(fontSize: 12, color: AppColors.textPrimary, height: 1.3),
               children: [
                 TextSpan(
                   text: '$title: ',

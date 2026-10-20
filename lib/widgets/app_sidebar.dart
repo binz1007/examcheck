@@ -19,7 +19,7 @@ class AppSidebar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: isCollapsed ? 76 : 260,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.canvas,
         border: Border(right: BorderSide(color: AppColors.border, width: 1.2)),
       ),
@@ -41,7 +41,7 @@ class AppSidebar extends StatelessWidget {
                   decoration: BoxDecoration(
                     gradient: AppColors.primaryGradient,
                     borderRadius: BorderRadius.circular(12),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(
                         color: AppColors.mossGlow,
                         blurRadius: 16,
@@ -50,7 +50,7 @@ class AppSidebar extends StatelessWidget {
                     ],
                     border: Border.all(color: AppColors.mossAccent, width: 1.2),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.auto_awesome,
                       color: AppColors.textPrimary,
@@ -66,7 +66,7 @@ class AppSidebar extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            const Text(
+                            Text(
                               'EXAMCHECK',
                               style: TextStyle(
                                 fontSize: 16,
@@ -88,7 +88,7 @@ class AppSidebar extends StatelessWidget {
                                   color: AppColors.mossAccent.withOpacity(0.4),
                                 ),
                               ),
-                              child: const Text(
+                              child: Text(
                                 'AI',
                                 style: TextStyle(
                                   color: AppColors.mossAccent,
@@ -100,7 +100,7 @@ class AppSidebar extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 2),
-                        const Text(
+                        Text(
                           'Hệ Thống Chấm Bài & Quản Lý',
                           style: TextStyle(
                             fontSize: 10.5,
@@ -117,7 +117,7 @@ class AppSidebar extends StatelessWidget {
             ),
           ),
 
-          const Divider(height: 1, color: AppColors.border),
+          Divider(height: 1, color: AppColors.border),
           const SizedBox(height: 12),
 
           // Navigation Links
@@ -229,7 +229,7 @@ class AppSidebar extends StatelessWidget {
                     backgroundColor: AppColors.mossDeep,
                     child: Text(
                       (DataService().currentTeacher?.name ?? 'GV').split(' ').last[0],
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.mossLight,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
@@ -245,7 +245,7 @@ class AppSidebar extends StatelessWidget {
                         children: [
                           Text(
                             DataService().currentTeacher?.name ?? 'Tài Khoản Giáo Viên',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textPrimary,
@@ -254,7 +254,7 @@ class AppSidebar extends StatelessWidget {
                           ),
                           Text(
                             '${DataService().currentTeacher?.subject ?? 'Môn học'} • ${DataService().currentTeacher?.schoolName ?? 'Trường'}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10.5,
                               color: AppColors.mossAccent,
                               fontWeight: FontWeight.w600,
@@ -264,7 +264,7 @@ class AppSidebar extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       Icons.settings_outlined,
                       color: AppColors.textMuted,
                       size: 16,
@@ -290,7 +290,7 @@ class AppSidebar extends StatelessWidget {
           backgroundColor: AppColors.card,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: AppColors.border),
+            side: BorderSide(color: AppColors.border),
           ),
           content: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
@@ -300,7 +300,7 @@ class AppSidebar extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Hồ Sơ Giáo Viên',
                       style: TextStyle(
                         fontSize: 16,
@@ -310,7 +310,7 @@ class AppSidebar extends StatelessWidget {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close, size: 18),
+                      icon: Icon(Icons.close, size: 18),
                     ),
                   ],
                 ),
@@ -320,7 +320,7 @@ class AppSidebar extends StatelessWidget {
                   backgroundColor: AppColors.mossDeep,
                   child: Text(
                     (teacher?.name ?? 'GV').split(' ').last[0],
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       color: AppColors.mossAccent,
                       fontWeight: FontWeight.w900,
@@ -330,7 +330,7 @@ class AppSidebar extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   teacher?.name ?? 'Chưa đăng nhập',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textPrimary,
@@ -339,7 +339,7 @@ class AppSidebar extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   teacher?.email ?? '',
-                  style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
+                  style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
                 const SizedBox(height: 14),
                 Container(
@@ -425,8 +425,8 @@ class AppSidebar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
-          Text(value, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+          Text(label, style: TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
+          Text(value, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
         ],
       ),
     );
@@ -438,7 +438,7 @@ class AppSidebar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
       child: Text(
         label,
-        style: const TextStyle(
+        style: TextStyle(
           color: AppColors.textMuted,
           fontSize: 10.5,
           fontWeight: FontWeight.w800,

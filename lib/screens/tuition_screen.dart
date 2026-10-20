@@ -69,7 +69,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
               backgroundColor: AppColors.card,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(22),
-                side: const BorderSide(color: AppColors.borderLight, width: 1.5),
+                side: BorderSide(color: AppColors.borderLight, width: 1.5),
               ),
               title: Row(
                 children: [
@@ -80,10 +80,10 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: AppColors.mossAccent),
                     ),
-                    child: const Icon(Icons.account_balance, color: AppColors.mossAccent, size: 20),
+                    child: Icon(Icons.account_balance, color: AppColors.mossAccent, size: 20),
                   ),
                   const SizedBox(width: 10),
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'Cài Đặt Tài Khoản Ngân Hàng Nhận Tiền',
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
@@ -91,7 +91,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close, size: 20),
+                    icon: Icon(Icons.close, size: 20),
                   ),
                 ],
               ),
@@ -102,14 +102,14 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Nhập thông tin tài khoản ngân hàng của Thầy/Cô để tự động sinh mã VietQR chuẩn Napas247 khi phụ huynh quét thanh toán học phí:',
                         style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary, height: 1.4),
                       ),
                       const SizedBox(height: 16),
 
                       // Chọn Ngân Hàng
-                      const Text('Ngân hàng thụ hưởng *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Ngân hàng thụ hưởng *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<String>(
                         value: selectedBankName,
@@ -118,7 +118,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                         items: _banksList.keys.map((bName) {
                           return DropdownMenuItem(
                             value: bName,
-                            child: Text(bName, style: const TextStyle(fontSize: 13, color: AppColors.textPrimary)),
+                            child: Text(bName, style: TextStyle(fontSize: 13, color: AppColors.textPrimary)),
                           );
                         }).toList(),
                         onChanged: (newBank) {
@@ -133,12 +133,12 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       const SizedBox(height: 14),
 
                       // Số Tài Khoản
-                      const Text('Số tài khoản ngân hàng của bạn *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Số tài khoản ngân hàng của bạn *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: accountController,
                         keyboardType: TextInputType.number,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: 'Nhập số tài khoản ngân hàng của bạn (VD: 0912345678, 1903...)',
                           prefixIcon: Icon(Icons.numbers, size: 18, color: AppColors.textMuted),
                         ),
@@ -146,12 +146,12 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       const SizedBox(height: 14),
 
                       // Tên Chủ Tài Khoản
-                      const Text('Tên chủ tài khoản (In hoa không dấu) *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Tên chủ tài khoản (In hoa không dấu) *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: holderController,
                         textCapitalization: TextCapitalization.characters,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: 'VD: NGUYEN VAN A hoặc TRAN THI B',
                           prefixIcon: Icon(Icons.person_outline, size: 18, color: AppColors.textMuted),
                         ),
@@ -159,11 +159,11 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       const SizedBox(height: 14),
 
                       // Cú Pháp Chuyển Khoản
-                      const Text('Cú pháp tin nhắn chuyển khoản', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Cú pháp tin nhắn chuyển khoản', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: syntaxController,
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: 'VD: HP hoặc HOCPHI',
                           prefixIcon: Icon(Icons.comment_outlined, size: 18, color: AppColors.textMuted),
                         ),
@@ -171,7 +171,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       const SizedBox(height: 8),
                       Text(
                         '💡 Nội dung chuyển khoản mẫu: "${syntaxController.text.trim()} [TÊN HỌC SINH]"',
-                        style: const TextStyle(fontSize: 11, color: AppColors.mossLight, fontStyle: FontStyle.italic),
+                        style: TextStyle(fontSize: 11, color: AppColors.mossLight, fontStyle: FontStyle.italic),
                       ),
                     ],
                   ),
@@ -245,7 +245,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
           backgroundColor: AppColors.card,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(22),
-            side: const BorderSide(color: AppColors.borderLight, width: 1.5),
+            side: BorderSide(color: AppColors.borderLight, width: 1.5),
           ),
           content: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 390),
@@ -255,7 +255,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
+                    Text(
                       'Mã VietQR Thu Học Phí',
                       style: TextStyle(
                         fontSize: 16,
@@ -265,7 +265,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close, size: 20),
+                      icon: Icon(Icons.close, size: 20),
                     ),
                   ],
                 ),
@@ -277,7 +277,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(16),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(
                         color: AppColors.mossGlow,
                         blurRadius: 18,
@@ -297,7 +297,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 // Số tiền & Học sinh
                 Text(
                   '${currencyFormat.format(item.totalFee)} VNĐ',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
                     color: AppColors.mossAccent,
@@ -307,7 +307,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 const SizedBox(height: 4),
                 Text(
                   'Học sinh: ${item.studentName} (${item.sessionsCount} buổi)',
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 14),
 
@@ -336,8 +336,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     Navigator.pop(context);
                     _showBankConfigDialog();
                   },
-                  icon: const Icon(Icons.edit, size: 14, color: AppColors.mossLight),
-                  label: const Text(
+                  icon: Icon(Icons.edit, size: 14, color: AppColors.mossLight),
+                  label: Text(
                     'Đổi số tài khoản ngân hàng của tôi ⚙️',
                     style: TextStyle(fontSize: 12, color: AppColors.mossLight, fontWeight: FontWeight.bold),
                   ),
@@ -380,8 +380,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(k, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
-          Text(v, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+          Text(k, style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
+          Text(v, style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
         ],
       ),
     );
@@ -398,7 +398,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 colors: [Color(0xFF1E3A2E), Color(0xFF121F19)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -414,7 +414,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     color: AppColors.mossAccent.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: const Icon(Icons.qr_code_2, color: AppColors.mossAccent, size: 24),
+                  child: Icon(Icons.qr_code_2, color: AppColors.mossAccent, size: 24),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -423,7 +423,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     children: [
                       Row(
                         children: [
-                          const Text(
+                          Text(
                             'TÀI KHOẢN NHẬN TIỀN VIETQR HIỆN TẠI:',
                             style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: AppColors.mossLight, letterSpacing: 0.8),
                           ),
@@ -434,14 +434,14 @@ class _TuitionScreenState extends State<TuitionScreen> {
                               color: AppColors.mossAccent,
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: const Text('Đang kích hoạt', style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: Colors.black)),
+                            child: Text('Đang kích hoạt', style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w900, color: Colors.black)),
                           ),
                         ],
                       ),
                       const SizedBox(height: 3),
                       Text(
                         '${service.bankName} • STK: ${service.bankAccountNumber} • Chủ TK: ${service.bankAccountHolder}',
-                        style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                       ),
                     ],
                   ),
@@ -453,7 +453,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     foregroundColor: AppColors.background,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   ),
-                  icon: const Icon(Icons.edit, size: 14, color: AppColors.background),
+                  icon: Icon(Icons.edit, size: 14, color: AppColors.background),
                   label: const Text('Đổi Tài Khoản', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                 ),
               ],
@@ -498,7 +498,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Column(
+                    Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -523,7 +523,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                           onPressed: _showBankConfigDialog,
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.mossLight,
-                            side: const BorderSide(color: AppColors.borderLight),
+                            side: BorderSide(color: AppColors.borderLight),
                             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                           ),
                           icon: const Icon(Icons.settings, size: 15),
@@ -536,8 +536,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
                             );
                           },
                           style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary),
-                          icon: const Icon(Icons.table_view, size: 16),
-                          label: const Text('Xuất Báo Cáo Excel'),
+                          icon: Icon(Icons.table_view, size: 16),
+                          label: Text('Xuất Báo Cáo Excel'),
                         ),
                       ],
                     ),
@@ -548,7 +548,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: service.tuitionList.length,
-                  separatorBuilder: (_, __) => const Divider(color: AppColors.border, height: 16),
+                  separatorBuilder: (_, __) => Divider(color: AppColors.border, height: 16),
                   itemBuilder: (context, index) {
                     final item = service.tuitionList[index];
                     return Row(
@@ -569,7 +569,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                             children: [
                               Text(
                                 item.studentName,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.textPrimary,
@@ -578,7 +578,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                               const SizedBox(height: 2),
                               Text(
                                 '${item.sessionsCount} buổi x ${currencyFormat.format(item.feePerSession)}đ/buổi',
-                                style: const TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                                style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
                               ),
                             ],
                           ),
@@ -588,7 +588,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                           children: [
                             Text(
                               '${currencyFormat.format(item.totalFee)} VNĐ',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w900,
                                 color: AppColors.textPrimary,
@@ -664,7 +664,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(title, style: const TextStyle(fontSize: 12, color: AppColors.textMuted)),
+                Text(title, style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
                 const SizedBox(height: 3),
                 Text(
                   val,

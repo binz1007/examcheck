@@ -129,7 +129,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: AppColors.mossAccent.withOpacity(0.5)),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.bolt, color: AppColors.mossAccent, size: 16),
@@ -146,7 +146,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    const Text(
+                    Text(
                       'Chấm Bài Tự Động Bằng AI &\nQuản Lý Giảng Dạy Thông Minh',
                       style: TextStyle(
                         fontSize: 26,
@@ -157,7 +157,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
-                    const Text(
+                    Text(
                       'Soạn đề trắc nghiệm chuẩn ma trận bằng AI, quét chấm bài tự luận & trắc nghiệm qua camera/ảnh trong 0.3s. Điểm danh 1 chạm gửi Zalo phụ huynh, quản lý học phí và sổ liên lạc tự động.',
                       style: TextStyle(
                         fontSize: 13.5,
@@ -180,8 +180,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                           ),
-                          icon: const Icon(Icons.document_scanner, size: 18),
-                          label: const Text(
+                          icon: Icon(Icons.document_scanner, size: 18),
+                          label: Text(
                             'Mở AI Chấm Bài Studio',
                             style: TextStyle(fontWeight: FontWeight.w800),
                           ),
@@ -190,29 +190,29 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           onPressed: () => widget.onNavigateTab(2), // AI Exam Creator
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.textPrimary,
-                            side: const BorderSide(
+                            side: BorderSide(
                                 color: AppColors.mossLight, width: 1.2),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 18, vertical: 14),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                           ),
-                          icon: const Icon(Icons.auto_stories,
+                          icon: Icon(Icons.auto_stories,
                               size: 18, color: AppColors.mossLight),
-                          label: const Text('Kho Đề Thi Mẫu & Tạo Đề'),
+                          label: Text('Kho Đề Thi Mẫu & Tạo Đề'),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => widget.onNavigateTab(8), // Student Exam Room
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.mossLight,
-                            side: const BorderSide(
+                            side: BorderSide(
                                 color: AppColors.mossPrimary, width: 1.2),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 18, vertical: 14),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                           ),
-                          icon: const Icon(Icons.school,
+                          icon: Icon(Icons.school,
                               size: 18, color: AppColors.mossAccent),
                           label: const Text('🎓 Cổng Học Sinh Vào Thi'),
                         ),
@@ -239,9 +239,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                           ),
-                          icon: const Icon(Icons.person_add_alt_1,
+                          icon: Icon(Icons.person_add_alt_1,
                               size: 18, color: AppColors.mossAccent),
-                          label: const Text('🚀 Đăng Ký Giáo Viên'),
+                          label: Text('🚀 Đăng Ký Giáo Viên'),
                         ),
                       ],
                     ),
@@ -274,7 +274,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 12),
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           color: AppColors.canvas,
                           borderRadius: BorderRadius.only(
                             topLeft: Radius.circular(19),
@@ -311,7 +311,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             const SizedBox(width: 12),
                             Text(
                               '${service.selectedClass} · Studio Trực Tiếp',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary,
@@ -390,7 +390,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Tạo đề & giao bài 1-Chạm',
                 style: TextStyle(
                     fontSize: 13,
@@ -403,7 +403,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   color: AppColors.mossDeep,
                   borderRadius: BorderRadius.circular(4),
                 ),
-                child: const Text('4 Mã đề',
+                child: Text('4 Mã đề',
                     style: TextStyle(
                         fontSize: 10.5,
                         color: AppColors.mossAccent,
@@ -421,7 +421,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   color: AppColors.mossAccent.withOpacity(0.4),
                   style: BorderStyle.solid),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(Icons.file_present_rounded,
                     color: AppColors.mossAccent, size: 24),
@@ -461,7 +461,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 foregroundColor: AppColors.background,
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
-              child: const Text('⚡ Giao cho toàn bộ lớp',
+              child: Text('⚡ Giao cho toàn bộ lớp',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
             ),
           ),
@@ -473,7 +473,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 color: AppColors.mossDeep.withOpacity(0.6),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(Icons.check, color: AppColors.mossAccent, size: 16),
                   SizedBox(width: 6),
@@ -496,7 +496,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onPressed: () => widget.onNavigateTab(8),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.mossAccent,
-                  side: const BorderSide(color: AppColors.mossAccent),
+                  side: BorderSide(color: AppColors.mossAccent),
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
@@ -518,7 +518,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Chạm tên để đánh vắng:',
                 style: TextStyle(
                     fontSize: 12.5,
@@ -527,7 +527,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               Text(
                 'Có mặt: ${service.presentCount}/${service.attendanceList.length}',
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.mossAccent),
@@ -601,8 +601,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       : '✓ Đã lưu điểm danh! Cả lớp đều có mặt đầy đủ.';
                 });
               },
-              icon: const Icon(Icons.send_rounded, size: 15),
-              label: const Text('Lưu điểm danh & Báo Zalo'),
+              icon: Icon(Icons.send_rounded, size: 15),
+              label: Text('Lưu điểm danh & Báo Zalo'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.mossPrimary,
                 padding: const EdgeInsets.symmetric(vertical: 10),
@@ -613,7 +613,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(height: 8),
             Text(
               _attendanceSaveToast!,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 11,
                   color: AppColors.mossLight,
                   fontWeight: FontWeight.w600),
@@ -629,7 +629,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Thu học phí nhanh',
                 style: TextStyle(
                     fontSize: 12.5,
@@ -638,7 +638,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               Text(
                 'Còn thu: ${currencyFormat.format(service.totalTuitionRemaining)}đ',
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
                     color: AppColors.warning),
@@ -665,14 +665,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         children: [
                           Text(
                             item.studentName,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary),
                           ),
                           Text(
                             '${currencyFormat.format(item.totalFee)}đ (${item.sessionsCount} buổi)',
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 10.5, color: AppColors.textMuted),
                           ),
                         ],
@@ -686,7 +686,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           color: AppColors.mossDeep,
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        child: const Text('Đã thu ✓',
+                        child: Text('Đã thu ✓',
                             style: TextStyle(
                                 color: AppColors.mossAccent,
                                 fontSize: 10.5,
@@ -802,7 +802,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12.5,
                     color: AppColors.textMuted,
                     fontWeight: FontWeight.w600),
@@ -823,7 +823,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             children: [
               Text(
                 value,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w900,
                   color: AppColors.textPrimary,
@@ -833,7 +833,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(width: 6),
               Text(
                 unit,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textMuted,
@@ -878,7 +878,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Column(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -898,9 +898,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               TextButton.icon(
                 onPressed: () => widget.onNavigateTab(1),
-                icon: const Icon(Icons.arrow_forward,
+                icon: Icon(Icons.arrow_forward,
                     size: 14, color: AppColors.mossAccent),
-                label: const Text('Xem tất cả',
+                label: Text('Xem tất cả',
                     style: TextStyle(
                         color: AppColors.mossAccent,
                         fontWeight: FontWeight.w700)),
@@ -913,7 +913,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: service.omrResults.take(5).length,
             separatorBuilder: (_, __) =>
-                const Divider(color: AppColors.border, height: 16),
+                Divider(color: AppColors.border, height: 16),
             itemBuilder: (context, index) {
               final item = service.omrResults[index];
               final isHigh = item.score >= 8.5;
@@ -940,7 +940,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       children: [
                         Text(
                           item.studentName,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
@@ -949,7 +949,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         const SizedBox(height: 2),
                         Text(
                           '${item.studentCode} · ${item.examCode} · Quét ${item.processingSeconds}s',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             color: AppColors.textMuted,
                           ),
@@ -970,7 +970,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                       Text(
                         'Đúng ${item.correctCount}/${item.totalCount} câu',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           color: AppColors.textMuted,
                         ),
@@ -1001,7 +1001,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Column(
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -1021,7 +1021,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               TextButton(
                 onPressed: () => widget.onNavigateTab(2),
-                child: const Text('Kho đề →',
+                child: Text('Kho đề →',
                     style: TextStyle(
                         color: AppColors.mossAccent,
                         fontWeight: FontWeight.w700)),
@@ -1034,7 +1034,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: service.libraryItems.take(4).length,
             separatorBuilder: (_, __) =>
-                const Divider(color: AppColors.border, height: 16),
+                Divider(color: AppColors.border, height: 16),
             itemBuilder: (context, index) {
               final lib = service.libraryItems[index];
               return Row(
@@ -1052,7 +1052,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     alignment: Alignment.center,
                     child: Text(
                       '#${index + 1}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w900,
                         color: AppColors.mossAccent,
@@ -1068,7 +1068,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           lib.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textPrimary,
@@ -1080,16 +1080,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           children: [
                             Text(
                               '${lib.subject} · ${lib.grade}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 11, color: AppColors.textMuted),
                             ),
                             const Spacer(),
-                            const Icon(Icons.download_rounded,
+                            Icon(Icons.download_rounded,
                                 size: 12, color: AppColors.mossAccent),
                             const SizedBox(width: 2),
                             Text(
                               '${lib.downloads}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 11,
                                   color: AppColors.mossLight,
                                   fontWeight: FontWeight.w600),

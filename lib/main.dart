@@ -12,6 +12,7 @@ import 'screens/analytics_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/student_exam_room_screen.dart';
 import 'screens/educational_chat_screen.dart';
+import 'services/data_service.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,11 +24,16 @@ class ExamCheckApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'EXAMCHECK AI • Hệ Thống Chấm Bài Tự Động & Quản Lý Lớp Học',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      home: const MainLayoutScreen(),
+    return AnimatedBuilder(
+      animation: DataService(),
+      builder: (context, _) {
+        return MaterialApp(
+          title: 'EXAMCHECK AI • Hệ Thống Chấm Bài Tự Động & Quản Lý Lớp Học',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.themeData,
+          home: const MainLayoutScreen(),
+        );
+      },
     );
   }
 }
@@ -40,6 +46,7 @@ class MainLayoutScreen extends StatefulWidget {
 }
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
+  final service = DataService();
   int _currentIndex = 0;
   bool _isSidebarCollapsed = false;
 
@@ -48,6 +55,22 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   double _chatButtonRight = 16.0;
   bool _isDraggingChatButton = false;
   double _totalDragDistance = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    service.addListener(_onServiceUpdate);
+  }
+
+  @override
+  void dispose() {
+    service.removeListener(_onServiceUpdate);
+    super.dispose();
+  }
+
+  void _onServiceUpdate() {
+    if (mounted) setState(() {});
+  }
 
   final List<String> _pageTitles = [
     'Tổng Quan Studio Giảng Dạy',
@@ -240,13 +263,13 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                                 color: AppColors.background.withOpacity(0.75),
                               ),
                               const SizedBox(width: 4),
-                              const Icon(
+                              Icon(
                                 Icons.school_rounded,
                                 size: 18,
                                 color: AppColors.background,
                               ),
                               const SizedBox(width: 6),
-                              const Text(
+                              Text(
                                 'AI Học Tập',
                                 style: TextStyle(
                                   color: AppColors.background,
@@ -256,7 +279,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              const Text(
+                              Text(
                                 '🛡️',
                                 style: TextStyle(fontSize: 12),
                               ),
@@ -273,7 +296,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           bottomNavigationBar: isDesktop
               ? null
               : Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.canvas,
                     border: Border(top: BorderSide(color: AppColors.border)),
                   ),
