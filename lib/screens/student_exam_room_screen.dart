@@ -630,7 +630,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                 decoration: BoxDecoration(
                                   color: item.isCompleted
                                       ? AppColors.mossDeep
-                                      : const Color(0xFF3B2A11),
+                                      : (AppColors.isDark ? const Color(0xFF3B2A11) : AppColors.cream),
                                   borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
                                     color: item.isCompleted
@@ -1252,11 +1252,17 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
               Container(
                 padding: const EdgeInsets.all(28),
                 decoration: BoxDecoration(
-                  gradient: const RadialGradient(
-                    center: Alignment(0, -0.6),
-                    radius: 1.2,
-                    colors: [Color(0xFF1F3F30), Color(0xFF101915), Color(0xFF0C1310)],
-                  ),
+                  gradient: AppColors.isDark
+                      ? const RadialGradient(
+                          center: Alignment(0, -0.6),
+                          radius: 1.2,
+                          colors: [Color(0xFF1F3F30), Color(0xFF101915), Color(0xFF0C1310)],
+                        )
+                      : const LinearGradient(
+                          colors: [Color(0xFFE5F5F4), Color(0xFFFFFFFF)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
                   borderRadius: BorderRadius.circular(24),
                   border: Border.all(color: AppColors.mossAccent.withValues(alpha: 0.6), width: 1.5),
                   boxShadow: [BoxShadow(color: AppColors.mossGlow, blurRadius: 24)],

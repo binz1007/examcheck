@@ -295,15 +295,15 @@ class AppHeader extends StatelessWidget {
                 onPressed: onNavigateToTeacherStudio,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.mossDeep,
-                  foregroundColor: AppColors.mossLight,
-                  side: BorderSide(color: AppColors.mossAccent),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  foregroundColor: AppColors.teal,
+                  side: BorderSide(color: AppColors.teal),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                icon: Icon(Icons.dashboard_rounded, size: 15, color: AppColors.mossAccent),
-                label: Text(
+                icon: Icon(Icons.dashboard_rounded, size: 15, color: AppColors.teal),
+                label: const Text(
                   '🏫 Studio Giáo Viên',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
                 ),
               ),
             )
@@ -313,20 +313,20 @@ class AppHeader extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: onNavigateToStudentPortal,
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.mossLight,
-                  side: BorderSide(color: AppColors.mossPrimary, width: 1.1),
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  foregroundColor: AppColors.terracotta,
+                  side: const BorderSide(color: AppColors.terracotta, width: 1.2),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                icon: Icon(Icons.school_rounded, size: 15, color: AppColors.mossAccent),
-                label: Text(
-                  '🎓 Cổng Học Sinh Vào Thi',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+                icon: const Icon(Icons.school_rounded, size: 15, color: AppColors.terracotta),
+                label: const Text(
+                  '🎓 Cổng Thi',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
                 ),
               ),
             ),
 
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
 
           // Register / Login Button (Teacher & Student)
           SizedBox(
@@ -334,20 +334,20 @@ class AppHeader extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: () => _openTeacherAuthModal(context, true),
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.mossLight,
-                side: BorderSide(color: AppColors.mossAccent.withValues(alpha: 0.5)),
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                foregroundColor: AppColors.isDark ? AppColors.mossLight : AppColors.teal,
+                side: BorderSide(color: AppColors.border),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              icon: Icon(Icons.person_add_alt_1, size: 15, color: AppColors.mossAccent),
-              label: Text(
-                'Đăng Ký / Đăng Nhập',
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+              icon: Icon(Icons.person_add_alt_1, size: 15, color: AppColors.isDark ? AppColors.mossAccent : AppColors.teal),
+              label: const Text(
+                'Tài Khoản',
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
               ),
             ),
           ),
 
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
 
           // Theme Toggle Button (Giao diện Sáng ☀️ / Tối 🌙)
           SizedBox(
@@ -360,22 +360,22 @@ class AppHeader extends StatelessWidget {
                 foregroundColor: AppColors.textPrimary,
                 backgroundColor: AppColors.cardHover,
                 side: BorderSide(color: AppColors.border),
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               icon: Icon(
                 service.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                size: 16,
+                size: 15,
                 color: service.isDarkMode ? AppColors.cream : AppColors.teal,
               ),
               label: Text(
-                service.isDarkMode ? '☀️ Giao Diện Sáng' : '🌙 Giao Diện Tối',
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+                service.isDarkMode ? '☀️ Sáng' : '🌙 Tối',
+                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
               ),
             ),
           ),
 
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
 
           // Primary Quick Action Button
           SizedBox(
@@ -383,22 +383,21 @@ class AppHeader extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: onQuickAction,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.mossAccent,
-                foregroundColor: AppColors.background,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
+                backgroundColor: AppColors.teal,
+                foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
-                elevation: 3,
-                shadowColor: AppColors.mossGlow,
+                elevation: 2,
               ),
-              icon: Icon(quickActionIcon, size: 16, color: AppColors.background),
+              icon: Icon(quickActionIcon, size: 15, color: Colors.white),
               label: Text(
                 quickActionLabel,
-                style: TextStyle(
+                style: const TextStyle(
                   fontWeight: FontWeight.w800,
-                  fontSize: 13,
-                  color: AppColors.background,
+                  fontSize: 12.5,
+                  color: Colors.white,
                 ),
               ),
             ),

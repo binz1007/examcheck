@@ -399,7 +399,9 @@ class _TuitionScreenState extends State<TuitionScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF1E3A2E), Color(0xFF121F19)],
+                colors: AppColors.isDark
+                    ? const [Color(0xFF1E3A2E), Color(0xFF121F19)]
+                    : const [Color(0xFFE5F5F4), Color(0xFFFFFFFF)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
@@ -555,7 +557,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       children: [
                         CircleAvatar(
                           radius: 18,
-                          backgroundColor: item.isPaid ? AppColors.mossDeep : const Color(0xFF332014),
+                          backgroundColor: item.isPaid ? AppColors.mossDeep : (AppColors.isDark ? const Color(0xFF332014) : AppColors.cream),
                           child: Icon(
                             item.isPaid ? Icons.check : Icons.access_time,
                             color: item.isPaid ? AppColors.mossAccent : AppColors.gold,

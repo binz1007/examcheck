@@ -89,22 +89,31 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Container(
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        gradient: const RadialGradient(
-          center: Alignment(0.4, -0.6),
-          radius: 1.2,
-          colors: [
-            Color(0xFF1E382B),
-            Color(0xFF101915),
-            Color(0xFF0C1310),
-          ],
-        ),
+        gradient: AppColors.isDark
+            ? const RadialGradient(
+                center: Alignment(0.4, -0.6),
+                radius: 1.2,
+                colors: [
+                  Color(0xFF1E382B),
+                  Color(0xFF101915),
+                  Color(0xFF0C1310),
+                ],
+              )
+            : const LinearGradient(
+                colors: [Color(0xFFE5F5F4), Color(0xFFFFFFFF)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.borderLight, width: 1.5),
-        boxShadow: const [
+        border: Border.all(
+          color: AppColors.isDark ? AppColors.borderLight : AppColors.teal.withOpacity(0.25),
+          width: 1.5,
+        ),
+        boxShadow: [
           BoxShadow(
-            color: Color(0x33000000),
+            color: AppColors.isDark ? const Color(0x33000000) : const Color(0x12007979),
             blurRadius: 30,
-            offset: Offset(0, 10),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
@@ -125,19 +134,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
                       decoration: BoxDecoration(
-                        color: AppColors.mossDeep,
+                        color: AppColors.isDark ? AppColors.mossDeep : AppColors.teal.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: AppColors.mossAccent.withOpacity(0.5)),
+                        border: Border.all(
+                          color: AppColors.isDark ? AppColors.mossAccent.withOpacity(0.5) : AppColors.teal.withOpacity(0.3),
+                        ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.bolt, color: AppColors.mossAccent, size: 16),
-                          SizedBox(width: 6),
+                          Icon(Icons.bolt, color: AppColors.isDark ? AppColors.mossAccent : AppColors.teal, size: 16),
+                          const SizedBox(width: 6),
                           Text(
                             'Studio 1 Chạm — Quản lý lớp học trên một màn hình',
                             style: TextStyle(
-                              color: AppColors.mossLight,
+                              color: AppColors.isDark ? AppColors.mossLight : AppColors.teal,
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                             ),
@@ -151,7 +162,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w900,
-                        color: AppColors.textPrimary,
+                        color: AppColors.isDark ? Colors.white : AppColors.teal,
                         height: 1.25,
                         letterSpacing: -0.5,
                       ),
@@ -161,7 +172,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       'Soạn đề trắc nghiệm chuẩn ma trận bằng AI, quét chấm bài tự luận & trắc nghiệm qua camera/ảnh trong 0.3s. Điểm danh 1 chạm gửi Zalo phụ huynh, quản lý học phí và sổ liên lạc tự động.',
                       style: TextStyle(
                         fontSize: 13.5,
-                        color: AppColors.textSecondary,
+                        color: AppColors.isDark ? AppColors.textSecondary : const Color(0xFF2E4D4C),
                         height: 1.6,
                       ),
                     ),
@@ -173,48 +184,49 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ElevatedButton.icon(
                           onPressed: () => widget.onNavigateTab(1), // AI Grading
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.mossAccent,
-                            foregroundColor: AppColors.background,
+                            backgroundColor: AppColors.teal,
+                            foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 20, vertical: 14),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
+                            elevation: 2,
                           ),
-                          icon: Icon(Icons.document_scanner, size: 18),
-                          label: Text(
+                          icon: const Icon(Icons.document_scanner, size: 18, color: Colors.white),
+                          label: const Text(
                             'Mở AI Chấm Bài Studio',
-                            style: TextStyle(fontWeight: FontWeight.w800),
+                            style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white),
                           ),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => widget.onNavigateTab(2), // AI Exam Creator
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.textPrimary,
+                            foregroundColor: AppColors.isDark ? Colors.white : AppColors.teal,
                             side: BorderSide(
-                                color: AppColors.mossLight, width: 1.2),
+                                color: AppColors.isDark ? AppColors.mossLight : AppColors.teal, width: 1.3),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 18, vertical: 14),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                           ),
                           icon: Icon(Icons.auto_stories,
-                              size: 18, color: AppColors.mossLight),
-                          label: Text('Kho Đề Thi Mẫu & Tạo Đề'),
+                              size: 18, color: AppColors.isDark ? AppColors.mossLight : AppColors.teal),
+                          label: const Text('Kho Đề Thi Mẫu & Tạo Đề', style: TextStyle(fontWeight: FontWeight.w700)),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => widget.onNavigateTab(8), // Student Exam Room
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.mossLight,
-                            side: BorderSide(
-                                color: AppColors.mossPrimary, width: 1.2),
+                            foregroundColor: AppColors.terracotta,
+                            side: const BorderSide(
+                                color: AppColors.terracotta, width: 1.3),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 18, vertical: 14),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                           ),
-                          icon: Icon(Icons.school,
-                              size: 18, color: AppColors.mossAccent),
-                          label: const Text('🎓 Cổng Học Sinh Vào Thi'),
+                          icon: const Icon(Icons.school,
+                              size: 18, color: AppColors.terracotta),
+                          label: const Text('🎓 Cổng Học Sinh Vào Thi', style: TextStyle(fontWeight: FontWeight.w700)),
                         ),
                         OutlinedButton.icon(
                           onPressed: () {
@@ -231,17 +243,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             );
                           },
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.mossAccent,
-                            side: BorderSide(
-                                color: AppColors.mossAccent.withValues(alpha: 0.6), width: 1.2),
+                            foregroundColor: AppColors.isDark ? AppColors.mossAccent : AppColors.teal,
+                            side: const BorderSide(
+                                color: AppColors.cyan, width: 1.3),
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 18, vertical: 14),
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12)),
                           ),
-                          icon: Icon(Icons.person_add_alt_1,
-                              size: 18, color: AppColors.mossAccent),
-                          label: Text('🚀 Đăng Ký Giáo Viên'),
+                          icon: const Icon(Icons.person_add_alt_1,
+                              size: 18, color: AppColors.cyan),
+                          label: const Text('🚀 Đăng Ký Giáo Viên', style: TextStyle(fontWeight: FontWeight.w700)),
                         ),
                       ],
                     ),
@@ -260,11 +272,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     color: AppColors.card,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: AppColors.borderLight, width: 1.2),
-                    boxShadow: const [
+                    boxShadow: [
                       BoxShadow(
-                        color: Color(0x40000000),
+                        color: AppColors.isDark ? const Color(0x40000000) : const Color(0x0E007979),
                         blurRadius: 20,
-                        offset: Offset(0, 8),
+                        offset: const Offset(0, 8),
                       ),
                     ],
                   ),
@@ -457,12 +469,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 setState(() => _assignedSuccess = true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.mossAccent,
-                foregroundColor: AppColors.background,
+                backgroundColor: AppColors.teal,
+                foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
-              child: Text('⚡ Giao cho toàn bộ lớp',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+              child: const Text('⚡ Giao cho toàn bộ lớp',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: Colors.white)),
             ),
           ),
           if (_assignedSuccess) ...[
@@ -552,7 +564,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   decoration: BoxDecoration(
                     color: isPresent
                         ? AppColors.mossDeep.withOpacity(0.5)
-                        : const Color(0xFF3B1818),
+                        : (AppColors.isDark ? const Color(0xFF3B1818) : const Color(0xFFFEE2E2)),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       color: isPresent
@@ -578,7 +590,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           fontWeight: FontWeight.w700,
                           color: isPresent
                               ? AppColors.textPrimary
-                              : const Color(0xFFFCA5A5),
+                              : (AppColors.isDark ? const Color(0xFFFCA5A5) : const Color(0xFFDC2626)),
                           decoration:
                               isPresent ? null : TextDecoration.lineThrough,
                         ),
@@ -923,11 +935,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     radius: 18,
                     backgroundColor: isHigh
                         ? AppColors.mossDeep
-                        : const Color(0xFF28251B),
+                        : (AppColors.isDark ? const Color(0xFF28251B) : AppColors.cream),
                     child: Text(
                       item.studentName.split(' ').last[0],
                       style: TextStyle(
-                        color: isHigh ? AppColors.mossLight : AppColors.gold,
+                        color: isHigh ? AppColors.mossLight : (AppColors.isDark ? AppColors.gold : AppColors.terracotta),
                         fontWeight: FontWeight.w800,
                         fontSize: 13,
                       ),
