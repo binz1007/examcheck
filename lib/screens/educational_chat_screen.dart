@@ -50,7 +50,6 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
   final ScrollController _scrollController = ScrollController();
   final FocusNode _inputFocusNode = FocusNode();
 
-  final List<ChatMessage> _messages = [];
   bool _isLoading = false;
 
   final List<Map<String, dynamic>> _quickPrompts = [
@@ -104,28 +103,9 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
   @override
   void initState() {
     super.initState();
-    _initWelcomeMessage();
-  }
-
-  void _initWelcomeMessage() {
-    _messages.add(
-      ChatMessage(
-        id: 'welcome',
-        sender: MessageSender.ai,
-        timestamp: DateTime.now(),
-        text: '''Xin chào bạn! 👋 Tôi là **EduBot AI** — Trợ lý chuyên sâu về **Giáo dục & Ôn thi** của hệ thống EXAMCHECK AI.
-
-📚 **Tôi có thể hỗ trợ bạn:**
-• Giải bài tập, công thức và phương pháp giải các môn học (Toán, Lý, Hóa, Sinh, Văn, Anh, Sử, Địa...).
-• Chiến lược phân bổ thời gian thi trắc nghiệm, mẹo loại trừ phương án nhiễu.
-• Tư vấn hướng nghiệp, cách chọn tổ hợp môn và định hướng ngành học Đại học.
-
-🛡️ **CAM KẾT AN TOÀN SƯ PHẠM**:
-Để đảm bảo môi trường học đường thuần khiết và lành mạnh, hệ thống **nghiêm cấm và tự động chặn mọi câu hỏi về: Chính trị, Tôn giáo, Giới tính nhạy cảm và các vấn đề xã hội tiêu cực**.
-
-Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nhập câu hỏi bên dưới nhé!''',
-      ),
-    );
+    _service.init().then((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
@@ -162,18 +142,17 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
     );
 
     setState(() {
-      _messages.add(userMsg);
+      _service.conversationHistory.add(userMsg);
       _isLoading = true;
     });
 
     _scrollToBottom();
 
-    // Call service to get AI response with guardrail
-    final responseMsg = await _service.askEduBot(text);
+    // Gọi service với bộ nhớ ngữ cảnh đa lượt
+    await _service.askEduBot(text);
 
     if (mounted) {
       setState(() {
-        _messages.add(responseMsg);
         _isLoading = false;
       });
       _scrollToBottom();
@@ -189,7 +168,7 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
         title: Row(
           children: [
             Icon(Icons.delete_outline, color: AppColors.mossAccent),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Text('Làm mới cuộc trò chuyện?', style: TextStyle(color: AppColors.textPrimary, fontSize: 16)),
           ],
         ),
@@ -206,14 +185,340 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
             onPressed: () {
               Navigator.pop(ctx);
               setState(() {
-                _messages.clear();
-                _initWelcomeMessage();
+                _service.clearConversation();
               });
             },
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: AppColors.background),
             child: const Text('Đồng ý', style: TextStyle(fontWeight: FontWeight.w700)),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showApiKeyConfigModal() {
+    final apiKeyController = TextEditingController(text: _service.geminiApiKey ?? '');
+    bool isObscured = true;
+    bool isTesting = false;
+    String? testStatusMessage;
+    bool? testSuccess;
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setModalState) {
+          return AlertDialog(
+            backgroundColor: AppColors.card,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+              side: BorderSide(color: AppColors.mossAccent.withOpacity(0.5), width: 1.2),
+            ),
+            title: Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: AppColors.mossDeep,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.smart_toy_rounded, color: AppColors.mossAccent, size: 22),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Cấu Hình Gemini AI Flash',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        'Kích hoạt bộ nhớ ngữ cảnh hội thoại đa lượt',
+                        style: TextStyle(color: AppColors.textMuted, fontSize: 11),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            content: SizedBox(
+              width: 500,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Status Pill
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: _service.hasGeminiApiKey
+                            ? AppColors.mossDeep.withOpacity(0.5)
+                            : AppColors.cream.withOpacity(0.2),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: _service.hasGeminiApiKey
+                              ? AppColors.mossAccent.withOpacity(0.4)
+                              : AppColors.gold.withOpacity(0.4),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            _service.hasGeminiApiKey ? Icons.check_circle_rounded : Icons.info_outline_rounded,
+                            size: 18,
+                            color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.gold,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              _service.hasGeminiApiKey
+                                  ? 'Đã kết nối Gemini 1.5 Flash. Trợ lý ghi nhớ toàn bộ ngữ cảnh các câu hỏi trước và giải bài tập tự nhiên.'
+                                  : 'Đang ở Chế độ Cục Bộ (Quy tắc định sẵn). Nhập API Key bên dưới để mở khóa toàn bộ trí tuệ Gemini.',
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: _service.hasGeminiApiKey ? AppColors.mossLight : AppColors.gold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+
+                    // Label & Input
+                    Text(
+                      'Google Gemini API Key:',
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    TextField(
+                      controller: apiKeyController,
+                      obscureText: isObscured,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textPrimary,
+                        fontFamily: 'monospace',
+                      ),
+                      decoration: InputDecoration(
+                        hintText: 'Dán mã AIzaSy... vào đây',
+                        hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                        filled: true,
+                        fillColor: AppColors.canvas,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(color: AppColors.border),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(color: AppColors.border),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: const BorderSide(color: AppColors.mossAccent, width: 1.5),
+                        ),
+                        suffixIcon: IconButton(
+                          icon: Icon(
+                            isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                            size: 18,
+                            color: AppColors.textMuted,
+                          ),
+                          onPressed: () {
+                            setModalState(() {
+                              isObscured = !isObscured;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+
+                    // Helper Box
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: AppColors.canvas,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.lightbulb_outline_rounded, size: 16, color: AppColors.gold),
+                              const SizedBox(width: 6),
+                              Text(
+                                'Cách lấy Gemini API Key hoàn toàn MIỄN PHÍ:',
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            '1. Truy cập: aistudio.google.com/app/apikey\n2. Đăng nhập tài khoản Google của bạn\n3. Bấm "Create API Key" và copy dán vào ô trên\n(Google cấp miễn phí 15 yêu cầu/phút, không cần thẻ tín dụng).',
+                            style: TextStyle(fontSize: 11, color: AppColors.textMuted, height: 1.45),
+                          ),
+                          const SizedBox(height: 8),
+                          InkWell(
+                            onTap: () {
+                              Clipboard.setData(const ClipboardData(text: 'https://aistudio.google.com/app/apikey'));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('✓ Đã copy link: https://aistudio.google.com/app/apikey'),
+                                  duration: Duration(seconds: 2),
+                                ),
+                              );
+                            },
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.copy_rounded, size: 13, color: AppColors.mossAccent),
+                                const SizedBox(width: 4),
+                                Text(
+                                  'Copy link Google AI Studio',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.mossAccent,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    if (testStatusMessage != null) ...[
+                      const SizedBox(height: 10),
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: (testSuccess ?? false)
+                              ? AppColors.mossDeep
+                              : const Color(0xFFFEE2E2),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              (testSuccess ?? false) ? Icons.check_circle : Icons.error_outline,
+                              size: 16,
+                              color: (testSuccess ?? false) ? AppColors.mossAccent : Colors.red,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                testStatusMessage!,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: (testSuccess ?? false) ? AppColors.mossLight : Colors.red,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              if (_service.hasGeminiApiKey)
+                TextButton(
+                  onPressed: () async {
+                    await _service.setApiKey(null);
+                    Navigator.pop(ctx);
+                    setState(() {});
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Đã xóa API Key. EduBot trở về chế độ Cục Bộ.')),
+                      );
+                    }
+                  },
+                  child: const Text('Xóa Key', style: TextStyle(color: Colors.red)),
+                ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text('Đóng', style: TextStyle(color: AppColors.textMuted)),
+              ),
+              ElevatedButton.icon(
+                onPressed: isTesting
+                    ? null
+                    : () async {
+                        final key = apiKeyController.text.trim();
+                        if (key.isEmpty) {
+                          await _service.setApiKey(null);
+                          Navigator.pop(ctx);
+                          setState(() {});
+                          return;
+                        }
+
+                        setModalState(() {
+                          isTesting = true;
+                          testStatusMessage = 'Đang kiểm tra kết nối với Google Gemini...';
+                          testSuccess = null;
+                        });
+
+                        try {
+                          await _service.setApiKey(key);
+                          // Thử nghiệm gọi 1 câu kiểm tra
+                          await _service.askEduBot('Xin chào 1+1 bằng mấy?');
+                          setModalState(() {
+                            isTesting = false;
+                            testSuccess = true;
+                            testStatusMessage = '✓ Kết nối thành công! Đã kích hoạt Gemini Flash & Bộ nhớ ngữ cảnh.';
+                          });
+                          await Future.delayed(const Duration(milliseconds: 600));
+                          if (ctx.mounted) Navigator.pop(ctx);
+                          setState(() {});
+                        } catch (e) {
+                          setModalState(() {
+                            isTesting = false;
+                            testSuccess = false;
+                            testStatusMessage = 'Lỗi kết nối: ${e.toString().replaceAll("Exception: ", "")}';
+                          });
+                        }
+                      },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.teal,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                ),
+                icon: isTesting
+                    ? const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      )
+                    : const Icon(Icons.check, size: 16, color: Colors.white),
+                label: Text(
+                  isTesting ? 'Đang thử nghiệm...' : 'Lưu & Kích Hoạt',
+                  style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -302,9 +607,9 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
             child: ListView.builder(
               controller: _scrollController,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              itemCount: _messages.length,
+              itemCount: _service.conversationHistory.length,
               itemBuilder: (context, index) {
-                final msg = _messages[index];
+                final msg = _service.conversationHistory[index];
                 return _buildMessageItem(msg);
               },
             ),
@@ -341,11 +646,11 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                 BoxShadow(
                   color: AppColors.mossGlow,
                   blurRadius: 10,
-                  offset: Offset(0, 2),
+                  offset: const Offset(0, 2),
                 ),
               ],
             ),
-            child: Icon(Icons.school_rounded, color: AppColors.textPrimary, size: 20),
+            child: const Icon(Icons.school_rounded, color: Colors.white, size: 20),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -354,12 +659,16 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
               children: [
                 Row(
                   children: [
-                    Text(
-                      'EduBot AI • Trợ Lý Giáo Dục',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.textPrimary,
+                    Flexible(
+                      child: Text(
+                        'EduBot AI • Trợ Lý Giáo Dục',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textPrimary,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -386,16 +695,71 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
                         ],
                       ),
                     ),
+                    const SizedBox(width: 6),
+                    InkWell(
+                      onTap: _showApiKeyConfigModal,
+                      borderRadius: BorderRadius.circular(4),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: _service.hasGeminiApiKey
+                              ? AppColors.mossDeep
+                              : AppColors.cardHover,
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(
+                            color: _service.hasGeminiApiKey
+                                ? AppColors.mossAccent
+                                : AppColors.border,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              _service.hasGeminiApiKey ? Icons.bolt_rounded : Icons.offline_bolt_outlined,
+                              size: 11,
+                              color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.textMuted,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              _service.hasGeminiApiKey ? 'GEMINI FLASH' : 'CỤC BỘ',
+                              style: TextStyle(
+                                fontSize: 9.5,
+                                fontWeight: FontWeight.w900,
+                                color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.textMuted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Giải bài tập • Phương pháp ôn thi • Nghiêm cấm chính trị & tôn giáo',
-                  style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                  _service.hasGeminiApiKey
+                      ? '🧠 Trí tuệ Gemini 1.5 Flash • Ghi nhớ toàn bộ ngữ cảnh đa lượt • Giải bài tập tự nhiên'
+                      : 'Giải bài tập • Phương pháp ôn thi • Bấm nút 🔑/⚙️ để kích hoạt Gemini',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: _service.hasGeminiApiKey ? AppColors.mossLight : AppColors.textMuted,
+                    fontWeight: _service.hasGeminiApiKey ? FontWeight.w600 : FontWeight.normal,
+                  ),
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
+          ),
+          IconButton(
+            onPressed: _showApiKeyConfigModal,
+            icon: Icon(
+              _service.hasGeminiApiKey ? Icons.smart_toy_rounded : Icons.key_rounded,
+              color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.gold,
+              size: 20,
+            ),
+            tooltip: _service.hasGeminiApiKey
+                ? 'Gemini AI: Đang hoạt động (Bấm để xem/đổi API Key)'
+                : 'Cài đặt Gemini API Key (để nhớ ngữ cảnh đa lượt)',
           ),
           IconButton(
             onPressed: _showSafetyPolicyModal,

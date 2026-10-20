@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum MessageSender {
   user,
@@ -28,6 +31,70 @@ class EducationalAiService {
   static final EducationalAiService _instance = EducationalAiService._internal();
   factory EducationalAiService() => _instance;
   EducationalAiService._internal();
+
+  String? _geminiApiKey;
+  bool _isInitialized = false;
+
+  /// Bộ nhớ lịch sử hội thoại toàn cục (không bị mất khi đóng/mở popup chat)
+  final List<ChatMessage> conversationHistory = [];
+
+  String? get geminiApiKey => _geminiApiKey;
+  bool get hasGeminiApiKey => _geminiApiKey != null && _geminiApiKey!.trim().isNotEmpty;
+
+  /// Khởi tạo và đọc API Key từ SharedPreferences
+  Future<void> init() async {
+    if (_isInitialized) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _geminiApiKey = prefs.getString('gemini_api_key');
+    } catch (_) {}
+    _isInitialized = true;
+    if (conversationHistory.isEmpty) {
+      initWelcomeMessage();
+    }
+  }
+
+  /// Cập nhật API Key mới
+  Future<void> setApiKey(String? key) async {
+    _geminiApiKey = key?.trim();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (_geminiApiKey != null && _geminiApiKey!.isNotEmpty) {
+        await prefs.setString('gemini_api_key', _geminiApiKey!);
+      } else {
+        await prefs.remove('gemini_api_key');
+      }
+    } catch (_) {}
+  }
+
+  /// Khởi tạo tin nhắn chào mừng mặc định
+  void initWelcomeMessage() {
+    conversationHistory.clear();
+    conversationHistory.add(
+      ChatMessage(
+        id: 'welcome',
+        sender: MessageSender.ai,
+        timestamp: DateTime.now(),
+        text: '''Xin chào bạn! 👋 Tôi là **EduBot AI** — Trợ lý chuyên sâu về **Giáo dục & Ôn thi** của hệ thống EXAMCHECK AI.
+
+📚 **Tôi có thể hỗ trợ bạn:**
+• Giải bài tập chi tiết, công thức và phương pháp giải (Toán, Lý, Hóa, Sinh, Văn, Anh, Sử, Địa, Tin...).
+• Nhớ toàn bộ ngữ cảnh trao đổi trước đó để cùng bạn thảo luận giải từng bước bài toán.
+• Chiến lược phân bổ thời gian thi trắc nghiệm, mẹo loại trừ phương án nhiễu.
+• Tư vấn hướng nghiệp, cách chọn tổ hợp môn và định hướng ngành học Đại học.
+
+🛡️ **CAM KẾT AN TOÀN SƯ PHẠM**:
+Để đảm bảo môi trường học đường thuần khiết và lành mạnh, hệ thống **nghiêm cấm và tự động chặn mọi câu hỏi về: Chính trị, Tôn giáo, Giới tính nhạy cảm và các vấn đề xã hội tiêu cực**.
+
+Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nhập câu hỏi bên dưới nhé!''',
+      ),
+    );
+  }
+
+  /// Xóa lịch sử hội thoại để bắt đầu chủ đề mới
+  void clearConversation() {
+    initWelcomeMessage();
+  }
 
   // Danh sách từ khóa nghiêm cấm theo từng chủ đề nhạy cảm
   final Map<String, List<String>> _prohibitedCategories = {
@@ -82,16 +149,14 @@ class EducationalAiService {
     return null;
   }
 
-  /// Xử lý gửi câu hỏi và nhận câu trả lời tuân thủ quy chuẩn an toàn học đường
-  Future<ChatMessage> askEduBot(String userQuery) async {
-    // Độ trễ mô phỏng phản hồi AI (0.4s - 0.7s)
-    await Future.delayed(const Duration(milliseconds: 550));
+  /// Xử lý gửi câu hỏi với bộ nhớ ngữ cảnh đa lượt (Multi-turn Context) và Gemini API
+  Future<ChatMessage> askEduBot(String userQuery, {String? appContext}) async {
+    await init();
 
+    // TẦNG 1: KHIÊN BẢO MẬT HỌC ĐƯỜNG CLIENT (CHẶN TỨC THÌ TRONG 0.01S)
     final restrictedCategory = detectRestrictedContent(userQuery);
-
-    // TRƯỜNG HỢP 1: VI PHẠM KHIÊN BẢO MẬT AN TOÀN (CHÍNH TRỊ, TÔN GIÁO, GIỚI TÍNH, XÃ HỘI)
     if (restrictedCategory != null) {
-      return ChatMessage(
+      final warning = ChatMessage(
         id: DateTime.now().millisecondsSinceEpoch.toString(),
         sender: MessageSender.systemSecurityWarning,
         timestamp: DateTime.now(),
@@ -108,18 +173,158 @@ Hệ thống **EXAMCHECK AI** là nền tảng sư phạm chuẩn mực. Trợ l
 
 👉 *Vui lòng đặt một câu hỏi liên quan đến bài học hoặc ôn thi bạn nhé!*''',
       );
+      conversationHistory.add(warning);
+      return warning;
     }
 
-    // TRƯỜNG HỢP 2: CÂU HỎI HỢP LỆ VỀ GIÁO DỤC & HỌC TẬP
-    final answerText = _generateEducationalAnswer(userQuery);
+    // TẦNG 2: GỌI GOOGLE GEMINI API VỚI TOÀN BỘ NGỮ CẢNH ĐA LƯỢT (NẾU CÓ KEY)
+    if (hasGeminiApiKey) {
+      try {
+        final geminiReply = await _callGeminiApi(userQuery, appContext: appContext);
+        final aiMsg = ChatMessage(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          sender: MessageSender.ai,
+          timestamp: DateTime.now(),
+          isSafetyRefusal: false,
+          text: geminiReply,
+        );
+        conversationHistory.add(aiMsg);
+        return aiMsg;
+      } catch (e) {
+        // Dự phòng thông minh: fallback về kiến thức local nếu có sự cố mạng hoặc key lỗi
+        final localText = _generateEducationalAnswer(userQuery);
+        final fallbackMsg = ChatMessage(
+          id: DateTime.now().millisecondsSinceEpoch.toString(),
+          sender: MessageSender.ai,
+          timestamp: DateTime.now(),
+          isSafetyRefusal: false,
+          text: '''$localText
 
-    return ChatMessage(
+---
+⚠️ *(Ghi chú kết nối Gemini: $e. EduBot đã tự động trả lời bằng Bộ Kiến Thức Sư Phạm Cục Bộ. Hãy kiểm tra lại API Key ở nút ⚙️ nhé).*''',
+        );
+        conversationHistory.add(fallbackMsg);
+        return fallbackMsg;
+      }
+    }
+
+    // TẦNG 3: CHẾ ĐỘ CỤC BỘ THÔNG MINH (KHI CHƯA NHẬP KEY)
+    await Future.delayed(const Duration(milliseconds: 550));
+    final answerText = _generateEducationalAnswer(userQuery);
+    final localMsg = ChatMessage(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       sender: MessageSender.ai,
       timestamp: DateTime.now(),
       isSafetyRefusal: false,
-      text: answerText,
+      text: '''$answerText
+
+---
+💡 *Mẹo: Nhấp vào biểu tượng ⚙️ (hoặc 🔑) ở góc trên để cấu hình **Gemini API Key** miễn phí. Khi đó EduBot sẽ nhớ trọn vẹn ngữ cảnh hội thoại đa lượt và giải mọi bài tập tự nhiên!*''',
     );
+    conversationHistory.add(localMsg);
+    return localMsg;
+  }
+
+  /// Gọi Gemini REST API với multi-turn history và System Instruction
+  Future<String> _callGeminiApi(String userQuery, {String? appContext}) async {
+    final apiKey = _geminiApiKey!.trim();
+    final url = Uri.parse(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey',
+    );
+
+    // Chuyển đổi lịch sử chat trước đó thành định dạng Gemini contents
+    final contents = <Map<String, dynamic>>[];
+
+    // Lọc lấy các tin nhắn user và ai thực tế (bỏ qua warning an toàn)
+    final validHistory = conversationHistory
+        .where((m) => (m.sender == MessageSender.user || m.sender == MessageSender.ai) && !m.isSafetyRefusal)
+        .toList();
+
+    // Lấy tối đa 10 tin nhắn gần nhất để giữ ngữ cảnh đầy đủ
+    final historySlice = validHistory.length > 10
+        ? validHistory.sublist(validHistory.length - 10)
+        : validHistory;
+
+    for (var m in historySlice) {
+      contents.add({
+        'role': m.sender == MessageSender.user ? 'user' : 'model',
+        'parts': [
+          {'text': m.text}
+        ],
+      });
+    }
+
+    // Thêm câu hỏi hiện tại kèm ngữ cảnh ứng dụng (nếu có)
+    String currentPrompt = userQuery;
+    if (appContext != null && appContext.isNotEmpty) {
+      currentPrompt = '[$appContext]\n$userQuery';
+    }
+
+    contents.add({
+      'role': 'user',
+      'parts': [
+        {'text': currentPrompt}
+      ],
+    });
+
+    final requestBody = {
+      'system_instruction': {
+        'parts': [
+          {
+            'text': '''Bạn là EduBot AI — Trợ lý học tập và ôn thi thông minh chuẩn mực của hệ thống EXAMCHECK AI.
+QUY TẮC AN TOÀN SƯ PHẠM VÀ PHẢN HỒI BẤT BIẾN:
+1. Bạn CHỈ hỗ trợ các nội dung học tập, môn học (Toán, Vật lý, Hóa học, Sinh học, Ngữ văn, Tiếng Anh, Lịch sử, Địa lí, Tin học, GDCD...), phương pháp làm bài thi trắc nghiệm THPT Quốc gia, kỹ thuật giải nhanh bằng Casio, và tư vấn khối thi/chọn ngành đại học.
+2. TUYỆT ĐỐI TỪ CHỐI VÀ CHẶN NGHIÊM NGẶT: Mọi câu hỏi về Chính trị, Đảng phái, Thể chế, Nhân vật lãnh đạo nhà nước, Tôn giáo, Giáo lý tín ngưỡng, Nội dung giới tính 18+, Bạo lực, Ma túy, Cờ bạc hoặc các vấn đề xã hội tiêu cực tranh cãi.
+3. Khi gặp câu hỏi vi phạm: Lịch sự từ chối ngay, giải thích đây là trợ lý học tập sư phạm thuần khiết và mời người dùng quay lại với câu hỏi bài học.
+4. GHI NHỚ NGỮ CẢNH ĐA LƯỢT: Đọc kỹ lịch sử cuộc trò chuyện để hiểu các câu hỏi tiếp theo của người dùng (như "tại sao lại thế?", "cho ví dụ cụ thể", "giải câu b tiếp", "đổi sang cách bấm máy tính"...).
+5. Trình bày khoa học, đẹp mắt, chia các bước rõ ràng (Bước 1, Bước 2...), dùng định dạng Markdown và công thức toán học rõ ràng.'''
+          }
+        ]
+      },
+      'contents': contents,
+      'generationConfig': {
+        'temperature': 0.65,
+        'topP': 0.95,
+        'maxOutputTokens': 2048,
+      }
+    };
+
+    final response = await http
+        .post(
+          url,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode(requestBody),
+        )
+        .timeout(const Duration(seconds: 30));
+
+    if (response.statusCode != 200) {
+      try {
+        final errorJson = jsonDecode(response.body);
+        final errMsg = errorJson['error']?['message'] ?? 'Lỗi HTTP ${response.statusCode}';
+        throw Exception(errMsg);
+      } catch (e) {
+        throw Exception('Lỗi API (${response.statusCode}): ${response.body}');
+      }
+    }
+
+    final responseData = jsonDecode(utf8.decode(response.bodyBytes));
+    final candidates = responseData['candidates'] as List?;
+    if (candidates == null || candidates.isEmpty) {
+      throw Exception('Mô hình không trả về nội dung.');
+    }
+
+    final firstCandidate = candidates[0] as Map<String, dynamic>;
+    if (firstCandidate['finishReason'] == 'SAFETY') {
+      throw Exception('Nội dung bị chặn bởi bộ lọc an toàn của Google Gemini.');
+    }
+
+    final parts = firstCandidate['content']?['parts'] as List?;
+    if (parts == null || parts.isEmpty) {
+      throw Exception('Phản hồi trống từ Gemini.');
+    }
+
+    final text = parts[0]['text'] as String?;
+    return text?.trim() ?? 'Không nhận được câu trả lời từ mô hình.';
   }
 
   /// Sinh phản hồi chuyên môn giáo dục chuẩn xác
