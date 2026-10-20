@@ -8,22 +8,26 @@ class EducationalChatScreen extends StatefulWidget {
   const EducationalChatScreen({super.key, this.isStandaloneDialog = false});
 
   static Future<void> showAsDialog(BuildContext context) {
+    final media = MediaQuery.of(context).size;
+    final dialogWidth = media.width > 740 ? 700.0 : media.width - 24;
+    final dialogHeight = media.height > 840 ? 780.0 : media.height - 48;
+
     return showDialog(
       context: context,
       barrierDismissible: true,
       builder: (ctx) => Dialog(
         backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        insetPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
         child: Container(
-          width: 720,
-          height: 820,
+          width: dialogWidth,
+          height: dialogHeight,
           decoration: BoxDecoration(
             color: AppColors.background,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: AppColors.mossAccent.withOpacity(0.5), width: 1.5),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: AppColors.mossAccent.withOpacity(0.6), width: 1.5),
             boxShadow: [
               BoxShadow(
-                color: AppColors.mossAccent.withOpacity(0.12),
+                color: AppColors.mossAccent.withOpacity(0.15),
                 blurRadius: 32,
                 offset: const Offset(0, 8),
               ),

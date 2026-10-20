@@ -47,7 +47,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   double _chatButtonY = 460.0;
   double _chatButtonRight = 16.0;
   bool _isDraggingChatButton = false;
-  bool _hasDraggedChatButton = false;
+  double _totalDragDistance = 0.0;
 
   final List<String> _pageTitles = [
     'Tổng Quan Studio Giảng Dạy',
@@ -171,95 +171,97 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                 Positioned(
                   top: _chatButtonY.clamp(75.0, (constraints.maxHeight - 85.0).clamp(75.0, double.infinity)),
                   right: _chatButtonRight,
-                  child: GestureDetector(
-                    onPanStart: (details) {
-                      _hasDraggedChatButton = false;
-                      setState(() {
-                        _isDraggingChatButton = true;
-                      });
-                    },
-                    onPanUpdate: (details) {
-                      if (details.delta.distance > 0.8) {
-                        _hasDraggedChatButton = true;
-                      }
-                      setState(() {
-                        _chatButtonY = (_chatButtonY + details.delta.dy).clamp(
-                          75.0,
-                          (constraints.maxHeight - 85.0).clamp(75.0, double.infinity),
-                        );
-                        // Cho phép di chuyển nhẹ theo chiều ngang khi kéo nhưng giữ ở ngoài cùng bên phải
-                        _chatButtonRight = (_chatButtonRight - details.delta.dx).clamp(10.0, 90.0);
-                      });
-                    },
-                    onPanEnd: (details) {
-                      setState(() {
-                        _isDraggingChatButton = false;
-                        // Tự động hít sát lại ngoài cùng bên phải (16px)
-                        _chatButtonRight = 16.0;
-                      });
-                    },
-                    onTap: () {
-                      if (!_hasDraggedChatButton) {
+                  child: MouseRegion(
+                    cursor: SystemMouseCursors.click,
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onPanStart: (details) {
+                        _totalDragDistance = 0.0;
+                        setState(() {
+                          _isDraggingChatButton = true;
+                        });
+                      },
+                      onPanUpdate: (details) {
+                        _totalDragDistance += details.delta.distance;
+                        setState(() {
+                          _chatButtonY = (_chatButtonY + details.delta.dy).clamp(
+                            75.0,
+                            (constraints.maxHeight - 85.0).clamp(75.0, double.infinity),
+                          );
+                          _chatButtonRight = (_chatButtonRight - details.delta.dx).clamp(10.0, 90.0);
+                        });
+                      },
+                      onPanEnd: (details) {
+                        final wasTap = _totalDragDistance < 8.0;
+                        setState(() {
+                          _isDraggingChatButton = false;
+                          _chatButtonRight = 16.0;
+                        });
+                        if (wasTap) {
+                          EducationalChatScreen.showAsDialog(context);
+                        }
+                      },
+                      onTap: () {
                         EducationalChatScreen.showAsDialog(context);
-                      }
-                    },
-                    child: AnimatedScale(
-                      scale: _isDraggingChatButton ? 1.08 : 1.0,
-                      duration: const Duration(milliseconds: 150),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: _isDraggingChatButton
-                                ? [const Color(0xFF86EFAC), AppColors.mossAccent]
-                                : [AppColors.mossAccent, const Color(0xFF22C55E)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.mossAccent.withOpacity(_isDraggingChatButton ? 0.6 : 0.35),
-                              blurRadius: _isDraggingChatButton ? 20 : 12,
-                              spreadRadius: _isDraggingChatButton ? 3 : 1,
-                              offset: const Offset(0, 4),
+                      },
+                      child: AnimatedScale(
+                        scale: _isDraggingChatButton ? 1.08 : 1.0,
+                        duration: const Duration(milliseconds: 150),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              colors: _isDraggingChatButton
+                                  ? [const Color(0xFF86EFAC), AppColors.mossAccent]
+                                  : [AppColors.mossAccent, const Color(0xFF22C55E)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
                             ),
-                          ],
-                          border: Border.all(
-                            color: Colors.white.withOpacity(0.4),
-                            width: 1.5,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.drag_indicator_rounded,
-                              size: 16,
-                              color: AppColors.background.withOpacity(0.75),
-                            ),
-                            const SizedBox(width: 4),
-                            const Icon(
-                              Icons.school_rounded,
-                              size: 18,
-                              color: AppColors.background,
-                            ),
-                            const SizedBox(width: 6),
-                            const Text(
-                              'AI Học Tập',
-                              style: TextStyle(
-                                color: AppColors.background,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 13,
-                                letterSpacing: 0.3,
+                            borderRadius: BorderRadius.circular(30),
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.mossAccent.withOpacity(_isDraggingChatButton ? 0.6 : 0.35),
+                                blurRadius: _isDraggingChatButton ? 20 : 12,
+                                spreadRadius: _isDraggingChatButton ? 3 : 1,
+                                offset: const Offset(0, 4),
                               ),
+                            ],
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.4),
+                              width: 1.5,
                             ),
-                            const SizedBox(width: 4),
-                            const Text(
-                              '🛡️',
-                              style: TextStyle(fontSize: 12),
-                            ),
-                          ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.drag_indicator_rounded,
+                                size: 16,
+                                color: AppColors.background.withOpacity(0.75),
+                              ),
+                              const SizedBox(width: 4),
+                              const Icon(
+                                Icons.school_rounded,
+                                size: 18,
+                                color: AppColors.background,
+                              ),
+                              const SizedBox(width: 6),
+                              const Text(
+                                'AI Học Tập',
+                                style: TextStyle(
+                                  color: AppColors.background,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 13,
+                                  letterSpacing: 0.3,
+                                ),
+                              ),
+                              const SizedBox(width: 4),
+                              const Text(
+                                '🛡️',
+                                style: TextStyle(fontSize: 12),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
