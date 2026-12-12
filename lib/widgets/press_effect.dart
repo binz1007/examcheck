@@ -29,13 +29,21 @@ class StrongRipple extends InteractiveInkFeatureFactory {
     double? radius,
     VoidCallback? onRemoved,
   }) {
-    final alpha = color.computeLuminance() > 0.5 ? 0.24 : 0.16;
+    // Chữ trắng: nút nền màu. Chữ sáng ở nền tối: loang nhẹ. Còn lại: đỏ gạch
+    final Color ink;
+    if (color.computeLuminance() > 0.95) {
+      ink = Colors.white.withValues(alpha: 0.24);
+    } else if (color.computeLuminance() > 0.5) {
+      ink = color.withValues(alpha: 0.14);
+    } else {
+      ink = AppColors.mossAccent.withValues(alpha: 0.16);
+    }
     final factory = _reduceMotion ? NoSplash.splashFactory : InkRipple.splashFactory;
     return factory.create(
       controller: controller,
       referenceBox: referenceBox,
       position: position,
-      color: color.withValues(alpha: alpha),
+      color: ink,
       textDirection: textDirection,
       containedInkWell: containedInkWell,
       rectCallback: rectCallback,

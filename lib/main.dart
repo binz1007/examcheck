@@ -61,6 +61,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   final service = DataService();
   int _currentIndex = 0;
   bool _isSidebarCollapsed = false;
+  bool _wasDark = AppColors.isDark;
 
   // Draggable Chatbox Button state (Tự do kéo thả dọc theo mép ngoài cùng bên phải)
   double _chatButtonY = double.infinity; // mặc định nằm sát đáy, không che nội dung
@@ -81,7 +82,19 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   }
 
   void _onServiceUpdate() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    // AppColors là biến tĩnh nên widget const không tự biết nền vừa đổi.
+    // Vẽ lại cả cây thay vì đổi key: đổi key sẽ xoá bài thi và đề đang soạn dở.
+    if (_wasDark != service.isDarkMode) {
+      _wasDark = service.isDarkMode;
+      (context as Element).visitChildren(_repaint);
+    }
+  }
+
+  static void _repaint(Element element) {
+    element.markNeedsBuild();
+    element.visitChildren(_repaint);
   }
 
   final List<String> _pageTitles = [
@@ -178,7 +191,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                         // Active Screen with IndexedStack or Animated Switcher
                         Expanded(
                           child: IndexedStack(
-                            key: ValueKey(service.isDarkMode),
                             index: _currentIndex,
                             children: [
                               DashboardScreen(onNavigateTab: _onNavigate),

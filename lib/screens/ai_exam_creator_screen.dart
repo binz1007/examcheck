@@ -407,10 +407,10 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                             spacing: 12,
                             runSpacing: 4,
                             children: [
-                              Text('• Nhận biết: 40%', style: TextStyle(fontSize: 11, color: Color(0xFF007979))),
-                              Text('• Thông hiểu: 30%', style: TextStyle(fontSize: 11, color: Color(0xFF1A7F43))),
-                              Text('• Vận dụng: 20%', style: TextStyle(fontSize: 11, color: Color(0xFF8F5B06))),
-                              Text('• VD Cao: 10%', style: TextStyle(fontSize: 11, color: Color(0xFFC9234A))),
+                              Text('• Nhận biết: 40%', style: TextStyle(fontSize: 11, color: AppColors.easy)),
+                              Text('• Thông hiểu: 30%', style: TextStyle(fontSize: 11, color: AppColors.positive)),
+                              Text('• Vận dụng: 20%', style: TextStyle(fontSize: 11, color: AppColors.warning)),
+                              Text('• VD Cao: 10%', style: TextStyle(fontSize: 11, color: AppColors.danger)),
                             ],
                           ),
                         ],
@@ -1098,7 +1098,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                         PressEffect(
                           child: IconButton(
                             onPressed: () => _removeManualQuestion(qIdx),
-                            icon: Icon(Icons.delete_outline, size: 18, color: Color(0xFFC9234A)),
+                            icon: Icon(Icons.delete_outline, size: 18, color: AppColors.danger),
                             tooltip: 'Xoá câu này',
                           ),
                         ),

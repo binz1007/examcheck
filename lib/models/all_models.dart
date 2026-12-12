@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 
 // ----------------- EXAM & QUESTION MODELS -----------------
 
 enum QuestionDifficulty {
-  nhanBiet('Nhận biết', Color(0xFF007979)),
-  thongHieu('Thông hiểu', Color(0xFF1A7F43)),
-  vanDung('Vận dụng', Color(0xFF8F5B06)),
-  vanDungCao('Vận dụng cao', Color(0xFFC9234A));
+  nhanBiet('Nhận biết'),
+  thongHieu('Thông hiểu'),
+  vanDung('Vận dụng'),
+  vanDungCao('Vận dụng cao');
 
   final String label;
-  final Color color;
-  const QuestionDifficulty(this.label, this.color);
+  const QuestionDifficulty(this.label);
+
+  // Getter để màu đổi theo nền sáng/tối
+  Color get color => switch (this) {
+        QuestionDifficulty.nhanBiet => AppColors.easy,
+        QuestionDifficulty.thongHieu => AppColors.positive,
+        QuestionDifficulty.vanDung => AppColors.warning,
+        QuestionDifficulty.vanDungCao => AppColors.danger,
+      };
 }
 
 class ExamQuestion {
@@ -200,14 +208,20 @@ class Student {
 // ----------------- ATTENDANCE MODEL -----------------
 
 enum AttendanceStatus {
-  present('Có mặt', Color(0xFF1A7F43)),
-  late('Đi trễ', Color(0xFF8F5B06)),
-  excused('Vắng có phép', Color(0xFF7B7266)),
-  unexcused('Vắng không phép', Color(0xFFC9234A));
+  present('Có mặt'),
+  late('Đi trễ'),
+  excused('Vắng có phép'),
+  unexcused('Vắng không phép');
 
   final String label;
-  final Color color;
-  const AttendanceStatus(this.label, this.color);
+  const AttendanceStatus(this.label);
+
+  Color get color => switch (this) {
+        AttendanceStatus.present => AppColors.positive,
+        AttendanceStatus.late => AppColors.warning,
+        AttendanceStatus.excused => AppColors.textMuted,
+        AttendanceStatus.unexcused => AppColors.danger,
+      };
 }
 
 class AttendanceItem {

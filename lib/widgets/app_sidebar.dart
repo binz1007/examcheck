@@ -382,7 +382,7 @@ class AppSidebar extends StatelessWidget {
               height: 36,
               padding: EdgeInsets.symmetric(horizontal: isCollapsed ? 0 : 8),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.elevated : Colors.transparent,
+                color: isSelected ? AppColors.elevated : AppColors.elevated.withValues(alpha: 0),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(

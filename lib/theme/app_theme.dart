@@ -47,6 +47,8 @@ class AppColors {
   static Color get success => positive;
   static Color get warning => isDark ? const Color(0xFFDDB04F) : const Color(0xFF8F5B06);
   static Color get danger => isDark ? const Color(0xFFF07A8F) : const Color(0xFFC9234A);
+  // Mức dễ nhất của câu hỏi, chỉ dùng để phân biệt độ khó
+  static Color get easy => isDark ? const Color(0xFF3AA9A2) : const Color(0xFF007979);
   static Color get chartNeutral => isDark ? const Color(0xFF5C564D) : const Color(0xFFCBC4B8);
   static const Color purple = Color(0xFF7B7266);
   static Color get gold => isDark ? const Color(0xFFDDB04F) : const Color(0xFF8F5B06);
@@ -150,7 +152,7 @@ class AppTheme {
       colorScheme: scheme,
       // Ấn vào thì loang màu; phần nhún nằm ở PressEffect
       splashFactory: const StrongRipple(),
-      splashColor: AppColors.mossAccent,
+      splashColor: AppColors.mossAccent.withValues(alpha: 0.16),
       highlightColor: Colors.transparent,
       textTheme: baseText.apply(
         bodyColor: AppColors.textPrimary,

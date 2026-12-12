@@ -1392,7 +1392,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: isCorrect ? const Color(0xFF1A7F43).withValues(alpha: 0.2) : AppColors.danger.withValues(alpha: 0.2),
+                                color: isCorrect ? AppColors.positive.withValues(alpha: 0.2) : AppColors.danger.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
@@ -1400,7 +1400,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
-                                  color: isCorrect ? const Color(0xFF1A7F43) : AppColors.danger,
+                                  color: isCorrect ? AppColors.positive : AppColors.danger,
                                 ),
                               ),
                             ),

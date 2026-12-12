@@ -478,8 +478,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 childAspectRatio: 2.5,
                 children: [
                   _statCard('Tổng học phí tháng này', '${currencyFormat.format(service.totalTuitionCollected + service.totalTuitionRemaining)}đ', AppColors.textPrimary, Icons.account_balance),
-                  _statCard('Đã thu thành công', '${currencyFormat.format(service.totalTuitionCollected)}đ', const Color(0xFF1A7F43), Icons.check_circle),
-                  _statCard('Còn nợ cần thu', '${currencyFormat.format(service.totalTuitionRemaining)}đ', const Color(0xFF8F5B06), Icons.pending_actions),
+                  _statCard('Đã thu thành công', '${currencyFormat.format(service.totalTuitionCollected)}đ', AppColors.positive, Icons.check_circle),
+                  _statCard('Còn nợ cần thu', '${currencyFormat.format(service.totalTuitionRemaining)}đ', AppColors.warning, Icons.pending_actions),
                 ],
               );
             },

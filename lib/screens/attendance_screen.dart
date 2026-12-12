@@ -166,9 +166,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   runSpacing: 10,
                   children: [
                     _counterBadge('Tổng số', '${service.attendanceList.length}', AppColors.textPrimary),
-                    _counterBadge('Có mặt', '${service.presentCount}', const Color(0xFF1A7F43)),
-                    _counterBadge('Đi trễ', '${service.lateCount}', const Color(0xFF8F5B06)),
-                    _counterBadge('Vắng mặt', '${service.absentCount}', const Color(0xFFC9234A)),
+                    _counterBadge('Có mặt', '${service.presentCount}', AppColors.positive),
+                    _counterBadge('Đi trễ', '${service.lateCount}', AppColors.warning),
+                    _counterBadge('Vắng mặt', '${service.absentCount}', AppColors.danger),
                   ],
                 ),
             trailing: Wrap(

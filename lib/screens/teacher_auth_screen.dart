@@ -329,11 +329,11 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: Color(0xFFC9234A)),
+          side: BorderSide(color: AppColors.danger),
         ),
         content: Row(
           children: [
-            const Icon(Icons.error_outline, color: Color(0xFFC9234A)),
+            Icon(Icons.error_outline, color: AppColors.danger),
             const SizedBox(width: 10),
             Expanded(child: Text(message, style: TextStyle(color: AppColors.textPrimary))),
           ],
@@ -439,7 +439,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                                 duration: const Duration(milliseconds: 200),
                                 padding: const EdgeInsets.symmetric(vertical: 8),
                                 decoration: BoxDecoration(
-                                  color: !_isStudentRole ? AppColors.mossPrimary : Colors.transparent,
+                                  color: !_isStudentRole ? AppColors.mossPrimary : AppColors.mossPrimary.withValues(alpha: 0),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Row(
@@ -476,7 +476,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                                 duration: const Duration(milliseconds: 200),
                                 padding: const EdgeInsets.symmetric(vertical: 8),
                                 decoration: BoxDecoration(
-                                  color: _isStudentRole ? AppColors.mossPrimary : Colors.transparent,
+                                  color: _isStudentRole ? AppColors.mossPrimary : AppColors.mossPrimary.withValues(alpha: 0),
                                   borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Row(
