@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/responsive_bar.dart';
 import '../utils/format.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
@@ -59,10 +60,8 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
+            child: ResponsiveBar(
+              leading: TextField(
                     controller: _searchController,
                     onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
@@ -70,9 +69,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                       prefixIcon: Icon(Icons.search, size: 20, color: AppColors.textMuted),
                     ),
                   ),
-                ),
-                const SizedBox(width: 14),
-                ElevatedButton.icon(
+              trailing: ElevatedButton.icon(
                   onPressed: () => _showAddStudentDialog(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.mossPrimary,
@@ -82,7 +79,6 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                   icon: const Icon(Icons.person_add, size: 17),
                   label: const Text('Thêm học sinh', style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
-              ],
             ),
           ),
 

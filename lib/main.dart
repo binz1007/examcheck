@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'theme/app_theme.dart';
 import 'widgets/app_sidebar.dart';
 import 'widgets/app_header.dart';
@@ -14,8 +15,18 @@ import 'screens/student_exam_room_screen.dart';
 import 'screens/educational_chat_screen.dart';
 import 'services/data_service.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Chờ font trước khi vẽ: chip và nút đo kích thước một lần, font tới trễ sẽ cắt chữ.
+  // Mạng chậm hoặc mất mạng thì tối đa 3 giây rồi vẫn mở app.
+  try {
+    await GoogleFonts.pendingFonts([
+      GoogleFonts.beVietnamPro(),
+      GoogleFonts.beVietnamPro(fontWeight: FontWeight.w500),
+      GoogleFonts.beVietnamPro(fontWeight: FontWeight.w600),
+      GoogleFonts.jetBrainsMono(),
+    ]).timeout(const Duration(seconds: 3));
+  } catch (_) {}
   runApp(const ExamCheckApp());
 }
 
@@ -191,7 +202,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
               // ===============================================================
               // DRAGGABLE CHATBOX BUTTON ANCHORED AT THE RIGHT EDGE
               // ===============================================================
-              if (_currentIndex != 9)
+              // Ẩn ở EduBot và ở phòng thi (nút che nút chuyển câu)
+              if (_currentIndex != 9 && _currentIndex != 8)
                 Positioned(
                   top: _chatButtonY.clamp(75.0, (constraints.maxHeight - (isDesktop ? 85.0 : 136.0)).clamp(75.0, double.infinity)),
                   right: _chatButtonRight,

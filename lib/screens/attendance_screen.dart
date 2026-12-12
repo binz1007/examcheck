@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import '../widgets/responsive_bar.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
@@ -79,6 +80,11 @@ class _AttendanceScreenState extends State<AttendanceScreen>
             ),
             child: TabBar(
               controller: _tabController,
+              // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
+              isScrollable: MediaQuery.sizeOf(context).width < 720,
+              tabAlignment: MediaQuery.sizeOf(context).width < 720
+                  ? TabAlignment.start
+                  : TabAlignment.fill,
               indicator: BoxDecoration(
                 color: AppColors.card,
                 borderRadius: BorderRadius.circular(10),
@@ -149,10 +155,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Wrap(
+          child: ResponsiveBar(
+            leading: Wrap(
                   spacing: 20,
                   runSpacing: 10,
                   children: [
@@ -162,8 +166,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                     _counterBadge('Vắng mặt', '${service.absentCount}', const Color(0xFFD64545)),
                   ],
                 ),
-              ),
-              Wrap(
+            trailing: Wrap(
                 spacing: 10,
                 runSpacing: 8,
                 children: [
@@ -216,7 +219,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   ),
                 ],
               ),
-            ],
           ),
         ),
 
@@ -230,11 +232,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
-          child: Row(
-            children: [
-              // Search Input
-              Expanded(
-                child: TextField(
+          child: ResponsiveBar(
+            leading: TextField(
                   controller: _searchController,
                   onChanged: (val) => setState(() => _searchQuery = val.trim()),
                   style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
@@ -258,13 +257,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         : null,
                   ),
                 ),
-              ),
-
-              const SizedBox(width: 12),
-
-              // Filter Chips
-              Wrap(
+            trailing: Wrap(
                 spacing: 6,
+                runSpacing: 6,
                 children: [
                   _statusFilterChip('Tất cả', null),
                   _statusFilterChip('Có mặt', AttendanceStatus.present),
@@ -273,7 +268,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   _statusFilterChip('Vắng K.phép', AttendanceStatus.unexcused),
                 ],
               ),
-            ],
           ),
         ),
 
@@ -591,7 +585,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                   color: isSelected ? status.color : AppColors.border,
-                                  width: isSelected ? 1.8 : 1.0,
+                                  width: isSelected ? 1.5 : 1.0,
                                 ),
                               ),
                               child: Row(
@@ -614,7 +608,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                                      color: isSelected ? Colors.white : AppColors.textSecondary,
+                                      color: isSelected ? AppColors.textPrimary : AppColors.textSecondary,
                                     ),
                                   ),
                                 ],

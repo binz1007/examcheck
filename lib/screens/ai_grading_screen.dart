@@ -126,6 +126,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             ),
             child: TabBar(
               controller: _tabController,
+              // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
+              isScrollable: MediaQuery.sizeOf(context).width < 720,
+              tabAlignment: MediaQuery.sizeOf(context).width < 720
+                  ? TabAlignment.start
+                  : TabAlignment.fill,
               indicator: BoxDecoration(
                 color: AppColors.card,
                 borderRadius: BorderRadius.circular(10),
@@ -181,6 +186,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
       children: [
         // Controls Header
         Container(
+          width: double.infinity,
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: AppColors.card,

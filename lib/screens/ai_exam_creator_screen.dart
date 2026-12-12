@@ -182,6 +182,11 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
             ),
             child: TabBar(
               controller: _tabController,
+              // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
+              isScrollable: MediaQuery.sizeOf(context).width < 720,
+              tabAlignment: MediaQuery.sizeOf(context).width < 720
+                  ? TabAlignment.start
+                  : TabAlignment.fill,
               indicator: BoxDecoration(
                 color: AppColors.card,
                 borderRadius: BorderRadius.circular(10),
@@ -390,8 +395,9 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                           Text('Ma trận nhận thức chuẩn BGD:',
                               style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.mossLight)),
                           SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 4,
                             children: [
                               Text('• Nhận biết: 40%', style: TextStyle(fontSize: 11, color: Color(0xFF007979))),
                               Text('• Thông hiểu: 30%', style: TextStyle(fontSize: 11, color: Color(0xFF1E8E4E))),

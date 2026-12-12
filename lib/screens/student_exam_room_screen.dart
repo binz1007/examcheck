@@ -778,7 +778,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         ),
                         icon: Icon(Icons.send_rounded, size: 14),
-                        label: Text('Nộp Bài', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
+                        label: Text('Nộp bài', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                       ),
                     ],
                   ),
@@ -926,7 +926,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
                     icon: const Icon(Icons.send_rounded, size: 16),
-                    label: const Text('Nộp Bài', style: TextStyle(fontWeight: FontWeight.w500)),
+                    label: const Text('Nộp bài', style: TextStyle(fontWeight: FontWeight.w500)),
                   ),
                 ],
               ),
@@ -960,7 +960,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                   border: Border.all(color: AppColors.mossAccent),
                                 ),
                                 child: Text(
-                                  'CÂU ${_currentQuestionIndex + 1} / ${exam.questions.length}',
+                                  'Câu ${_currentQuestionIndex + 1} / ${exam.questions.length}',
                                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.mossAccent),
                                 ),
                               ),
@@ -1058,7 +1058,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                     ? () => setState(() => _currentQuestionIndex--)
                                     : null,
                                 icon: Icon(Icons.arrow_back, size: 16),
-                                label: Text('Câu Trước'),
+                                label: Text('Câu trước'),
                               ),
                               if (_currentQuestionIndex < exam.questions.length - 1)
                                 ElevatedButton.icon(

@@ -387,7 +387,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                         ),
                         child: Icon(
                           _isStudentRole ? Icons.school : Icons.person_pin,
-                          color: AppColors.textPrimary,
+                          color: Colors.white,
                           size: 22,
                         ),
                       ),
@@ -1076,7 +1076,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                icon: Icon(Icons.rocket_launch, size: 20),
+                icon: Icon(Icons.arrow_forward, size: 20),
                 label: Text(
                   'Đăng ký tài khoản & bắt đầu dùng Studio',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
