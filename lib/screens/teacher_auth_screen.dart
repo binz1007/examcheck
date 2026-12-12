@@ -169,7 +169,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             Expanded(
               child: Text(
                 'Chúc mừng Thầy/Cô $name đã đăng ký thành công tài khoản giáo viên',
-                style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
+                style: TextStyle(fontWeight: FontWeight.w500, color: AppColors.textPrimary),
               ),
             ),
           ],
@@ -272,7 +272,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             Expanded(
               child: Text(
                 'Đăng ký thành công học sinh $name ($code - $_selectedStuClass). Sẵn sàng làm bài thi & bài tập.',
-                style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
+                style: TextStyle(fontWeight: FontWeight.w500, color: AppColors.textPrimary),
               ),
             ),
           ],
@@ -324,7 +324,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        backgroundColor: const Color(0xFF3A1F1D),
+        backgroundColor: AppColors.elevated,
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -334,7 +334,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
           children: [
             const Icon(Icons.error_outline, color: Color(0xFFD64545)),
             const SizedBox(width: 10),
-            Expanded(child: Text(message, style: const TextStyle(color: Colors.white))),
+            Expanded(child: Text(message, style: TextStyle(color: AppColors.textPrimary))),
           ],
         ),
       ),
@@ -649,7 +649,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                             value: _selectedStuClass,
                             dropdownColor: AppColors.card,
                             isExpanded: true,
-                            style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
+                            style: AppTheme.withFont(TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
                             items: service.availableClasses
                                 .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                                 .toList(),
@@ -996,7 +996,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                             value: _selectedSubject,
                             dropdownColor: AppColors.card,
                             isExpanded: true,
-                            style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
+                            style: AppTheme.withFont(TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
                             items: subjects
                                 .map((s) => DropdownMenuItem(value: s, child: Text(s)))
                                 .toList(),

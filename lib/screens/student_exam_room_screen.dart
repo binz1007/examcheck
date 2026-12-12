@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../widgets/responsive_bar.dart';
 import '../utils/format.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
@@ -141,7 +142,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
             const SizedBox(width: 10),
             Text(
               'Nộp bài thành công. AI đã chấm: ${formatScore(result.score)} / 10 điểm.',
-              style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
+              style: TextStyle(fontWeight: FontWeight.w500, color: AppColors.textPrimary),
             ),
           ],
         ),
@@ -1232,6 +1233,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
 
     final exam = service.exams.firstWhere((e) => e.id == sub.examId, orElse: () => service.exams.first);
     final isHigh = sub.score >= 8.0;
+    final isNarrow = MediaQuery.sizeOf(context).width < 600;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 96),
@@ -1243,7 +1245,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
             children: [
               // Score Banner Card
               Container(
-                padding: const EdgeInsets.all(28),
+                padding: EdgeInsets.all(isNarrow ? 16 : 28),
                 decoration: BoxDecoration(
                   color: AppColors.card,
                   borderRadius: BorderRadius.circular(16),
@@ -1252,7 +1254,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                 child: Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                      padding: EdgeInsets.symmetric(horizontal: isNarrow ? 16 : 24, vertical: isNarrow ? 12 : 16),
                       decoration: BoxDecoration(
                         gradient: AppColors.primaryGradient,
                         borderRadius: BorderRadius.circular(16),
@@ -1261,7 +1263,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                         children: [
                           Text(
                             formatScore(sub.score),
-                            style: TextStyle(fontSize: 42, fontWeight: FontWeight.w600, color: Colors.white),
+                            style: TextStyle(fontSize: isNarrow ? 28 : 42, fontWeight: FontWeight.w600, color: Colors.white),
                           ),
                           Text('Điểm / 10', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.white70)),
                         ],
@@ -1283,7 +1285,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Đúng ${sub.correctCount}/${sub.totalCount} câu hỏi (${((sub.correctCount / sub.totalCount) * 100).toStringAsFixed(1)}%) • Điểm đã được gửi về Sổ Điểm Giáo Viên',
+                            'Đúng ${sub.correctCount}/${sub.totalCount} câu hỏi (${((sub.correctCount / sub.totalCount) * 100).toStringAsFixed(1)}%) • Điểm đã được gửi về sổ điểm giáo viên',
                             style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                           ),
                         ],
@@ -1296,10 +1298,9 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
               const SizedBox(height: 24),
 
               // Action Buttons
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
+              ResponsiveBar(
+                breakpoint: 560,
+                leading: ElevatedButton.icon(
                       onPressed: () {
                         setState(() {
                           _stage = 0; // Return to Register / Pick exam
@@ -1313,17 +1314,12 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       icon: Icon(Icons.replay, size: 16),
                       label: Text('Làm bài thi khác'),
                     ),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: ElevatedButton.icon(
+                trailing: ElevatedButton.icon(
                       onPressed: widget.onBackToTeacherStudio,
                       style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
                       icon: Icon(Icons.school, size: 16),
                       label: Text('Về Studio giáo viên (xem sổ điểm)', style: TextStyle(fontWeight: FontWeight.w500)),
                     ),
-                  ),
-                ],
               ),
 
               const SizedBox(height: 24),

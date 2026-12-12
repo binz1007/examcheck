@@ -480,7 +480,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           onPressed: () => service.payTuition(item.id),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(horizontal: 12),
-                            textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                            textStyle: AppTheme.withFont(
+                              const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                            ),
                           ),
                           child: const Text('Ghi nhận đã thu'),
                         ),

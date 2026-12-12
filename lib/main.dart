@@ -243,8 +243,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 150),
                         curve: Curves.easeOutCubic,
-                        height: 40,
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        height: isDesktop ? 40 : 44,
+                        padding: EdgeInsets.symmetric(horizontal: isDesktop ? 12 : 13),
                         decoration: BoxDecoration(
                           color: AppColors.card,
                           borderRadius: BorderRadius.circular(10),
@@ -259,15 +259,18 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(Icons.forum_outlined, size: 16, color: AppColors.mossAccent),
-                            const SizedBox(width: 8),
-                            Text(
-                              'Hỏi EduBot',
-                              style: TextStyle(
-                                color: AppColors.textPrimary,
-                                fontWeight: FontWeight.w500,
-                                fontSize: 14,
+                            // Điện thoại chỉ hiện icon để không che nội dung
+                            if (isDesktop) ...[
+                              const SizedBox(width: 8),
+                              Text(
+                                'Hỏi EduBot',
+                                style: TextStyle(
+                                  color: AppColors.textPrimary,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14,
+                                ),
                               ),
-                            ),
+                            ],
                           ],
                         ),
                       ),

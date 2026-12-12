@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../widgets/responsive_bar.dart';
 import '../utils/format.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
@@ -78,11 +79,13 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             children: [
               Icon(Icons.check_circle, color: AppColors.mossAccent, size: 20),
               const SizedBox(width: 10),
-              Text(
-                'AI đã quét & chấm xong bài ${newResult.studentName} • Điểm: ${formatScore(newResult.score)}/10 (0.32s)',
-                style: TextStyle(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w500,
+              Expanded(
+                child: Text(
+                  'AI đã quét & chấm xong bài ${newResult.studentName} • Điểm: ${formatScore(newResult.score)}/10 (0,32 giây)',
+                  style: TextStyle(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],
@@ -218,11 +221,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                             child: DropdownButton<String>(
                               value: service.exams.first.title,
                               dropdownColor: AppColors.card,
-                              style: TextStyle(
+                              style: AppTheme.withFont(TextStyle(
                                 color: AppColors.textPrimary,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
-                              ),
+                              )),
                               items: service.exams.map((e) {
                                 return DropdownMenuItem(
                                   value: e.title,
@@ -248,11 +251,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                             child: DropdownButton<String>(
                               value: _selectedExamCode,
                               dropdownColor: AppColors.card,
-                              style: TextStyle(
+                              style: AppTheme.withFont(TextStyle(
                                 color: AppColors.mossAccent,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
-                              ),
+                              )),
                               items: ['Mã 101', 'Mã 102', 'Mã 103', 'Mã 104', 'Tự nhận diện AI']
                                   .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                                   .toList(),
@@ -971,9 +974,10 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
-          child: Row(
-            children: [
-              Container(
+          child: ResponsiveBar(
+            leading: Row(
+              children: [
+                Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: AppColors.mossDeep,
@@ -982,8 +986,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 ),
                 child: Icon(Icons.history_edu, color: AppColors.textMuted, size: 24),
               ),
-              const SizedBox(width: 14),
-              Expanded(
+                const SizedBox(width: 14),
+                Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1003,8 +1007,9 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   ],
                 ),
               ),
-              // Switch Student Essay
-              Container(
+              ],
+            ),
+            trailing: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.canvas,
@@ -1015,11 +1020,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   child: DropdownButton<int>(
                     value: _selectedEssayIndex,
                     dropdownColor: AppColors.card,
-                    style: TextStyle(
+                    style: AppTheme.withFont(TextStyle(
                       color: AppColors.textPrimary,
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
-                    ),
+                    )),
                     items: List.generate(service.essayResults.length, (idx) {
                       return DropdownMenuItem(
                         value: idx,
@@ -1032,7 +1037,6 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   ),
                 ),
               ),
-            ],
           ),
         ),
 
@@ -1062,14 +1066,17 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Bài làm của thí sinh (đã OCR Văn bản)',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.textPrimary,
+                            Expanded(
+                              child: Text(
+                                'Bài làm của thí sinh (đã OCR)',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
                             ),
+                            const SizedBox(width: 8),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
@@ -1239,7 +1246,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                       ),
                                     ),
                                     Text(
-                                      '${c.awardedScore}/${c.maxScore}đ',
+                                      '${formatScore(c.awardedScore)} / ${formatScore(c.maxScore)}',
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
@@ -1317,10 +1324,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
+          ResponsiveBar(
+            leading: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -1338,7 +1343,10 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   ),
                 ],
               ),
-              Container(
+            trailing: Align(
+              alignment: Alignment.centerLeft,
+              widthFactor: 1,
+              child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFF1E8E4E).withOpacity(0.15),
@@ -1346,6 +1354,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   border: Border.all(color: const Color(0xFF1E8E4E)),
                 ),
                 child: const Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(Icons.fiber_manual_record, color: Color(0xFF1E8E4E), size: 10),
                     SizedBox(width: 6),
@@ -1360,11 +1369,18 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   ],
                 ),
               ),
-            ],
+            ),
           ),
           const SizedBox(height: 20),
-          Table(
+          // Màn hẹp: bảng cuộn ngang thay vì bóp cột
+          LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: SizedBox(
+                width: constraints.maxWidth < 760 ? 760 : constraints.maxWidth,
+                child: Table(
             border: TableBorder.all(color: AppColors.border, width: 1, borderRadius: BorderRadius.circular(10)),
+            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
             columnWidths: const {
               0: FlexColumnWidth(2.5),
               1: FlexColumnWidth(1.5),
@@ -1382,15 +1398,18 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   _tableHead('Tiến độ nộp'),
                   _tableHead('Cảnh báo chuyển tab'),
                   _tableHead('Điểm AI tạm tính'),
-                  _tableHead('Hành Động'),
+                  _tableHead('Nhật ký'),
                 ],
               ),
-              _proctorRow('Nguyễn Minh An', '08:00:15', '40/40 câu', '0 lần (An toàn)', '9.0 đ', false),
-              _proctorRow('Trần Bảo Châu', '08:00:10', '40/40 câu', '0 lần (An toàn)', '9.5 đ', false),
-              _proctorRow('Lê Quốc Dũng', '08:03:40', '32/40 câu', '3 lần rời màn hình', '7.25 đ', true),
-              _proctorRow('Phạm Gia Hân', '08:00:05', '40/40 câu', '0 lần (An toàn)', '9.75 đ', false),
-              _proctorRow('Vũ Hoàng Long', '08:01:20', '38/40 câu', '1 lần chuyển tab (12s)', '8.0 đ', true),
+              _proctorRow('Nguyễn Minh An', '08:00:15', '40/40 câu', '0 lần (An toàn)', '9,0', false),
+              _proctorRow('Trần Bảo Châu', '08:00:10', '40/40 câu', '0 lần (An toàn)', '9,5', false),
+              _proctorRow('Lê Quốc Dũng', '08:03:40', '32/40 câu', '3 lần rời màn hình', '7,25', true),
+              _proctorRow('Phạm Gia Hân', '08:00:05', '40/40 câu', '0 lần (An toàn)', '9,75', false),
+              _proctorRow('Vũ Hoàng Long', '08:01:20', '38/40 câu', '1 lần chuyển tab (12s)', '8,0', true),
             ],
+          ),
+              ),
+            ),
           ),
         ],
       ),
@@ -1463,7 +1482,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               minimumSize: Size.zero,
             ),
-            child: const Text('Xem log', style: TextStyle(fontSize: 11)),
+            child: const Text('Xem', style: TextStyle(fontSize: 11)),
           ),
         ),
       ],
@@ -1794,7 +1813,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                   textBaseline: TextBaseline.alphabetic,
                   children: [
                     Text(
-                      res.score.toStringAsFixed(2),
+                      formatScore(res.score),
                       style: TextStyle(
                         fontSize: 52,
                         fontWeight: FontWeight.w600,
@@ -2175,11 +2194,11 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                     child: DropdownButton<String>(
                       value: _selectedStudentCode,
                       dropdownColor: AppColors.card,
-                      style: TextStyle(
+                      style: AppTheme.withFont(TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                      ),
+                      )),
                       isExpanded: true,
                       items: _sampleStudents.map((s) {
                         return DropdownMenuItem(

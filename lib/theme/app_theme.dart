@@ -83,6 +83,10 @@ class AppTheme {
   static TextStyle _font(double size, {Color? color, FontWeight weight = FontWeight.w400}) =>
       GoogleFonts.beVietnamPro(fontSize: size, color: color, fontWeight: weight, letterSpacing: 0);
 
+  /// Gắn font của app cho style mà widget không tự kế thừa (dropdown, textStyle của nút).
+  static TextStyle withFont(TextStyle style) =>
+      GoogleFonts.beVietnamPro(textStyle: style, letterSpacing: 0);
+
   // Material giãn chữ mặc định tới 0.5px, làm tiếng Việt có dấu bị rời
   static TextTheme _noTracking(TextTheme t) => t.copyWith(
         displayLarge: t.displayLarge?.copyWith(letterSpacing: 0),
@@ -109,7 +113,8 @@ class AppTheme {
     ));
 
     final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
-    const buttonPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 12);
+    const buttonPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 8);
+    const buttonSize = Size(64, 40);
     final buttonText = _font(14, weight: FontWeight.w500);
 
     final scheme = isDark
@@ -208,6 +213,9 @@ class AppTheme {
           elevation: 0,
           shadowColor: Colors.transparent,
           padding: buttonPadding,
+          minimumSize: buttonSize,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.standard,
           shape: buttonShape,
           textStyle: buttonText,
         ),
@@ -217,6 +225,9 @@ class AppTheme {
           backgroundColor: AppColors.mossPrimary,
           foregroundColor: Colors.white,
           padding: buttonPadding,
+          minimumSize: buttonSize,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.standard,
           shape: buttonShape,
           textStyle: buttonText,
         ),
@@ -227,6 +238,9 @@ class AppTheme {
           backgroundColor: AppColors.card,
           side: BorderSide(color: AppColors.border),
           padding: buttonPadding,
+          minimumSize: buttonSize,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.standard,
           shape: buttonShape,
           textStyle: buttonText,
         ),

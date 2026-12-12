@@ -158,7 +158,7 @@ class AppHeader extends StatelessWidget {
                           ),
                         ))
                     .toList(),
-                style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
+                style: AppTheme.withFont(TextStyle(color: AppColors.textPrimary, fontSize: 14)),
                 items: service.availableClasses.map((c) {
                   final isCurrent = c == service.selectedClass;
                   return DropdownMenuItem(

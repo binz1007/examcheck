@@ -271,7 +271,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     DropdownButtonFormField<String>(
                       value: _selectedAiModel,
                       dropdownColor: AppColors.card,
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textPrimary),
+                      style: AppTheme.withFont(TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
                       decoration: InputDecoration(
                         labelText: 'Mô hình AI chủ đạo',
                         labelStyle: TextStyle(fontSize: 13, color: AppColors.textSecondary),

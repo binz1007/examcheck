@@ -154,9 +154,11 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
             children: [
               Icon(Icons.auto_awesome, color: AppColors.textMuted),
               const SizedBox(width: 10),
-              Text(
-                'AI đã sinh thành công đề thi $_questionCount câu kèm 4 mã đề & đáp án',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500),
+              Expanded(
+                child: Text(
+                  'AI đã sinh thành công đề thi $_questionCount câu kèm 4 mã đề & đáp án',
+                  style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w500),
+                ),
               ),
             ],
           ),
@@ -383,6 +385,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
 
                     // Cognitive Matrix Distribution
                     Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: AppColors.canvas,
@@ -782,7 +785,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                               value: _manualSubject,
                               dropdownColor: AppColors.card,
                               isExpanded: true,
-                              style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
+                              style: AppTheme.withFont(TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
                               items: subjects
                                   .map((s) => DropdownMenuItem(value: s, child: Text(s)))
                                   .toList(),
@@ -818,7 +821,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                               isDense: true,
                               dropdownColor: AppColors.card,
                               isExpanded: true,
-                              style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
+                              style: AppTheme.withFont(TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
                               items: ['Lớp 12', 'Lớp 11', 'Lớp 10', 'Lớp 9', 'Lớp 8', 'Lớp 7', 'Lớp 6']
                                   .map((g) => DropdownMenuItem(value: g, child: Text(g)))
                                   .toList(),
@@ -854,7 +857,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                               isDense: true,
                               dropdownColor: AppColors.card,
                               isExpanded: true,
-                              style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
+                              style: AppTheme.withFont(TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
                               items: [15, 30, 45, 60, 90, 120]
                                   .map((d) => DropdownMenuItem(value: d, child: Text('$d phút')))
                                   .toList(),
@@ -1036,11 +1039,11 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                             value: q.difficulty,
                             dropdownColor: AppColors.card,
                             isDense: true,
-                            style: TextStyle(
+                            style: AppTheme.withFont(TextStyle(
                               color: q.difficulty.color,
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                            ),
+                            )),
                             items: QuestionDifficulty.values.map((d) {
                               return DropdownMenuItem(
                                 value: d,
@@ -1392,7 +1395,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
             Expanded(
               child: Text(
                 'Đã lưu thành công đề thi "${newExam.title}" (${questions.length} câu) vào kho của bạn',
-                style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
+                style: TextStyle(fontWeight: FontWeight.w500, color: AppColors.textPrimary),
               ),
             ),
           ],
@@ -1638,7 +1641,7 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                   child: DropdownButton<String>(
                     value: _libraryFilterSubject,
                     dropdownColor: AppColors.card,
-                    style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
+                    style: AppTheme.withFont(TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500)),
                     items: ['Tất cả', ...subjects]
                         .map((s) => DropdownMenuItem(value: s, child: Text(s)))
                         .toList(),
