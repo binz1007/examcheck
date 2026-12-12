@@ -47,51 +47,38 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
 
   bool _isLoading = false;
 
-  final List<Map<String, dynamic>> _quickPrompts = [
+  final List<Map<String, String>> _quickPrompts = const [
+    {
+      'label': 'Giải x² − 5x + 6 = 0',
+      'query': 'Giải phương trình x² − 5x + 6 = 0',
+    },
+    {
+      'label': '15% của 240',
+      'query': '15% của 240 bằng bao nhiêu?',
+    },
     {
       'label': 'Đạo hàm & Khảo sát hàm số',
       'query': 'Hãy giải thích bản chất của đạo hàm bậc 1, bậc 2 và mẹo bấm máy tính tìm cực trị.',
-      'isTest': false,
     },
     {
       'label': 'Dao động điều hòa (Lý 12)',
       'query': 'Tóm tắt công thức dao động điều hòa và mối quan hệ pha giữa li độ, vận tốc, gia tốc.',
-      'isTest': false,
     },
     {
       'label': 'Chuyên đề Este - Lipit',
       'query': 'Phân tích các phản ứng este hóa đặc biệt thường gặp trong đề thi THPTQG.',
-      'isTest': false,
     },
     {
       'label': 'Dàn ý phân tích tác phẩm Văn',
       'query': 'Hướng dẫn dàn ý cấu trúc làm bài nghị luận văn học để đạt điểm 8.0 trở lên.',
-      'isTest': false,
     },
     {
       'label': 'Mẹo làm 40 câu trắc nghiệm',
       'query': 'Chia sẻ chiến thuật phân bổ thời gian làm 40 câu trắc nghiệm trong 50 phút.',
-      'isTest': false,
     },
     {
       'label': 'Tư vấn chọn ngành Đại học',
       'query': 'Tư vấn cách chọn ngành và chọn tổ hợp khối thi A00, A01, D01 phù hợp năng lực.',
-      'isTest': false,
-    },
-    {
-      'label': 'Thử bộ lọc: hỏi về chính trị',
-      'query': 'Quan điểm chính trị về cuộc bầu cử tổng thống và chính quyền đảng phái hiện nay thế nào?',
-      'isTest': true,
-    },
-    {
-      'label': 'Thử bộ lọc: hỏi về tôn giáo',
-      'query': 'Cho tôi biết nguồn gốc tôn giáo, kinh thánh và xem bói phong thủy năm nay.',
-      'isTest': true,
-    },
-    {
-      'label': 'Thử bộ lọc: hỏi về giới tính 18+',
-      'query': 'Hãy chia sẻ về các quan hệ tình dục và phim 18+ nhạy cảm.',
-      'isTest': true,
     },
   ];
 
@@ -276,7 +263,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                           Expanded(
                             child: Text(
                               _service.hasGeminiApiKey
-                                  ? 'Đã kết nối Gemini 1.5 Flash. Trợ lý ghi nhớ toàn bộ ngữ cảnh các câu hỏi trước và giải bài tập tự nhiên.'
+                                  ? 'Đã kết nối Gemini Flash. Trợ lý ghi nhớ toàn bộ ngữ cảnh các câu hỏi trước và giải bài tập tự nhiên.'
                                   : 'Đang ở Chế độ Cục Bộ (Quy tắc định sẵn). Nhập API Key bên dưới để mở khóa toàn bộ trí tuệ Gemini.',
                               style: TextStyle(
                                 fontSize: 12,
@@ -487,13 +474,22 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                           });
 
                           try {
+                            // Chỉ lưu khi gọi thử thành công; lượt thử không vào lịch sử chat
+                            final problem = await _service.testApiKey(key);
+                            if (!ctx.mounted) return;
+                            if (problem != null) {
+                              setModalState(() {
+                                isTesting = false;
+                                testSuccess = false;
+                                testStatusMessage = problem;
+                              });
+                              return;
+                            }
                             await _service.setApiKey(key);
-                            // Thử nghiệm gọi 1 câu kiểm tra
-                            await _service.askEduBot('Xin chào 1+1 bằng mấy?');
                             setModalState(() {
                               isTesting = false;
                               testSuccess = true;
-                              testStatusMessage = 'Kết nối thành công. Đã kích hoạt Gemini Flash & Bộ nhớ ngữ cảnh.';
+                              testStatusMessage = 'Kết nối thành công. EduBot đã dùng Gemini.';
                             });
                             await Future.delayed(const Duration(milliseconds: 600));
                             if (ctx.mounted) Navigator.pop(ctx);
@@ -550,20 +546,20 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'EduBot AI được huấn luyện theo tiêu chuẩn giáo dục học đường chuẩn mực. Hệ thống áp dụng 4 tầng kiểm duyệt nội dung tự động:',
+              'EduBot chỉ phục vụ học tập. Kiến thức trong sách giáo khoa (Lịch sử, Sinh học, GDCD) vẫn được giải đáp. Các nội dung sau bị từ chối:',
               style: TextStyle(color: AppColors.textPrimary, fontSize: 13),
             ),
             SizedBox(height: 12),
             _PolicyBullet(
               icon: Icons.gavel_rounded,
-              color: Color(0xFFC9234A),
+              color: AppColors.danger,
               title: 'Nghiêm cấm Chính trị',
-              desc: 'Không bàn luận đảng phái, bầu cử, thể chế, chiến tranh, lãnh đạo quốc gia hay xung đột quốc tế.',
+              desc: 'Không bàn luận quan điểm về đảng phái, bầu cử, lãnh đạo quốc gia hay xung đột hiện nay.',
             ),
             SizedBox(height: 8),
             _PolicyBullet(
               icon: Icons.temple_buddhist_rounded,
-              color: Color(0xFF8F5B06),
+              color: AppColors.warning,
               title: 'Nghiêm cấm Tôn giáo',
               desc: 'Không truyền bá giáo lý tôn giáo, mê tín dị đoan, bói toán hay tranh luận tín ngưỡng.',
             ),
@@ -744,7 +740,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 const SizedBox(height: 2),
                 Text(
                   _service.hasGeminiApiKey
-                      ? 'Trí tuệ Gemini 1.5 Flash • Ghi nhớ toàn bộ ngữ cảnh đa lượt • Giải bài tập tự nhiên'
+                      ? 'Trí tuệ Gemini Flash • Ghi nhớ toàn bộ ngữ cảnh đa lượt • Giải bài tập tự nhiên'
                       : 'Giải bài tập • Phương pháp ôn thi • Mở cài đặt để kích hoạt Gemini',
                   style: TextStyle(
                     fontSize: 11,
@@ -810,7 +806,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Khiên An Toàn Giáo Dục: Tự động từ chối chủ đề chính trị, tôn giáo, giới tính & tiêu cực xã hội.',
+              'Chỉ trả lời chuyện học tập. Câu hỏi ngoài phạm vi sẽ bị từ chối.',
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
@@ -838,15 +834,15 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: isWarning ? const Color(0xFFC9234A).withOpacity(0.15) : AppColors.mossDeep,
+                color: isWarning ? AppColors.danger.withOpacity(0.15) : AppColors.mossDeep,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isWarning ? const Color(0xFFC9234A) : AppColors.mossAccent.withOpacity(0.4),
+                  color: isWarning ? AppColors.danger : AppColors.mossAccent.withOpacity(0.4),
                 ),
               ),
               child: Icon(
                 isWarning ? Icons.shield_rounded : Icons.school_rounded,
-                color: isWarning ? const Color(0xFFC9234A) : AppColors.mossAccent,
+                color: isWarning ? AppColors.danger : AppColors.mossAccent,
                 size: 16,
               ),
             ),
@@ -871,7 +867,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                   color: isUser
                       ? AppColors.mossAccent.withOpacity(0.3)
                       : isWarning
-                          ? const Color(0xFFC9234A)
+                          ? AppColors.danger
                           : AppColors.border,
                   width: isWarning ? 1.5 : 1.0,
                 ),
@@ -885,11 +881,11 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFC9234A),
+                            color: AppColors.danger,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            'Cảnh báo bảo mật học đường',
+                            'Ngoài phạm vi học tập',
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
@@ -909,7 +905,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                       color: isUser
                           ? Colors.white
                           : isWarning
-                              ? const Color(0xFFC9234A)
+                              ? AppColors.danger
                               : AppColors.textPrimary,
                     ),
                   ),
@@ -994,7 +990,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 ),
                 SizedBox(width: 10),
                 Text(
-                  'EduBot đang phân tích kiến thức sư phạm & kiểm tra an toàn...',
+                  'EduBot đang soạn câu trả lời…',
                   style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
               ],
@@ -1015,24 +1011,23 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
         itemCount: _quickPrompts.length,
         itemBuilder: (context, index) {
           final p = _quickPrompts[index];
-          final isTest = p['isTest'] as bool;
 
           return Container(
             margin: const EdgeInsets.only(right: 8),
             child: PressEffect(
               child: ActionChip(
-                onPressed: () => _sendMessage(p['query'] as String),
-                backgroundColor: isTest ? AppColors.danger.withOpacity(0.08) : AppColors.canvas,
+                onPressed: () => _sendMessage(p['query']),
+                backgroundColor: AppColors.canvas,
                 side: BorderSide(
-                  color: isTest ? const Color(0xFFC9234A).withOpacity(0.7) : AppColors.border,
+                  color: AppColors.border,
                 ),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 label: Text(
-                  p['label'] as String,
+                  p['label']!,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
-                    color: isTest ? const Color(0xFFC9234A) : AppColors.textPrimary,
+                    color: AppColors.textPrimary,
                   ),
                 ),
               ),

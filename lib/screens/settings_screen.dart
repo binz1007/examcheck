@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/data_service.dart';
+import '../services/educational_ai_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/press_effect.dart';
 
@@ -18,8 +19,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _enableAutoZalo = true;
   bool _enableOcrHandwriting = true;
 
-  final _apiKeyController = TextEditingController(text: 'AIzaSyA88x_demo_gemini_key_examcheck_secure');
+  final _apiKeyController = TextEditingController();
   final _zaloOaController = TextEditingController(text: 'Zalo_OA_TDE_School_Official');
+
+  @override
+  void initState() {
+    super.initState();
+    // Dùng chung khoá với EduBot, nhập ở đâu cũng được
+    final eduBot = EducationalAiService();
+    eduBot.init().then((_) {
+      if (mounted) _apiKeyController.text = eduBot.geminiApiKey ?? '';
+    });
+  }
 
   @override
   void dispose() {
@@ -311,7 +322,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       obscureText: true,
                       style: TextStyle(fontSize: 14, color: AppColors.textPrimary, fontFamily: 'monospace'),
                       decoration: InputDecoration(
-                        labelText: 'API Secret Key',
+                        labelText: 'Gemini API key (dùng cho EduBot)',
                         labelStyle: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                         filled: true,
                         fillColor: isDark ? AppColors.canvas : const Color(0xFFF6F5F2),
@@ -440,7 +451,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 alignment: Alignment.centerRight,
                 child: PressEffect(
                   child: ElevatedButton.icon(
-                    onPressed: () {
+                    onPressed: () async {
+                      await EducationalAiService().setApiKey(_apiKeyController.text);
+                      if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(content: Text('Đã lưu cài đặt hệ thống & cấu hình AI Engine thành công')),
                       );
