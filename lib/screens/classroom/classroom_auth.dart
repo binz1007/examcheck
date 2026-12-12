@@ -75,6 +75,10 @@ class _ClassroomAuthState extends State<ClassroomAuth> {
                     ],
                     selected: {_asTeacher},
                     showSelectedIcon: false,
+                    style: SegmentedButton.styleFrom(
+                      side: BorderSide(color: AppColors.border),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
                     onSelectionChanged: (value) => setState(() => _asTeacher = value.first),
                   ),
                   const SizedBox(height: 12),

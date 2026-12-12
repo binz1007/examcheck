@@ -306,7 +306,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             ],
           ),
           // Mobile Bottom Bar if not on desktop
-          bottomNavigationBar: isDesktop
+          // Thanh dưới chỉ có 5 mục đầu; ở mục khác thì ẩn để không sáng nhầm
+          bottomNavigationBar: isDesktop || _currentIndex > 4
               ? null
               : Container(
                   decoration: BoxDecoration(

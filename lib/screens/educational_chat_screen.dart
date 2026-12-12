@@ -1059,6 +1059,10 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                   child: TextField(
                     controller: _inputController,
                     focusNode: _inputFocusNode,
+                    // Enter để gửi, và giữ con trỏ trong ô để hỏi tiếp
+                    keyboardType: TextInputType.text,
+                    textInputAction: TextInputAction.send,
+                    onEditingComplete: () {},
                     onSubmitted: (_) => _sendMessage(),
                     style: TextStyle(fontSize: 14, color: AppColors.textPrimary),
                     maxLines: 2,

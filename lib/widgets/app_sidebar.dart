@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../config/cloud_config.dart';
+import '../services/cloud_api.dart';
 import '../services/data_service.dart';
 import '../screens/teacher_auth_screen.dart';
 import 'bubble_mark.dart';
@@ -126,62 +127,81 @@ class AppSidebar extends StatelessWidget {
             ),
           ),
 
-          // Hồ sơ giáo viên
-          Padding(
-            padding: const EdgeInsets.all(12),
-            child: Material(
-              color: Colors.transparent,
-              child: PressEffect(
-                child: InkWell(
-                  onTap: () => _openTeacherAccountDialog(context),
-                  borderRadius: BorderRadius.circular(8),
-                  hoverColor: AppColors.cardHover,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Row(
-                      mainAxisAlignment: isCollapsed
-                          ? MainAxisAlignment.center
-                          : MainAxisAlignment.start,
-                      children: [
-                        _avatar((DataService().currentTeacher?.name ?? 'GV'), 32),
-                        if (!isCollapsed) ...[
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  DataService().currentTeacher?.name ?? 'Tài khoản giáo viên',
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.textPrimary,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  '${DataService().currentTeacher?.subject ?? 'Môn học'} · ${DataService().currentTeacher?.schoolName ?? 'Trường'}',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: AppColors.textMuted,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ],
+          // Tài khoản
+          ListenableBuilder(
+            listenable: CloudApi(),
+            builder: (context, _) => _accountCard(context),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Có máy chủ thì hiện tài khoản thật, không hiện giáo viên mẫu.
+  Widget _accountCard(BuildContext context) {
+    final String name;
+    final String detail;
+    if (CloudConfig.isConfigured) {
+      final api = CloudApi();
+      name = api.isSignedIn ? api.fullName : 'Chưa đăng nhập';
+      detail = api.isSignedIn ? (api.isTeacher ? 'Giáo viên' : 'Học sinh') : 'Mở lớp học để đăng nhập';
+    } else {
+      final teacher = DataService().currentTeacher;
+      name = teacher?.name ?? 'Tài khoản giáo viên';
+      detail = '${teacher?.subject ?? 'Môn học'} · ${teacher?.schoolName ?? 'Trường'}';
+    }
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Material(
+        color: Colors.transparent,
+        child: PressEffect(
+          child: InkWell(
+            onTap: () => _openTeacherAccountDialog(context),
+            borderRadius: BorderRadius.circular(8),
+            hoverColor: AppColors.cardHover,
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(
+                mainAxisAlignment: isCollapsed
+                    ? MainAxisAlignment.center
+                    : MainAxisAlignment.start,
+                children: [
+                  _avatar(name, 32),
+                  if (!isCollapsed) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            name,
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.textPrimary,
                             ),
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          Icon(Icons.unfold_more, color: AppColors.textMuted, size: 16),
+                          const SizedBox(height: 2),
+                          Text(
+                            detail,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textMuted,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                ),
+                    Icon(Icons.unfold_more, color: AppColors.textMuted, size: 16),
+                  ],
+                ],
               ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }
