@@ -38,6 +38,9 @@ jobs:
       - name: 🔍 Static Code Analysis
         run: flutter analyze --no-fatal-infos
 
+      - name: 🧪 Test EduBot
+        run: flutter test test/edubot_test.dart
+
       - name: 🚀 Build Flutter Web Release
         run: flutter build web --release
 
@@ -47,6 +50,38 @@ jobs:
           name: flutter-web-bundle
           path: build/web/
           retention-days: 7
+
+      # Bản cho GitHub Pages: web nằm trong thư mục con /<tên repo>/ nên phải đổi base href
+      - name: 🌐 Prepare GitHub Pages site
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          sed -i 's|<base href="/">|<base href="/${{ github.event.repository.name }}/">|' build/web/index.html
+          grep '<base href="/${{ github.event.repository.name }}/">' build/web/index.html
+
+      - name: 📤 Upload GitHub Pages site
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  # ============================================================================
+  # JOB: ĐƯA WEB LÊN GITHUB PAGES (chỉ khi bấm Run workflow)
+  # ============================================================================
+  deploy-pages:
+    name: 🌐 Deploy to GitHub Pages
+    needs: build-and-verify
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 🚀 Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
 
   # ============================================================================
   # JOB 2: DOCKER IMAGE BUILD & CLOUD DEPLOYMENT

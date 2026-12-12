@@ -37,8 +37,9 @@ class DataService extends ChangeNotifier {
   // Bank Account Configuration for VietQR (Tài khoản ngân hàng của giáo viên)
   String bankName = 'Vietcombank (VCB)';
   String bankCode = 'VCB';
-  String bankAccountNumber = '1018 9928 3881';
-  String bankAccountHolder = 'NGUYEN DINH HUNG';
+  // Số mẫu toàn 0: không để số giống tài khoản thật trên bản công khai
+  String bankAccountNumber = '0000 0000 0000';
+  String bankAccountHolder = 'TAI KHOAN MAU';
   String transferSyntax = 'HP';
 
   // Student Submissions State
@@ -828,11 +829,11 @@ class DataService extends ChangeNotifier {
     required String accountHolder,
     required String transferSyntax,
   }) {
-    bankName = bankName;
-    bankCode = bankCode;
+    this.bankName = bankName;
+    this.bankCode = bankCode;
     bankAccountNumber = accountNumber.trim();
     bankAccountHolder = accountHolder.trim().toUpperCase();
-    transferSyntax = transferSyntax.trim().toUpperCase();
+    this.transferSyntax = transferSyntax.trim().toUpperCase();
     notifyListeners();
   }
 
