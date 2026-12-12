@@ -5,6 +5,7 @@ import '../widgets/responsive_bar.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
+import '../widgets/press_effect.dart';
 
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key});
@@ -78,36 +79,40 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
-            child: TabBar(
-              controller: _tabController,
-              // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
-              isScrollable: MediaQuery.sizeOf(context).width < 720,
-              tabAlignment: MediaQuery.sizeOf(context).width < 720
-                  ? TabAlignment.start
-                  : TabAlignment.fill,
-              indicator: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.border),
+            child: Material(
+              type: MaterialType.transparency,
+              child: TabBar(
+                splashBorderRadius: BorderRadius.circular(10),
+                controller: _tabController,
+                // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
+                isScrollable: MediaQuery.sizeOf(context).width < 720,
+                tabAlignment: MediaQuery.sizeOf(context).width < 720
+                    ? TabAlignment.start
+                    : TabAlignment.fill,
+                indicator: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppColors.border),
+                ),
+                indicatorSize: TabBarIndicatorSize.tab,
+                dividerColor: Colors.transparent,
+                labelColor: AppColors.textPrimary,
+                unselectedLabelColor: AppColors.textMuted,
+                tabs: const [
+                  Tab(
+                    icon: Icon(Icons.touch_app, size: 18),
+                    text: 'Điểm danh 1-chạm & báo Zalo',
+                  ),
+                  Tab(
+                    icon: Icon(Icons.qr_code_2, size: 18),
+                    text: 'Quét mã QR động (đổi sau 15s)',
+                  ),
+                  Tab(
+                    icon: Icon(Icons.face_retouching_natural, size: 18),
+                    text: 'Nhận diện khuôn mặt AI (Face ID)',
+                  ),
+                ],
               ),
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.transparent,
-              labelColor: AppColors.textPrimary,
-              unselectedLabelColor: AppColors.textMuted,
-              tabs: const [
-                Tab(
-                  icon: Icon(Icons.touch_app, size: 18),
-                  text: 'Điểm danh 1-chạm & báo Zalo',
-                ),
-                Tab(
-                  icon: Icon(Icons.qr_code_2, size: 18),
-                  text: 'Quét mã QR động (đổi sau 15s)',
-                ),
-                Tab(
-                  icon: Icon(Icons.face_retouching_natural, size: 18),
-                  text: 'Nhận diện khuôn mặt AI (Face ID)',
-                ),
-              ],
             ),
           ),
 
@@ -161,9 +166,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   runSpacing: 10,
                   children: [
                     _counterBadge('Tổng số', '${service.attendanceList.length}', AppColors.textPrimary),
-                    _counterBadge('Có mặt', '${service.presentCount}', const Color(0xFF1E8E4E)),
-                    _counterBadge('Đi trễ', '${service.lateCount}', const Color(0xFFB7791F)),
-                    _counterBadge('Vắng mặt', '${service.absentCount}', const Color(0xFFD64545)),
+                    _counterBadge('Có mặt', '${service.presentCount}', const Color(0xFF1A7F43)),
+                    _counterBadge('Đi trễ', '${service.lateCount}', const Color(0xFF8F5B06)),
+                    _counterBadge('Vắng mặt', '${service.absentCount}', const Color(0xFFC9234A)),
                   ],
                 ),
             trailing: Wrap(
@@ -171,50 +176,56 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 runSpacing: 8,
                 children: [
                   // Button Add Student Manually
-                  ElevatedButton.icon(
-                    onPressed: () => _openAddStudentDialog(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.card,
-                      foregroundColor: AppColors.textPrimary,
-                      side: BorderSide(color: AppColors.border),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  PressEffect(
+                    child: ElevatedButton.icon(
+                      onPressed: () => _openAddStudentDialog(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.card,
+                        foregroundColor: AppColors.textPrimary,
+                        side: BorderSide(color: AppColors.border),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                      ),
+                      icon: Icon(Icons.person_add_alt_1, size: 16, color: AppColors.textMuted),
+                      label: const Text('Thêm HS điểm danh', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
                     ),
-                    icon: Icon(Icons.person_add_alt_1, size: 16, color: AppColors.textMuted),
-                    label: const Text('Thêm HS điểm danh', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
                   ),
-                  OutlinedButton.icon(
-                    onPressed: () {
-                      service.markAllPresent();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Đã đánh dấu cả lớp Có Mặt')),
-                      );
-                    },
-                    icon: const Icon(Icons.done_all, size: 16),
-                    label: const Text('Cả lớp có mặt', style: TextStyle(fontSize: 12)),
+                  PressEffect(
+                    child: OutlinedButton.icon(
+                      onPressed: () {
+                        service.markAllPresent();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Đã đánh dấu cả lớp Có Mặt')),
+                        );
+                      },
+                      icon: const Icon(Icons.done_all, size: 16),
+                      label: const Text('Cả lớp có mặt', style: TextStyle(fontSize: 12)),
+                    ),
                   ),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      final count = service.saveAndNotifyParents();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          backgroundColor: AppColors.mossDeep,
-                          content: Text(
-                            count > 0
-                                ? 'Đã lưu sổ điểm danh & gửi Zalo kèm ghi chú cho $count phụ huynh'
-                                : 'Đã lưu sổ điểm danh. Cả lớp đều có mặt đủ.',
+                  PressEffect(
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        final count = service.saveAndNotifyParents();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            backgroundColor: AppColors.mossDeep,
+                            content: Text(
+                              count > 0
+                                  ? 'Đã lưu sổ điểm danh & gửi Zalo kèm ghi chú cho $count phụ huynh'
+                                  : 'Đã lưu sổ điểm danh. Cả lớp đều có mặt đủ.',
+                            ),
                           ),
-                        ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossPrimary,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                    ),
-                    icon: Icon(Icons.send_rounded, size: 16),
-                    label: Text(
-                      'Lưu & gửi Zalo phụ huynh',
-                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.mossPrimary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      ),
+                      icon: Icon(Icons.send_rounded, size: 16),
+                      label: Text(
+                        'Lưu & gửi Zalo phụ huynh',
+                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                      ),
                     ),
                   ),
                 ],
@@ -247,13 +258,15 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                     isDense: true,
                     contentPadding: EdgeInsets.zero,
                     suffixIcon: _searchQuery.isNotEmpty
-                        ? IconButton(
-                            icon: Icon(Icons.clear, size: 16, color: AppColors.textMuted),
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() => _searchQuery = '');
-                            },
-                          )
+                        ? PressEffect(
+                          child: IconButton(
+                              icon: Icon(Icons.clear, size: 16, color: AppColors.textMuted),
+                              onPressed: () {
+                                _searchController.clear();
+                                setState(() => _searchQuery = '');
+                              },
+                            ),
+                        )
                         : null,
                   ),
                 ),
@@ -292,14 +305,16 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   style: TextStyle(fontSize: 14, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 12),
-                ElevatedButton.icon(
-                  onPressed: () => _openAddStudentDialog(context),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossPrimary,
-                    foregroundColor: Colors.white,
+                PressEffect(
+                  child: ElevatedButton.icon(
+                    onPressed: () => _openAddStudentDialog(context),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
+                    ),
+                    icon: const Icon(Icons.add, size: 16),
+                    label: const Text('Thêm học sinh này vào điểm danh'),
                   ),
-                  icon: const Icon(Icons.add, size: 16),
-                  label: const Text('Thêm học sinh này vào điểm danh'),
                 ),
               ],
             ),
@@ -320,148 +335,152 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 itemCount: filteredList.length,
                 itemBuilder: (context, index) {
                   final item = filteredList[index];
-                  return InkWell(
-                    onTap: () => _openManualAttendanceDialog(context, item),
-                    borderRadius: BorderRadius.circular(16),
-                    child: Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: AppColors.card,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: item.status == AttendanceStatus.present
-                              ? AppColors.border
-                              : item.status.color.withOpacity(0.5),
+                  return PressEffect(
+                    child: InkWell(
+                      onTap: () => _openManualAttendanceDialog(context, item),
+                      borderRadius: BorderRadius.circular(16),
+                      child: Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: item.status == AttendanceStatus.present
+                                ? AppColors.border
+                                : item.status.color.withOpacity(0.5),
+                          ),
                         ),
-                      ),
-                      child: Row(
-                        children: [
-                          // Avatar Icon (Click avatar for 1-click quick toggle)
-                          Tooltip(
-                            message: 'Bấm vào để đổi trạng thái nhanh',
-                            child: InkWell(
-                              onTap: () => service.toggleAttendance(item.studentId),
-                              borderRadius: BorderRadius.circular(16),
-                              child: CircleAvatar(
-                                radius: 20,
-                                backgroundColor: item.status.color.withOpacity(0.2),
-                                child: Icon(
-                                  item.status == AttendanceStatus.present
-                                      ? Icons.check_circle
-                                      : (item.status == AttendanceStatus.late
-                                          ? Icons.access_time
-                                          : Icons.cancel),
-                                  color: item.status.color,
-                                  size: 22,
+                        child: Row(
+                          children: [
+                            // Avatar Icon (Click avatar for 1-click quick toggle)
+                            Tooltip(
+                              message: 'Bấm vào để đổi trạng thái nhanh',
+                              child: PressEffect(
+                                child: InkWell(
+                                  onTap: () => service.toggleAttendance(item.studentId),
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: CircleAvatar(
+                                    radius: 20,
+                                    backgroundColor: item.status.color.withOpacity(0.2),
+                                    child: Icon(
+                                      item.status == AttendanceStatus.present
+                                          ? Icons.check_circle
+                                          : (item.status == AttendanceStatus.late
+                                              ? Icons.access_time
+                                              : Icons.cancel),
+                                      color: item.status.color,
+                                      size: 22,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          // Student Details & Custom Notes
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  item.studentName,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.textPrimary,
+                            const SizedBox(width: 12),
+                            // Student Details & Custom Notes
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    item.studentName,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.textPrimary,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  const SizedBox(height: 4),
+                                  if (item.note != null && item.note!.isNotEmpty)
+                                    Row(
+                                      children: [
+                                        Icon(
+                                          item.status == AttendanceStatus.excused
+                                              ? Icons.medical_services_outlined
+                                              : Icons.notes_rounded,
+                                          size: 12,
+                                          color: item.status.color,
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Expanded(
+                                          child: Text(
+                                            item.note!,
+                                            style: TextStyle(
+                                              fontSize: 11,
+                                              fontWeight: FontWeight.w500,
+                                              color: item.status.color,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  else if (item.checkInTime != null)
+                                    Text(
+                                      'Vào lớp: ${item.checkInTime}',
+                                      style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    )
+                                  else
+                                    Text(
+                                      'Chạm để sửa & nhập ghi chú',
+                                      style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  if (item.zaloSent) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      'Đã gửi tin nhắn Zalo',
+                                      style: TextStyle(fontSize: 10, color: AppColors.positive, fontWeight: FontWeight.w500),
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+
+                            const SizedBox(width: 8),
+
+                            // Status Badge & Manual Edit Action
+                            Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: item.status.color.withOpacity(0.12),
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Text(
+                                    item.status.label,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                      color: item.status.color,
+                                    ),
+                                  ),
                                 ),
                                 const SizedBox(height: 4),
-                                if (item.note != null && item.note!.isNotEmpty)
-                                  Row(
-                                    children: [
-                                      Icon(
-                                        item.status == AttendanceStatus.excused
-                                            ? Icons.medical_services_outlined
-                                            : Icons.notes_rounded,
-                                        size: 12,
-                                        color: item.status.color,
-                                      ),
-                                      const SizedBox(width: 4),
-                                      Expanded(
-                                        child: Text(
-                                          item.note!,
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w500,
-                                            color: item.status.color,
-                                          ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ],
-                                  )
-                                else if (item.checkInTime != null)
-                                  Text(
-                                    'Vào lớp: ${item.checkInTime}',
-                                    style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  )
-                                else
-                                  Text(
-                                    'Chạm để sửa & nhập ghi chú',
-                                    style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                if (item.zaloSent) ...[
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    'Đã gửi tin nhắn Zalo',
-                                    style: TextStyle(fontSize: 10, color: AppColors.mossAccent, fontWeight: FontWeight.w500),
-                                  ),
-                                ],
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.edit_note_rounded, size: 15, color: AppColors.mossAccent.withValues(alpha: 0.8)),
+                                    const SizedBox(width: 2),
+                                    Text(
+                                      'Sửa',
+                                      style: TextStyle(fontSize: 10, color: AppColors.mossLight, fontWeight: FontWeight.w500),
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
-                          ),
-
-                          const SizedBox(width: 8),
-
-                          // Status Badge & Manual Edit Action
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.end,
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: item.status.color.withOpacity(0.12),
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Text(
-                                  item.status.label,
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: item.status.color,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(Icons.edit_note_rounded, size: 15, color: AppColors.mossAccent.withValues(alpha: 0.8)),
-                                  const SizedBox(width: 2),
-                                  Text(
-                                    'Sửa',
-                                    style: TextStyle(fontSize: 10, color: AppColors.mossLight, fontWeight: FontWeight.w500),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   );
@@ -475,16 +494,18 @@ class _AttendanceScreenState extends State<AttendanceScreen>
 
   Widget _statusFilterChip(String label, AttendanceStatus? status) {
     final isSelected = _filterStatus == status;
-    return ChoiceChip(
-      label: Text(label, style: TextStyle(fontSize: 12, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500)),
-      selected: isSelected,
-      showCheckmark: false,
-      onSelected: (_) => setState(() => _filterStatus = status),
-      selectedColor: AppColors.mossDeep,
-      backgroundColor: AppColors.canvas,
-      labelStyle: TextStyle(color: isSelected ? AppColors.mossLight : AppColors.textMuted),
-      side: BorderSide(color: isSelected ? AppColors.mossAccent : AppColors.border),
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+    return PressEffect(
+      child: ChoiceChip(
+        label: Text(label, style: TextStyle(fontSize: 12, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500)),
+        selected: isSelected,
+        showCheckmark: false,
+        onSelected: (_) => setState(() => _filterStatus = status),
+        selectedColor: AppColors.mossDeep,
+        backgroundColor: AppColors.canvas,
+        labelStyle: TextStyle(color: isSelected ? AppColors.mossLight : AppColors.textMuted),
+        side: BorderSide(color: isSelected ? AppColors.mossAccent : AppColors.border),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+      ),
     );
   }
 
@@ -539,14 +560,16 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                 const SizedBox(height: 4),
                                 Text(
                                   'Học sinh: ${item.studentName} · ${item.className}',
-                                  style: TextStyle(fontSize: 13, color: AppColors.mossLight, fontWeight: FontWeight.w500),
+                                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
                           ),
-                          IconButton(
-                            icon: Icon(Icons.close, color: AppColors.textMuted),
-                            onPressed: () => Navigator.of(context).pop(),
+                          PressEffect(
+                            child: IconButton(
+                              icon: Icon(Icons.close, color: AppColors.textMuted),
+                              onPressed: () => Navigator.of(context).pop(),
+                            ),
                           ),
                         ],
                       ),
@@ -565,53 +588,55 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         runSpacing: 8,
                         children: AttendanceStatus.values.map((status) {
                           final isSelected = selectedStatus == status;
-                          return InkWell(
-                            onTap: () {
-                              setDialogState(() {
-                                selectedStatus = status;
-                                if (status == AttendanceStatus.excused && (noteController.text.isEmpty || noteController.text == 'Vắng mặt')) {
-                                  noteController.text = 'Có phép đi khám bệnh';
-                                } else if (status == AttendanceStatus.late && (noteController.text.isEmpty || noteController.text == 'Vắng mặt')) {
-                                  noteController.text = 'Đi trễ 15 phút (kẹt xe)';
-                                }
-                              });
-                            },
-                            borderRadius: BorderRadius.circular(10),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 150),
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                              decoration: BoxDecoration(
-                                color: isSelected ? status.color.withOpacity(0.2) : AppColors.canvas,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                  color: isSelected ? status.color : AppColors.border,
-                                  width: isSelected ? 1.5 : 1.0,
+                          return PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                setDialogState(() {
+                                  selectedStatus = status;
+                                  if (status == AttendanceStatus.excused && (noteController.text.isEmpty || noteController.text == 'Vắng mặt')) {
+                                    noteController.text = 'Có phép đi khám bệnh';
+                                  } else if (status == AttendanceStatus.late && (noteController.text.isEmpty || noteController.text == 'Vắng mặt')) {
+                                    noteController.text = 'Đi trễ 15 phút (kẹt xe)';
+                                  }
+                                });
+                              },
+                              borderRadius: BorderRadius.circular(10),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 150),
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                                decoration: BoxDecoration(
+                                  color: isSelected ? status.color.withOpacity(0.2) : AppColors.canvas,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isSelected ? status.color : AppColors.border,
+                                    width: isSelected ? 1.5 : 1.0,
+                                  ),
                                 ),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    status == AttendanceStatus.present
-                                        ? Icons.check_circle_rounded
-                                        : (status == AttendanceStatus.late
-                                            ? Icons.access_time_filled_rounded
-                                            : (status == AttendanceStatus.excused
-                                                ? Icons.assignment_turned_in_rounded
-                                                : Icons.cancel_rounded)),
-                                    size: 16,
-                                    color: status.color,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    status.label,
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                                      color: isSelected ? AppColors.textPrimary : AppColors.textSecondary,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      status == AttendanceStatus.present
+                                          ? Icons.check_circle_rounded
+                                          : (status == AttendanceStatus.late
+                                              ? Icons.access_time_filled_rounded
+                                              : (status == AttendanceStatus.excused
+                                                  ? Icons.assignment_turned_in_rounded
+                                                  : Icons.cancel_rounded)),
+                                      size: 16,
+                                      color: status.color,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      status.label,
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                                        color: isSelected ? AppColors.textPrimary : AppColors.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           );
@@ -648,13 +673,15 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             Wrap(
                               spacing: 6,
                               children: ['07:15', '07:30', '07:45', '08:00', '08:15'].map((t) {
-                                return ActionChip(
-                                  label: Text(t, style: TextStyle(fontSize: 12)),
-                                  backgroundColor: AppColors.canvas,
-                                  padding: EdgeInsets.zero,
-                                  onPressed: () {
-                                    setDialogState(() => timeController.text = t);
-                                  },
+                                return PressEffect(
+                                  child: ActionChip(
+                                    label: Text(t, style: TextStyle(fontSize: 12)),
+                                    backgroundColor: AppColors.canvas,
+                                    padding: EdgeInsets.zero,
+                                    onPressed: () {
+                                      setDialogState(() => timeController.text = t);
+                                    },
+                                  ),
                                 );
                               }).toList(),
                             ),
@@ -700,24 +727,25 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                           'Mưa bão ngập lụt',
                           'Đi khám nha khoa',
                         ].map((chip) {
-                          return InkWell(
-                            onTap: () {
-                              setDialogState(() {
-                                final clean = chip.substring(3);
-                                noteController.text = clean;
-                              });
-                            },
-                            borderRadius: BorderRadius.circular(8),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                              decoration: BoxDecoration(
-                                color: AppColors.canvas,
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: AppColors.border),
-                              ),
-                              child: Text(
-                                chip,
-                                style: TextStyle(fontSize: 12, color: AppColors.mossLight),
+                          return PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                setDialogState(() {
+                                  noteController.text = chip;
+                                });
+                              },
+                              borderRadius: BorderRadius.circular(8),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: AppColors.canvas,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(color: AppColors.border),
+                                ),
+                                child: Text(
+                                  chip,
+                                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                                ),
                               ),
                             ),
                           );
@@ -727,20 +755,22 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       const SizedBox(height: 14),
 
                       // Zalo checkbox
-                      InkWell(
-                        onTap: () => setDialogState(() => notifyZalo = !notifyZalo),
-                        child: Row(
-                          children: [
-                            Checkbox(
-                              value: notifyZalo,
-                              activeColor: AppColors.mossAccent,
-                              onChanged: (v) => setDialogState(() => notifyZalo = v ?? false),
-                            ),
-                            Text(
-                              'Gửi tin nhắn Zalo kèm ghi chú ngay cho phụ huynh',
-                              style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
-                            ),
-                          ],
+                      PressEffect(
+                        child: InkWell(
+                          onTap: () => setDialogState(() => notifyZalo = !notifyZalo),
+                          child: Row(
+                            children: [
+                              Checkbox(
+                                value: notifyZalo,
+                                activeColor: AppColors.mossAccent,
+                                onChanged: (v) => setDialogState(() => notifyZalo = v ?? false),
+                              ),
+                              Text(
+                                'Gửi tin nhắn Zalo kèm ghi chú ngay cho phụ huynh',
+                                style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
 
@@ -750,39 +780,43 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          OutlinedButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            child: const Text('Hủy bỏ'),
+                          PressEffect(
+                            child: OutlinedButton(
+                              onPressed: () => Navigator.of(context).pop(),
+                              child: const Text('Hủy bỏ'),
+                            ),
                           ),
                           const SizedBox(width: 12),
-                          ElevatedButton.icon(
-                            onPressed: () {
-                              service.updateAttendanceManual(
-                                studentId: item.studentId,
-                                status: selectedStatus,
-                                note: noteController.text.trim(),
-                                checkInTime: timeController.text.trim(),
-                                notifyZalo: notifyZalo,
-                              );
-                              Navigator.of(context).pop();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  backgroundColor: AppColors.mossDeep,
-                                  content: Text(
-                                    'Đã cập nhật điểm danh: ${item.studentName} → ${selectedStatus.label}'
-                                    '${noteController.text.isNotEmpty ? ' (Ghi chú: ${noteController.text})' : ''}'
-                                    '${notifyZalo ? ' · Đã gửi Zalo cho phụ huynh' : ''}',
+                          PressEffect(
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                service.updateAttendanceManual(
+                                  studentId: item.studentId,
+                                  status: selectedStatus,
+                                  note: noteController.text.trim(),
+                                  checkInTime: timeController.text.trim(),
+                                  notifyZalo: notifyZalo,
+                                );
+                                Navigator.of(context).pop();
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    backgroundColor: AppColors.mossDeep,
+                                    content: Text(
+                                      'Đã cập nhật điểm danh: ${item.studentName} → ${selectedStatus.label}'
+                                      '${noteController.text.isNotEmpty ? ' (Ghi chú: ${noteController.text})' : ''}'
+                                      '${notifyZalo ? ' · Đã gửi Zalo cho phụ huynh' : ''}',
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossPrimary,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.mossPrimary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                              ),
+                              icon: const Icon(Icons.check, size: 16),
+                              label: const Text('Lưu điểm danh', style: TextStyle(fontWeight: FontWeight.w600)),
                             ),
-                            icon: const Icon(Icons.check, size: 16),
-                            label: const Text('Lưu điểm danh', style: TextStyle(fontWeight: FontWeight.w600)),
                           ),
                         ],
                       ),
@@ -853,9 +887,11 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               ],
                             ),
                           ),
-                          IconButton(
-                            icon: Icon(Icons.close, color: AppColors.textMuted),
-                            onPressed: () => Navigator.of(context).pop(),
+                          PressEffect(
+                            child: IconButton(
+                              icon: Icon(Icons.close, color: AppColors.textMuted),
+                              onPressed: () => Navigator.of(context).pop(),
+                            ),
                           ),
                         ],
                       ),
@@ -912,17 +948,19 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         spacing: 8,
                         children: AttendanceStatus.values.map((s) {
                           final isSelected = status == s;
-                          return ChoiceChip(
-                            label: Text(s.label),
-                            selected: isSelected,
-                            onSelected: (_) => setDialogState(() => status = s),
-                            selectedColor: s.color.withOpacity(0.2),
-                            backgroundColor: AppColors.canvas,
-                            labelStyle: TextStyle(
-                              color: isSelected ? s.color : AppColors.textMuted,
-                              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                          return PressEffect(
+                            child: ChoiceChip(
+                              label: Text(s.label),
+                              selected: isSelected,
+                              onSelected: (_) => setDialogState(() => status = s),
+                              selectedColor: s.color.withOpacity(0.2),
+                              backgroundColor: AppColors.canvas,
+                              labelStyle: TextStyle(
+                                color: isSelected ? s.color : AppColors.textMuted,
+                                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                              ),
+                              side: BorderSide(color: isSelected ? s.color : AppColors.border),
                             ),
-                            side: BorderSide(color: isSelected ? s.color : AppColors.border),
                           );
                         }).toList(),
                       ),
@@ -949,43 +987,47 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
-                          OutlinedButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            child: const Text('Hủy'),
+                          PressEffect(
+                            child: OutlinedButton(
+                              onPressed: () => Navigator.of(context).pop(),
+                              child: const Text('Hủy'),
+                            ),
                           ),
                           const SizedBox(width: 12),
-                          ElevatedButton.icon(
-                            onPressed: () {
-                              if (nameController.text.trim().isEmpty) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Vui lòng nhập họ tên học sinh')),
+                          PressEffect(
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                if (nameController.text.trim().isEmpty) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Vui lòng nhập họ tên học sinh')),
+                                  );
+                                  return;
+                                }
+                                service.addStudentToAttendance(
+                                  studentName: nameController.text.trim(),
+                                  className: selectedClass,
+                                  status: status,
+                                  note: noteController.text.trim(),
+                                  checkInTime: timeController.text.trim(),
                                 );
-                                return;
-                              }
-                              service.addStudentToAttendance(
-                                studentName: nameController.text.trim(),
-                                className: selectedClass,
-                                status: status,
-                                note: noteController.text.trim(),
-                                checkInTime: timeController.text.trim(),
-                              );
-                              Navigator.of(context).pop();
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  backgroundColor: AppColors.mossDeep,
-                                  content: Text(
-                                    'Đã thêm ${nameController.text.trim()} vào sổ điểm danh (${status.label}: ${noteController.text})',
+                                Navigator.of(context).pop();
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    backgroundColor: AppColors.mossDeep,
+                                    content: Text(
+                                      'Đã thêm ${nameController.text.trim()} vào sổ điểm danh (${status.label}: ${noteController.text})',
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossPrimary,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.mossPrimary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                              ),
+                              icon: const Icon(Icons.person_add, size: 16),
+                              label: const Text('Thêm học sinh', style: TextStyle(fontWeight: FontWeight.w600)),
                             ),
-                            icon: const Icon(Icons.person_add, size: 16),
-                            label: const Text('Thêm học sinh', style: TextStyle(fontWeight: FontWeight.w600)),
                           ),
                         ],
                       ),
@@ -1080,7 +1122,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.mossLight,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -1157,7 +1199,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       width: 140,
                       height: 170,
                       decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.mossAccent, width: 2),
+                        border: Border.all(color: AppColors.positive, width: 2),
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Align(
@@ -1169,7 +1211,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 11,
-                              color: AppColors.mossAccent,
+                              color: AppColors.positive,
                               fontWeight: FontWeight.w500,
                               backgroundColor: Colors.black87,
                             ),
@@ -1177,7 +1219,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         ),
                       ),
                     ),
-                    const Positioned(
+                    Positioned(
                       top: 12,
                       right: 14,
                       child: Row(
@@ -1192,18 +1234,20 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 ),
               ),
               const SizedBox(height: 18),
-              ElevatedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Điểm danh Face ID thành công cho Trần Bảo Châu')),
-                  );
-                },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossPrimary,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Điểm danh Face ID thành công cho Trần Bảo Châu')),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossPrimary,
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                  ),
+                  icon: const Icon(Icons.camera_alt, size: 16),
+                  label: const Text('Bật camera điểm danh tự động'),
                 ),
-                icon: const Icon(Icons.camera_alt, size: 16),
-                label: const Text('Bật camera điểm danh tự động'),
               ),
             ],
           ),

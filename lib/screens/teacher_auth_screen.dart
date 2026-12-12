@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/press_effect.dart';
 
 class TeacherAuthScreen extends StatefulWidget {
   final bool initialIsRegister;
@@ -160,11 +161,11 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: AppColors.mossAccent),
+          side: BorderSide(color: AppColors.positive),
         ),
         content: Row(
           children: [
-            Icon(Icons.check_circle, color: AppColors.mossAccent),
+            Icon(Icons.check_circle, color: AppColors.positive),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -263,7 +264,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: AppColors.mossAccent),
+          side: BorderSide(color: AppColors.positive),
         ),
         content: Row(
           children: [
@@ -328,11 +329,11 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: Color(0xFFD64545)),
+          side: const BorderSide(color: Color(0xFFC9234A)),
         ),
         content: Row(
           children: [
-            const Icon(Icons.error_outline, color: Color(0xFFD64545)),
+            const Icon(Icons.error_outline, color: Color(0xFFC9234A)),
             const SizedBox(width: 10),
             Expanded(child: Text(message, style: TextStyle(color: AppColors.textPrimary))),
           ],
@@ -428,71 +429,75 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                     child: Row(
                       children: [
                         Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              setState(() => _isStudentRole = false);
-                            },
-                            borderRadius: BorderRadius.circular(10),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              decoration: BoxDecoration(
-                                color: !_isStudentRole ? AppColors.mossPrimary : Colors.transparent,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.co_present_rounded,
-                                    size: 16,
-                                    color: !_isStudentRole ? Colors.white : AppColors.textMuted,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Tôi là giáo viên',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 13,
+                          child: PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                setState(() => _isStudentRole = false);
+                              },
+                              borderRadius: BorderRadius.circular(10),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: !_isStudentRole ? AppColors.mossPrimary : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.co_present_rounded,
+                                      size: 16,
                                       color: !_isStudentRole ? Colors.white : AppColors.textMuted,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'Tôi là giáo viên',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 13,
+                                        color: !_isStudentRole ? Colors.white : AppColors.textMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
                         ),
                         Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              setState(() => _isStudentRole = true);
-                            },
-                            borderRadius: BorderRadius.circular(10),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              decoration: BoxDecoration(
-                                color: _isStudentRole ? AppColors.mossPrimary : Colors.transparent,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Icon(
-                                    Icons.school_rounded,
-                                    size: 16,
-                                    color: _isStudentRole ? Colors.white : AppColors.textMuted,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Tôi là học sinh',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 13,
+                          child: PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                setState(() => _isStudentRole = true);
+                              },
+                              borderRadius: BorderRadius.circular(10),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: _isStudentRole ? AppColors.mossPrimary : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(
+                                      Icons.school_rounded,
+                                      size: 16,
                                       color: _isStudentRole ? Colors.white : AppColors.textMuted,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      'Tôi là học sinh',
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 13,
+                                        color: _isStudentRole ? Colors.white : AppColors.textMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -511,30 +516,34 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: AppColors.border),
                     ),
-                    child: TabBar(
-                      controller: _tabController,
-                      indicator: BoxDecoration(
-                        color: AppColors.mossDeep,
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.mossAccent.withValues(alpha: 0.5)),
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: TabBar(
+                        splashBorderRadius: BorderRadius.circular(8),
+                        controller: _tabController,
+                        indicator: BoxDecoration(
+                          color: AppColors.mossDeep,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: AppColors.mossAccent.withValues(alpha: 0.5)),
+                        ),
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        dividerColor: Colors.transparent,
+                        labelColor: AppColors.mossLight,
+                        unselectedLabelColor: AppColors.textMuted,
+                        labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                        tabs: [
+                          Tab(
+                            text: _isStudentRole
+                                ? 'Đăng ký học sinh mới'
+                                : 'Đăng ký giáo viên',
+                          ),
+                          Tab(
+                            text: _isStudentRole
+                                ? 'Học sinh đăng nhập'
+                                : 'Đăng nhập giáo viên',
+                          ),
+                        ],
                       ),
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      dividerColor: Colors.transparent,
-                      labelColor: AppColors.mossLight,
-                      unselectedLabelColor: AppColors.textMuted,
-                      labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                      tabs: [
-                        Tab(
-                          text: _isStudentRole
-                              ? 'Đăng ký học sinh mới'
-                              : 'Đăng ký giáo viên',
-                        ),
-                        Tab(
-                          text: _isStudentRole
-                              ? 'Học sinh đăng nhập'
-                              : 'Đăng nhập giáo viên',
-                        ),
-                      ],
                     ),
                   ),
 
@@ -557,10 +566,12 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
               Positioned(
                 top: -8,
                 right: -8,
-                child: IconButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
-                  icon: Icon(Icons.close, color: AppColors.textMuted, size: 20),
-                  tooltip: 'Đóng',
+                child: PressEffect(
+                  child: IconButton(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: Icon(Icons.close, color: AppColors.textMuted, size: 20),
+                    tooltip: 'Đóng',
+                  ),
                 ),
               ),
             ],
@@ -739,19 +750,21 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             // Register Action Button
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _handleStudentRegister,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossPrimary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  elevation: 0,
-                ),
-                icon: Icon(Icons.school, size: 20),
-                label: Text(
-                  'Đăng ký tài khoản học sinh & vào làm bài ngay',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              child: PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: _handleStudentRegister,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    elevation: 0,
+                  ),
+                  icon: Icon(Icons.school, size: 20),
+                  label: Text(
+                    'Đăng ký tài khoản học sinh & vào làm bài ngay',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
                 ),
               ),
             ),
@@ -759,10 +772,12 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
 
             // Close button
             Center(
-              child: TextButton.icon(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
-                label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+              child: PressEffect(
+                child: TextButton.icon(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
+                  label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                ),
               ),
             ),
           ],
@@ -831,7 +846,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                       SizedBox(width: 6),
                       Text(
                         'Tài khoản học sinh có sẵn trong lớp:',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.mossLight),
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -840,21 +855,23 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                     spacing: 8,
                     runSpacing: 6,
                     children: service.registeredStudents.take(2).map((s) {
-                      return InkWell(
-                        onTap: () {
-                          _stuLoginCodeController.text = s.code;
-                          _stuLoginPasswordController.text = s.password;
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: AppColors.card,
-                            borderRadius: BorderRadius.circular(8),
-                            border: Border.all(color: AppColors.mossAccent.withValues(alpha: 0.4)),
-                          ),
-                          child: Text(
-                            '${s.name} (${s.code})',
-                            style: TextStyle(fontSize: 11, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
+                      return PressEffect(
+                        child: InkWell(
+                          onTap: () {
+                            _stuLoginCodeController.text = s.code;
+                            _stuLoginPasswordController.text = s.password;
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: AppColors.card,
+                              borderRadius: BorderRadius.circular(8),
+                              border: Border.all(color: AppColors.mossAccent.withValues(alpha: 0.4)),
+                            ),
+                            child: Text(
+                              '${s.name} (${s.code})',
+                              style: TextStyle(fontSize: 11, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
+                            ),
                           ),
                         ),
                       );
@@ -868,28 +885,32 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             // Submit Login
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _handleStudentLogin,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossPrimary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                icon: Icon(Icons.login, size: 20),
-                label: Text(
-                  'Đăng nhập & vào làm bài thi / bài tập',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              child: PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: _handleStudentLogin,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  icon: Icon(Icons.login, size: 20),
+                  label: Text(
+                    'Đăng nhập & vào làm bài thi / bài tập',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 10),
 
             Center(
-              child: TextButton.icon(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
-                label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+              child: PressEffect(
+                child: TextButton.icon(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
+                  label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                ),
               ),
             ),
           ],
@@ -1068,28 +1089,32 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             // Submit Button
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _handleRegister,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossPrimary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                icon: Icon(Icons.arrow_forward, size: 20),
-                label: Text(
-                  'Đăng ký tài khoản & bắt đầu dùng Studio',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              child: PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: _handleRegister,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  icon: Icon(Icons.arrow_forward, size: 20),
+                  label: Text(
+                    'Đăng ký tài khoản & bắt đầu dùng Studio',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 10),
 
             Center(
-              child: TextButton.icon(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
-                label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+              child: PressEffect(
+                child: TextButton.icon(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
+                  label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                ),
               ),
             ),
           ],
@@ -1155,13 +1180,15 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                     Text('Ghi nhớ đăng nhập', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
                   ],
                 ),
-                TextButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Mã OTP xác thực đặt lại mật khẩu đã được gửi đến Zalo số điện thoại')),
-                    );
-                  },
-                  child: Text('Quên mật khẩu?', style: TextStyle(fontSize: 12, color: AppColors.mossAccent)),
+                PressEffect(
+                  child: TextButton(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Mã OTP xác thực đặt lại mật khẩu đã được gửi đến Zalo số điện thoại')),
+                      );
+                    },
+                    child: Text('Quên mật khẩu?', style: TextStyle(fontSize: 12, color: AppColors.mossAccent)),
+                  ),
                 ),
               ],
             ),
@@ -1185,12 +1212,14 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                       style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                     ),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      _loginEmailController.text = service.currentTeacher?.email ?? 'hung.nguyen@thptchuyen.edu.vn';
-                      _loginPasswordController.text = '123456';
-                    },
-                    child: Text('Điền mẫu', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.mossLight)),
+                  PressEffect(
+                    child: TextButton(
+                      onPressed: () {
+                        _loginEmailController.text = service.currentTeacher?.email ?? 'hung.nguyen@thptchuyen.edu.vn';
+                        _loginPasswordController.text = '123456';
+                      },
+                      child: Text('Điền mẫu', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.mossLight)),
+                    ),
                   ),
                 ],
               ),
@@ -1200,28 +1229,32 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             // Submit Login Button
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _handleLogin,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossPrimary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                ),
-                icon: Icon(Icons.login, size: 20),
-                label: Text(
-                  'Đăng nhập Studio giáo viên',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              child: PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: _handleLogin,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  ),
+                  icon: Icon(Icons.login, size: 20),
+                  label: Text(
+                    'Đăng nhập Studio giáo viên',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 10),
 
             Center(
-              child: TextButton.icon(
-                onPressed: () => Navigator.of(context).maybePop(),
-                icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
-                label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+              child: PressEffect(
+                child: TextButton.icon(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: Icon(Icons.close, size: 16, color: AppColors.textMuted),
+                  label: Text('Thoát ra / Để sau', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
+                ),
               ),
             ),
           ],

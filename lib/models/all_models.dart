@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 
 enum QuestionDifficulty {
   nhanBiet('Nhận biết', Color(0xFF007979)),
-  thongHieu('Thông hiểu', Color(0xFF1E8E4E)),
-  vanDung('Vận dụng', Color(0xFFB7791F)),
-  vanDungCao('Vận dụng cao', Color(0xFFD64545));
+  thongHieu('Thông hiểu', Color(0xFF1A7F43)),
+  vanDung('Vận dụng', Color(0xFF8F5B06)),
+  vanDungCao('Vận dụng cao', Color(0xFFC9234A));
 
   final String label;
   final Color color;
@@ -200,10 +200,10 @@ class Student {
 // ----------------- ATTENDANCE MODEL -----------------
 
 enum AttendanceStatus {
-  present('Có mặt', Color(0xFF1E8E4E)),
-  late('Đi trễ', Color(0xFFB7791F)),
+  present('Có mặt', Color(0xFF1A7F43)),
+  late('Đi trễ', Color(0xFF8F5B06)),
   excused('Vắng có phép', Color(0xFF7B7266)),
-  unexcused('Vắng không phép', Color(0xFFD64545));
+  unexcused('Vắng không phép', Color(0xFFC9234A));
 
   final String label;
   final Color color;

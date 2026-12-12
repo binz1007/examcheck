@@ -3,6 +3,7 @@ import '../theme/app_theme.dart';
 import '../services/data_service.dart';
 import '../screens/teacher_auth_screen.dart';
 import 'bubble_mark.dart';
+import 'press_effect.dart';
 
 class AppSidebar extends StatelessWidget {
   final int selectedIndex;
@@ -121,49 +122,51 @@ class AppSidebar extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Material(
               color: Colors.transparent,
-              child: InkWell(
-                onTap: () => _openTeacherAccountDialog(context),
-                borderRadius: BorderRadius.circular(8),
-                hoverColor: AppColors.cardHover,
-                child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Row(
-                    mainAxisAlignment: isCollapsed
-                        ? MainAxisAlignment.center
-                        : MainAxisAlignment.start,
-                    children: [
-                      _avatar((DataService().currentTeacher?.name ?? 'GV'), 32),
-                      if (!isCollapsed) ...[
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                DataService().currentTeacher?.name ?? 'Tài khoản giáo viên',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColors.textPrimary,
+              child: PressEffect(
+                child: InkWell(
+                  onTap: () => _openTeacherAccountDialog(context),
+                  borderRadius: BorderRadius.circular(8),
+                  hoverColor: AppColors.cardHover,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Row(
+                      mainAxisAlignment: isCollapsed
+                          ? MainAxisAlignment.center
+                          : MainAxisAlignment.start,
+                      children: [
+                        _avatar((DataService().currentTeacher?.name ?? 'GV'), 32),
+                        if (!isCollapsed) ...[
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  DataService().currentTeacher?.name ?? 'Tài khoản giáo viên',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.textPrimary,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              const SizedBox(height: 2),
-                              Text(
-                                '${DataService().currentTeacher?.subject ?? 'Môn học'} · ${DataService().currentTeacher?.schoolName ?? 'Trường'}',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: AppColors.textMuted,
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${DataService().currentTeacher?.subject ?? 'Môn học'} · ${DataService().currentTeacher?.schoolName ?? 'Trường'}',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: AppColors.textMuted,
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
                                 ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        Icon(Icons.unfold_more, color: AppColors.textMuted, size: 16),
+                          Icon(Icons.unfold_more, color: AppColors.textMuted, size: 16),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -239,10 +242,12 @@ class AppSidebar extends StatelessWidget {
                         ],
                       ),
                     ),
-                    IconButton(
-                      onPressed: () => Navigator.pop(context),
-                      icon: Icon(Icons.close, size: 18, color: AppColors.textMuted),
-                      tooltip: 'Đóng',
+                    PressEffect(
+                      child: IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: Icon(Icons.close, size: 18, color: AppColors.textMuted),
+                        tooltip: 'Đóng',
+                      ),
                     ),
                   ],
                 ),
@@ -268,42 +273,46 @@ class AppSidebar extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   height: 40,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      showDialog(
-                        context: context,
-                        builder: (_) => Dialog(
-                          backgroundColor: Colors.transparent,
-                          child: TeacherAuthScreen(
-                            initialIsRegister: true,
-                            onOpenStudentRoom: () => onDestinationSelected(8),
+                  child: PressEffect(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        showDialog(
+                          context: context,
+                          builder: (_) => Dialog(
+                            backgroundColor: Colors.transparent,
+                            child: TeacherAuthScreen(
+                              initialIsRegister: true,
+                              onOpenStudentRoom: () => onDestinationSelected(8),
+                            ),
                           ),
-                        ),
-                      );
-                    },
-                    child: const Text('Tạo tài khoản mới'),
+                        );
+                      },
+                      child: const Text('Tạo tài khoản mới'),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
                   height: 40,
-                  child: OutlinedButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                      showDialog(
-                        context: context,
-                        builder: (_) => Dialog(
-                          backgroundColor: Colors.transparent,
-                          child: TeacherAuthScreen(
-                            initialIsRegister: false,
-                            onOpenStudentRoom: () => onDestinationSelected(8),
+                  child: PressEffect(
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.pop(context);
+                        showDialog(
+                          context: context,
+                          builder: (_) => Dialog(
+                            backgroundColor: Colors.transparent,
+                            child: TeacherAuthScreen(
+                              initialIsRegister: false,
+                              onOpenStudentRoom: () => onDestinationSelected(8),
+                            ),
                           ),
-                        ),
-                      );
-                    },
-                    child: const Text('Đăng nhập tài khoản khác'),
+                        );
+                      },
+                      child: const Text('Đăng nhập tài khoản khác'),
+                    ),
                   ),
                 ),
               ],
@@ -362,48 +371,50 @@ class AppSidebar extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 2),
       child: Material(
         color: Colors.transparent,
-        child: InkWell(
-          onTap: () => onDestinationSelected(index),
-          borderRadius: BorderRadius.circular(8),
-          hoverColor: AppColors.cardHover,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            curve: Curves.easeOutCubic,
-            height: 36,
-            padding: EdgeInsets.symmetric(horizontal: isCollapsed ? 0 : 8),
-            decoration: BoxDecoration(
-              color: isSelected ? AppColors.elevated : Colors.transparent,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              mainAxisAlignment:
-                  isCollapsed ? MainAxisAlignment.center : MainAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: 20,
-                  child: Icon(
-                    icon,
-                    color: isSelected ? AppColors.mossAccent : AppColors.textMuted,
-                    size: 18,
-                  ),
-                ),
-                if (!isCollapsed) ...[
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      title,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
-                        color: isSelected
-                            ? AppColors.textPrimary
-                            : AppColors.textSecondary,
-                      ),
-                      overflow: TextOverflow.ellipsis,
+        child: PressEffect(
+          child: InkWell(
+            onTap: () => onDestinationSelected(index),
+            borderRadius: BorderRadius.circular(8),
+            hoverColor: AppColors.cardHover,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 150),
+              curve: Curves.easeOutCubic,
+              height: 36,
+              padding: EdgeInsets.symmetric(horizontal: isCollapsed ? 0 : 8),
+              decoration: BoxDecoration(
+                color: isSelected ? AppColors.elevated : Colors.transparent,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Row(
+                mainAxisAlignment:
+                    isCollapsed ? MainAxisAlignment.center : MainAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 20,
+                    child: Icon(
+                      icon,
+                      color: isSelected ? AppColors.mossAccent : AppColors.textMuted,
+                      size: 18,
                     ),
                   ),
+                  if (!isCollapsed) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
+                          color: isSelected
+                              ? AppColors.textPrimary
+                              : AppColors.textSecondary,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

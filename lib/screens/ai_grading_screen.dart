@@ -5,6 +5,7 @@ import '../utils/format.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
+import '../widgets/press_effect.dart';
 
 class AiGradingScreen extends StatefulWidget {
   const AiGradingScreen({super.key});
@@ -73,11 +74,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: AppColors.mossAccent),
+            side: BorderSide(color: AppColors.positive),
           ),
           content: Row(
             children: [
-              Icon(Icons.check_circle, color: AppColors.mossAccent, size: 20),
+              Icon(Icons.check_circle, color: AppColors.positive, size: 20),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -127,36 +128,40 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
-            child: TabBar(
-              controller: _tabController,
-              // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
-              isScrollable: MediaQuery.sizeOf(context).width < 720,
-              tabAlignment: MediaQuery.sizeOf(context).width < 720
-                  ? TabAlignment.start
-                  : TabAlignment.fill,
-              indicator: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.border),
+            child: Material(
+              type: MaterialType.transparency,
+              child: TabBar(
+                splashBorderRadius: BorderRadius.circular(10),
+                controller: _tabController,
+                // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
+                isScrollable: MediaQuery.sizeOf(context).width < 720,
+                tabAlignment: MediaQuery.sizeOf(context).width < 720
+                    ? TabAlignment.start
+                    : TabAlignment.fill,
+                indicator: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppColors.border),
+                ),
+                indicatorSize: TabBarIndicatorSize.tab,
+                dividerColor: Colors.transparent,
+                labelColor: AppColors.textPrimary,
+                unselectedLabelColor: AppColors.textMuted,
+                tabs: const [
+                  Tab(
+                    icon: Icon(Icons.document_scanner, size: 18),
+                    text: 'Chấm trắc nghiệm OMR AI (phiếu tô)',
+                  ),
+                  Tab(
+                    icon: Icon(Icons.draw, size: 18),
+                    text: 'Chấm tự luận AI Vision (chữ viết tay & barem)',
+                  ),
+                  Tab(
+                    icon: Icon(Icons.shield_outlined, size: 18),
+                    text: 'Chấm online & giám sát chống gian lận',
+                  ),
+                ],
               ),
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.transparent,
-              labelColor: AppColors.textPrimary,
-              unselectedLabelColor: AppColors.textMuted,
-              tabs: const [
-                Tab(
-                  icon: Icon(Icons.document_scanner, size: 18),
-                  text: 'Chấm trắc nghiệm OMR AI (phiếu tô)',
-                ),
-                Tab(
-                  icon: Icon(Icons.draw, size: 18),
-                  text: 'Chấm tự luận AI Vision (chữ viết tay & barem)',
-                ),
-                Tab(
-                  icon: Icon(Icons.shield_outlined, size: 18),
-                  text: 'Chấm online & giám sát chống gian lận',
-                ),
-              ],
             ),
           ),
 
@@ -252,7 +257,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                               value: _selectedExamCode,
                               dropdownColor: AppColors.card,
                               style: AppTheme.withFont(TextStyle(
-                                color: AppColors.mossAccent,
+                                color: AppColors.textSecondary,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               )),
@@ -285,7 +290,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                 '${(_confidenceThreshold * 100).toInt()}%',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: AppColors.mossAccent,
+                                  color: AppColors.textSecondary,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -303,54 +308,60 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     spacing: 10,
                     runSpacing: 10,
                     children: [
-                      ElevatedButton.icon(
-                        onPressed: () => _openLiveCameraScannerModal(context),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossPrimary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          elevation: 0,
-                        ),
-                        icon: const Icon(Icons.camera_alt_rounded, size: 16),
-                        label: const Text(
-                          'Quét camera (điện thoại)',
-                          style: TextStyle(fontWeight: FontWeight.w600),
+                      PressEffect(
+                        child: ElevatedButton.icon(
+                          onPressed: () => _openLiveCameraScannerModal(context),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.mossPrimary,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            elevation: 0,
+                          ),
+                          icon: const Icon(Icons.camera_alt_rounded, size: 16),
+                          label: const Text(
+                            'Quét camera (điện thoại)',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
                         ),
                       ),
-                      OutlinedButton.icon(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Đã mở hộp thoại chọn tệp ảnh phiếu tô hoặc PDF (batch)...'),
-                            ),
-                          );
-                        },
-                        icon: Icon(Icons.upload_file, size: 16),
-                        label: Text('Tải ảnh phiếu tô'),
-                      ),
-                      ElevatedButton.icon(
-                        onPressed: service.isScanning ? null : _runAiScanSimulation,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.card,
-                          foregroundColor: AppColors.mossAccent,
-                          side: BorderSide(color: AppColors.mossAccent),
-                          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                      PressEffect(
+                        child: OutlinedButton.icon(
+                          onPressed: () {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Đã mở hộp thoại chọn tệp ảnh phiếu tô hoặc PDF (batch)...'),
+                              ),
+                            );
+                          },
+                          icon: Icon(Icons.upload_file, size: 16),
+                          label: Text('Tải ảnh phiếu tô'),
                         ),
-                        icon: service.isScanning
-                            ? SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: AppColors.mossAccent,
-                                ),
-                              )
-                            : const Icon(Icons.auto_fix_high, size: 16),
-                        label: Text(
-                          service.isScanning
-                              ? 'Đang quét AI (${(service.scanningProgress * 100).toInt()}%)...'
-                              : 'Quét & chấm thử AI',
-                          style: const TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                      PressEffect(
+                        child: ElevatedButton.icon(
+                          onPressed: service.isScanning ? null : _runAiScanSimulation,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.card,
+                            foregroundColor: AppColors.mossAccent,
+                            side: BorderSide(color: AppColors.mossAccent),
+                            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                          ),
+                          icon: service.isScanning
+                              ? SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: AppColors.mossAccent,
+                                  ),
+                                )
+                              : const Icon(Icons.auto_fix_high, size: 16),
+                          label: Text(
+                            service.isScanning
+                                ? 'Đang quét AI (${(service.scanningProgress * 100).toInt()}%)...'
+                                : 'Quét & chấm thử AI',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
                         ),
                       ),
                     ],
@@ -419,19 +430,21 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     ],
                   ),
                   if (isCompact) const SizedBox(height: 12),
-                  ElevatedButton.icon(
-                    onPressed: () => _openLiveCameraScannerModal(context),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossPrimary,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      elevation: 0,
-                    ),
-                    icon: const Icon(Icons.videocam_rounded, size: 18),
-                    label: const Text(
-                      'Bật khung quét camera',
-                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                  PressEffect(
+                    child: ElevatedButton.icon(
+                      onPressed: () => _openLiveCameraScannerModal(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.mossPrimary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                        elevation: 0,
+                      ),
+                      icon: const Icon(Icons.videocam_rounded, size: 18),
+                      label: const Text(
+                        'Bật khung quét camera',
+                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                      ),
                     ),
                   ),
                 ],
@@ -527,20 +540,20 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.mossAccent.withOpacity(0.15),
+                  color: AppColors.positive.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppColors.mossAccent),
+                  border: Border.all(color: AppColors.positive),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.check_circle, size: 14, color: AppColors.mossAccent),
+                    Icon(Icons.check_circle, size: 14, color: AppColors.positive),
                     const SizedBox(width: 4),
                     Text(
                       'Độ tin cậy: ${(result.bubbles.first.confidence * 100).toInt()}%',
                       style: TextStyle(
                         fontSize: 11,
-                        color: AppColors.mossAccent,
+                        color: AppColors.positive,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -555,11 +568,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           // Legend
           Row(
             children: [
-              _legendItem(const Color(0xFF1E8E4E), 'Tô ĐÚNG'),
+              _legendItem(const Color(0xFF1A7F43), 'Tô ĐÚNG'),
               const SizedBox(width: 14),
-              _legendItem(const Color(0xFFD64545), 'Tô SAI (đáp án chuẩn bên cạnh)'),
+              _legendItem(const Color(0xFFC9234A), 'Tô SAI (đáp án chuẩn bên cạnh)'),
               const SizedBox(width: 14),
-              _legendItem(const Color(0xFFB7791F), 'Tô mờ / Nghi vấn'),
+              _legendItem(const Color(0xFF8F5B06), 'Tô mờ / Nghi vấn'),
             ],
           ),
 
@@ -650,7 +663,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     fontWeight: FontWeight.w500,
                     color: bubble.isCorrect
                         ? AppColors.textMuted
-                        : const Color(0xFFD64545),
+                        : const Color(0xFFC9234A),
                   ),
                 ),
               ),
@@ -663,12 +676,12 @@ class _AiGradingScreenState extends State<AiGradingScreen>
 
                 if (isChosen) {
                   if (bubble.isCorrect) {
-                    bgColor = const Color(0xFF1E8E4E);
-                    borderColor = const Color(0xFF1E8E4E);
+                    bgColor = const Color(0xFF1A7F43);
+                    borderColor = const Color(0xFF1A7F43);
                     textColor = Colors.white;
                   } else {
-                    bgColor = const Color(0xFFD64545);
-                    borderColor = const Color(0xFFD64545);
+                    bgColor = const Color(0xFFC9234A);
+                    borderColor = const Color(0xFFC9234A);
                     textColor = Colors.white;
                   }
                 }
@@ -734,7 +747,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   'Đã khóa điểm',
                   style: TextStyle(
                     fontSize: 11,
-                    color: AppColors.mossAccent,
+                    color: AppColors.positive,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -787,7 +800,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     const SizedBox(height: 4),
                     Text(
                       'Tỷ lệ chính xác: ${result.accuracyRate.toStringAsFixed(1)}%',
-                      style: TextStyle(fontSize: 12, color: AppColors.mossAccent),
+                      style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -829,26 +842,30 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           Row(
             children: [
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Đã gửi tin nhắn thông báo điểm qua Zalo cho Phụ Huynh')),
-                    );
-                  },
-                  icon: const Icon(Icons.share, size: 14),
-                  label: const Text('Gửi Zalo PH', style: TextStyle(fontSize: 12)),
+                child: PressEffect(
+                  child: OutlinedButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Đã gửi tin nhắn thông báo điểm qua Zalo cho Phụ Huynh')),
+                      );
+                    },
+                    icon: const Icon(Icons.share, size: 14),
+                    label: const Text('Gửi Zalo PH', style: TextStyle(fontSize: 12)),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Đã cập nhật điểm vào Sổ Điểm Học Bạ của lớp')),
-                    );
-                  },
-                  icon: const Icon(Icons.save, size: 14),
-                  label: const Text('Lưu sổ điểm', style: TextStyle(fontSize: 12)),
+                child: PressEffect(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Đã cập nhật điểm vào Sổ Điểm Học Bạ của lớp')),
+                      );
+                    },
+                    icon: const Icon(Icons.save, size: 14),
+                    label: const Text('Lưu sổ điểm', style: TextStyle(fontSize: 12)),
+                  ),
                 ),
               ),
             ],
@@ -892,61 +909,63 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             itemBuilder: (context, index) {
               final item = service.omrResults[index];
               final isSelected = _selectedOmr?.id == item.id;
-              return InkWell(
-                onTap: () => setState(() => _selectedOmr = item),
-                borderRadius: BorderRadius.circular(8),
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: isSelected ? AppColors.mossDeep.withOpacity(0.5) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(
-                      color: isSelected ? AppColors.mossAccent : Colors.transparent,
+              return PressEffect(
+                child: InkWell(
+                  onTap: () => setState(() => _selectedOmr = item),
+                  borderRadius: BorderRadius.circular(8),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: isSelected ? AppColors.mossDeep.withOpacity(0.5) : Colors.transparent,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: isSelected ? AppColors.mossAccent : Colors.transparent,
+                      ),
                     ),
-                  ),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 14,
-                        backgroundColor: AppColors.elevated,
-                        child: Text(
-                          '${index + 1}',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.textSecondary,
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 14,
+                          backgroundColor: AppColors.elevated,
+                          child: Text(
+                            '${index + 1}',
+                            style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.textSecondary,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              item.studentName,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.textPrimary,
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                item.studentName,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textPrimary,
+                                ),
                               ),
-                            ),
-                            Text(
-                              '${item.studentCode} · ${item.examCode}',
-                              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-                            ),
-                          ],
+                              Text(
+                                '${item.studentCode} · ${item.examCode}',
+                                style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      Text(
-                        formatScore(item.score),
-                        style: TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: item.score >= 8.5 ? AppColors.mossAccent : AppColors.gold,
+                        Text(
+                          formatScore(item.score),
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                            color: item.score >= 8.5 ? AppColors.positive : AppColors.gold,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               );
@@ -1002,7 +1021,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     const SizedBox(height: 4),
                     Text(
                       'Đề bài: "${essay.topic}"',
-                      style: TextStyle(fontSize: 13, color: AppColors.mossLight),
+                      style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                     ),
                   ],
                 ),
@@ -1087,7 +1106,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                 'Độ nguyên bản: ${essay.originalityPercentage}%',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  color: AppColors.mossAccent,
+                                  color: AppColors.positive,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
@@ -1117,7 +1136,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: AppColors.mossAccent,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 6),
@@ -1142,7 +1161,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF1E8E4E),
+                                      color: Color(0xFF1A7F43),
                                     ),
                                   ),
                                   ...essay.strengths.map((s) => Text(
@@ -1163,7 +1182,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFFB7791F),
+                                      color: Color(0xFF8F5B06),
                                     ),
                                   ),
                                   ...essay.improvements.map((im) => Text(
@@ -1250,7 +1269,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.mossLight,
+                                        color: AppColors.textPrimary,
                                       ),
                                     ),
                                   ],
@@ -1259,7 +1278,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                 LinearProgressIndicator(
                                   value: pct,
                                   backgroundColor: AppColors.card,
-                                  color: AppColors.mossAccent,
+                                  color: AppColors.textSecondary,
                                   minHeight: 4,
                                   borderRadius: BorderRadius.circular(2),
                                 ),
@@ -1278,23 +1297,25 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                         const SizedBox(height: 12),
                         SizedBox(
                           width: double.infinity,
-                          child: ElevatedButton.icon(
-                            onPressed: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Giáo viên đã phê duyệt điểm tự luận & lưu vào học bạ'),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossPrimary,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 14),
-                            ),
-                            icon: const Icon(Icons.verified, size: 18),
-                            label: const Text(
-                              'Phê duyệt & khóa điểm tự luận',
-                              style: TextStyle(fontWeight: FontWeight.w600),
+                          child: PressEffect(
+                            child: ElevatedButton.icon(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Giáo viên đã phê duyệt điểm tự luận & lưu vào học bạ'),
+                                  ),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.mossPrimary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 14),
+                              ),
+                              icon: const Icon(Icons.verified, size: 18),
+                              label: const Text(
+                                'Phê duyệt & khóa điểm tự luận',
+                                style: TextStyle(fontWeight: FontWeight.w600),
+                              ),
                             ),
                           ),
                         ),
@@ -1349,20 +1370,20 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E8E4E).withOpacity(0.15),
+                  color: const Color(0xFF1A7F43).withOpacity(0.15),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFF1E8E4E)),
+                  border: Border.all(color: const Color(0xFF1A7F43)),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.fiber_manual_record, color: Color(0xFF1E8E4E), size: 10),
+                    Icon(Icons.fiber_manual_record, color: Color(0xFF1A7F43), size: 10),
                     SizedBox(width: 6),
                     Text(
                       'Hệ thống đang trực tiếp',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF1E8E4E),
+                        color: Color(0xFF1A7F43),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -1424,7 +1445,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
         style: TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.w600,
-          color: AppColors.mossLight,
+          color: AppColors.textSecondary,
         ),
       ),
     );
@@ -1459,7 +1480,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             style: TextStyle(
               fontSize: 12,
               fontWeight: isSuspect ? FontWeight.w600 : FontWeight.w500,
-              color: isSuspect ? const Color(0xFFD64545) : const Color(0xFF1E8E4E),
+              color: isSuspect ? const Color(0xFFC9234A) : const Color(0xFF1A7F43),
             ),
           ),
         ),
@@ -1470,19 +1491,21 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: AppColors.mossAccent,
+              color: AppColors.textPrimary,
             ),
           ),
         ),
         Padding(
           padding: const EdgeInsets.all(8),
-          child: OutlinedButton(
-            onPressed: () {},
-            style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              minimumSize: Size.zero,
+          child: PressEffect(
+            child: OutlinedButton(
+              onPressed: () {},
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                minimumSize: Size.zero,
+              ),
+              child: const Text('Xem', style: TextStyle(fontSize: 11)),
             ),
-            child: const Text('Xem', style: TextStyle(fontSize: 11)),
           ),
         ),
       ],
@@ -1663,10 +1686,12 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                       ],
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => Navigator.of(context).pop(),
-                    icon: Icon(Icons.close_rounded, color: AppColors.textMuted),
-                    tooltip: 'Đóng',
+                  PressEffect(
+                    child: IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: Icon(Icons.close_rounded, color: AppColors.textMuted),
+                      tooltip: 'Đóng',
+                    ),
                   ),
                 ],
               ),
@@ -1699,21 +1724,21 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.mossAccent.withOpacity(0.15),
+              color: AppColors.positive.withOpacity(0.15),
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(color: AppColors.mossAccent),
+              border: Border.all(color: AppColors.positive),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.check_circle_rounded, color: AppColors.mossAccent, size: 18),
+                Icon(Icons.check_circle_rounded, color: AppColors.positive, size: 18),
                 SizedBox(width: 8),
                 Text(
                   'Đã quét & chấm xong bằng AI',
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.mossAccent,
+                    color: AppColors.positive,
                   ),
                 ),
               ],
@@ -1836,10 +1861,10 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
-                    color: isGood ? const Color(0xFF16A34A).withOpacity(0.2) : const Color(0xFFB7791F).withOpacity(0.2),
+                    color: isGood ? const Color(0xFF1A7F43).withOpacity(0.2) : const Color(0xFF8F5B06).withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: isGood ? const Color(0xFF1E8E4E) : const Color(0xFFB7791F),
+                      color: isGood ? const Color(0xFF1A7F43) : const Color(0xFF8F5B06),
                     ),
                   ),
                   child: Text(
@@ -1847,7 +1872,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: isGood ? const Color(0xFF1E8E4E) : const Color(0xFFB7791F),
+                      color: isGood ? const Color(0xFF1A7F43) : const Color(0xFF8F5B06),
                     ),
                   ),
                 ),
@@ -1863,7 +1888,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
               Expanded(
                 child: _buildResultStatTile(
                   icon: Icons.check_circle_outline,
-                  color: const Color(0xFF1E8E4E),
+                  color: const Color(0xFF1A7F43),
                   title: 'Số câu đúng',
                   value: '${res.correctCount}/${res.totalCount}',
                 ),
@@ -1872,7 +1897,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
               Expanded(
                 child: _buildResultStatTile(
                   icon: Icons.cancel_outlined,
-                  color: const Color(0xFFD64545),
+                  color: const Color(0xFFC9234A),
                   title: 'Số câu sai',
                   value: '${res.totalCount - res.correctCount}',
                 ),
@@ -1881,7 +1906,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
               Expanded(
                 child: _buildResultStatTile(
                   icon: Icons.speed_rounded,
-                  color: AppColors.mossAccent,
+                  color: AppColors.textSecondary,
                   title: 'Tốc độ quét',
                   value: '${res.processingSeconds}s',
                 ),
@@ -1895,30 +1920,34 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
           Row(
             children: [
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: () => Navigator.of(context).pop(),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    side: BorderSide(color: AppColors.border),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                child: PressEffect(
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).pop(),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      side: BorderSide(color: AppColors.border),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    icon: Icon(Icons.remove_red_eye_outlined, size: 18),
+                    label: Text('Xem chi tiết & lưu', style: TextStyle(fontWeight: FontWeight.w500)),
                   ),
-                  icon: Icon(Icons.remove_red_eye_outlined, size: 18),
-                  label: Text('Xem chi tiết & lưu', style: TextStyle(fontWeight: FontWeight.w500)),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: ElevatedButton.icon(
-                  onPressed: _resetForNextScan,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossPrimary,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    elevation: 0,
+                child: PressEffect(
+                  child: ElevatedButton.icon(
+                    onPressed: _resetForNextScan,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      elevation: 0,
+                    ),
+                    icon: const Icon(Icons.qr_code_scanner_rounded, size: 18),
+                    label: const Text('Quét tiếp bài khác', style: TextStyle(fontWeight: FontWeight.w600)),
                   ),
-                  icon: const Icon(Icons.qr_code_scanner_rounded, size: 18),
-                  label: const Text('Quét tiếp bài khác', style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
               ),
             ],
@@ -2089,12 +2118,12 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                           decoration: BoxDecoration(
                             color: Colors.black.withOpacity(0.7),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.redAccent.withOpacity(0.5)),
+                            border: Border.all(color: AppColors.danger.withOpacity(0.5)),
                           ),
-                          child: const Row(
+                          child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              CircleAvatar(radius: 4, backgroundColor: Colors.redAccent),
+                              CircleAvatar(radius: 4, backgroundColor: AppColors.danger),
                               SizedBox(width: 6),
                               Text(
                                 'Live camera',
@@ -2109,21 +2138,23 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                         ),
                         Row(
                           children: [
-                            IconButton(
-                              onPressed: () {
-                                setState(() {
-                                  _flashOn = !_flashOn;
-                                });
-                              },
-                              icon: Icon(
-                                _flashOn ? Icons.flash_on_rounded : Icons.flash_off_rounded,
-                                color: _flashOn ? AppColors.mossAccent : Colors.white70,
-                                size: 20,
+                            PressEffect(
+                              child: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    _flashOn = !_flashOn;
+                                  });
+                                },
+                                icon: Icon(
+                                  _flashOn ? Icons.flash_on_rounded : Icons.flash_off_rounded,
+                                  color: _flashOn ? AppColors.mossAccent : Colors.white70,
+                                  size: 20,
+                                ),
+                                style: IconButton.styleFrom(
+                                  backgroundColor: Colors.black.withOpacity(0.6),
+                                ),
+                                tooltip: 'Bật/Tắt đèn Flash',
                               ),
-                              style: IconButton.styleFrom(
-                                backgroundColor: Colors.black.withOpacity(0.6),
-                              ),
-                              tooltip: 'Bật/Tắt đèn Flash',
                             ),
                           ],
                         ),
@@ -2223,19 +2254,21 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
           const SizedBox(height: 14),
 
           // SHUTTER SCAN BUTTON
-          ElevatedButton.icon(
-            onPressed: _isScanning ? null : _triggerScan,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.mossPrimary,
-              foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(50),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              elevation: 0,
-            ),
-            icon: const Icon(Icons.center_focus_strong_rounded, size: 22),
-            label: const Text(
-              'Bấm quét & chấm ngay (0.3s)',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          PressEffect(
+            child: ElevatedButton.icon(
+              onPressed: _isScanning ? null : _triggerScan,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.mossPrimary,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(50),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                elevation: 0,
+              ),
+              icon: const Icon(Icons.center_focus_strong_rounded, size: 22),
+              label: const Text(
+                'Bấm quét & chấm ngay (0.3s)',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+              ),
             ),
           ),
         ],

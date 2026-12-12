@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../screens/teacher_auth_screen.dart';
+import 'press_effect.dart';
 
 class AppHeader extends StatelessWidget {
   final String title;
@@ -192,14 +193,16 @@ class AppHeader extends StatelessWidget {
           const SizedBox(width: 8),
 
           // Chuyển giữa studio giáo viên và cổng học sinh: liên kết chữ, không phải nút thứ hai
-          TextButton(
-            onPressed: isStudentPortalActive ? onNavigateToTeacherStudio : onNavigateToStudentPortal,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.textSecondary,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              minimumSize: const Size(0, 36),
+          PressEffect(
+            child: TextButton(
+              onPressed: isStudentPortalActive ? onNavigateToTeacherStudio : onNavigateToStudentPortal,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.textSecondary,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                minimumSize: const Size(0, 36),
+              ),
+              child: Text(isStudentPortalActive ? 'Studio giáo viên' : 'Cổng học sinh'),
             ),
-            child: Text(isStudentPortalActive ? 'Studio giáo viên' : 'Cổng học sinh'),
           ),
 
           _iconButton(
@@ -217,10 +220,12 @@ class AppHeader extends StatelessWidget {
 
           SizedBox(
             height: 36,
-            child: ElevatedButton.icon(
-              onPressed: onQuickAction,
-              icon: Icon(quickActionIcon, size: 16),
-              label: Text(quickActionLabel),
+            child: PressEffect(
+              child: ElevatedButton.icon(
+                onPressed: onQuickAction,
+                icon: Icon(quickActionIcon, size: 16),
+                label: Text(quickActionLabel),
+              ),
             ),
           ),
         ],
@@ -233,14 +238,16 @@ class AppHeader extends StatelessWidget {
     required String tooltip,
     VoidCallback? onPressed,
   }) {
-    return IconButton(
-      onPressed: onPressed,
-      tooltip: tooltip,
-      icon: Icon(icon, size: 18, color: AppColors.textSecondary),
-      style: IconButton.styleFrom(
-        minimumSize: const Size(36, 36),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        hoverColor: AppColors.cardHover,
+    return PressEffect(
+      child: IconButton(
+        onPressed: onPressed,
+        tooltip: tooltip,
+        icon: Icon(icon, size: 18, color: AppColors.textSecondary),
+        style: IconButton.styleFrom(
+          minimumSize: const Size(36, 36),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          hoverColor: AppColors.cardHover,
+        ),
       ),
     );
   }

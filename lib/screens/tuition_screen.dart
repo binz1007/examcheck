@@ -4,6 +4,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
+import '../widgets/press_effect.dart';
 
 class TuitionScreen extends StatefulWidget {
   const TuitionScreen({super.key});
@@ -89,9 +90,11 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                     ),
                   ),
-                  IconButton(
-                    onPressed: () => Navigator.pop(context),
-                    icon: Icon(Icons.close, size: 20),
+                  PressEffect(
+                    child: IconButton(
+                      onPressed: () => Navigator.pop(context),
+                      icon: Icon(Icons.close, size: 20),
+                    ),
                   ),
                 ],
               ),
@@ -171,58 +174,62 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       const SizedBox(height: 8),
                       Text(
                         'Nội dung chuyển khoản mẫu: "${syntaxController.text.trim()} [TÊN HỌC SINH]"',
-                        style: TextStyle(fontSize: 11, color: AppColors.mossLight),
+                        style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                       ),
                     ],
                   ),
                 ),
               ),
               actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Hủy'),
-                ),
-                ElevatedButton.icon(
-                  onPressed: () {
-                    final acc = accountController.text.trim();
-                    final holder = holderController.text.trim();
-                    final syn = syntaxController.text.trim();
-
-                    if (acc.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Vui lòng nhập số tài khoản ngân hàng')),
-                      );
-                      return;
-                    }
-                    if (holder.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Vui lòng nhập tên chủ tài khoản')),
-                      );
-                      return;
-                    }
-
-                    service.updateBankAccount(
-                      bankName: selectedBankName,
-                      bankCode: selectedBankCode,
-                      accountNumber: acc,
-                      accountHolder: holder,
-                      transferSyntax: syn.isNotEmpty ? syn : 'HP',
-                    );
-
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        backgroundColor: AppColors.mossDeep,
-                        content: Text('Đã cập nhật tài khoản nhận tiền: $selectedBankName - $acc ($holder)'),
-                      ),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossPrimary,
-                    foregroundColor: Colors.white,
+                PressEffect(
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Hủy'),
                   ),
-                  icon: const Icon(Icons.check, size: 16),
-                  label: const Text('Lưu tài khoản ngân hàng', style: TextStyle(fontWeight: FontWeight.w600)),
+                ),
+                PressEffect(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      final acc = accountController.text.trim();
+                      final holder = holderController.text.trim();
+                      final syn = syntaxController.text.trim();
+
+                      if (acc.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Vui lòng nhập số tài khoản ngân hàng')),
+                        );
+                        return;
+                      }
+                      if (holder.isEmpty) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Vui lòng nhập tên chủ tài khoản')),
+                        );
+                        return;
+                      }
+
+                      service.updateBankAccount(
+                        bankName: selectedBankName,
+                        bankCode: selectedBankCode,
+                        accountNumber: acc,
+                        accountHolder: holder,
+                        transferSyntax: syn.isNotEmpty ? syn : 'HP',
+                      );
+
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          backgroundColor: AppColors.mossDeep,
+                          content: Text('Đã cập nhật tài khoản nhận tiền: $selectedBankName - $acc ($holder)'),
+                        ),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
+                    ),
+                    icon: const Icon(Icons.check, size: 16),
+                    label: const Text('Lưu tài khoản ngân hàng', style: TextStyle(fontWeight: FontWeight.w600)),
+                  ),
                 ),
               ],
             );
@@ -263,9 +270,11 @@ class _TuitionScreenState extends State<TuitionScreen> {
                         color: AppColors.textPrimary,
                       ),
                     ),
-                    IconButton(
-                      onPressed: () => Navigator.pop(context),
-                      icon: Icon(Icons.close, size: 20),
+                    PressEffect(
+                      child: IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: Icon(Icons.close, size: 20),
+                      ),
                     ),
                   ],
                 ),
@@ -293,7 +302,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.mossAccent,
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -323,15 +332,17 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 const SizedBox(height: 10),
 
                 // Nút Đổi Tài Khoản Nhận Tiền
-                TextButton.icon(
-                  onPressed: () {
-                    Navigator.pop(context);
-                    _showBankConfigDialog();
-                  },
-                  icon: Icon(Icons.edit, size: 14, color: AppColors.textMuted),
-                  label: Text(
-                    'Đổi số tài khoản ngân hàng của tôi',
-                    style: TextStyle(fontSize: 12, color: AppColors.mossLight, fontWeight: FontWeight.w500),
+                PressEffect(
+                  child: TextButton.icon(
+                    onPressed: () {
+                      Navigator.pop(context);
+                      _showBankConfigDialog();
+                    },
+                    icon: Icon(Icons.edit, size: 14, color: AppColors.textMuted),
+                    label: Text(
+                      'Đổi số tài khoản ngân hàng của tôi',
+                      style: TextStyle(fontSize: 12, color: AppColors.mossLight, fontWeight: FontWeight.w500),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -339,23 +350,25 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 // Nút Xác Nhận Thu
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      service.payTuition(item.id);
-                      Navigator.pop(context);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          backgroundColor: AppColors.mossDeep,
-                          content: Text('Đã xác nhận thanh toán học phí cho ${item.studentName}'),
-                        ),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossPrimary,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: PressEffect(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        service.payTuition(item.id);
+                        Navigator.pop(context);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            backgroundColor: AppColors.mossDeep,
+                            content: Text('Đã xác nhận thanh toán học phí cho ${item.studentName}'),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.mossPrimary,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      child: const Text('Xác nhận đã thu học phí', style: TextStyle(fontWeight: FontWeight.w600)),
                     ),
-                    child: const Text('Xác nhận đã thu học phí', style: TextStyle(fontWeight: FontWeight.w600)),
                   ),
                 ),
               ],
@@ -399,7 +412,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: AppColors.mossAccent.withValues(alpha: 0.2),
+                    color: AppColors.textSecondary.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(Icons.qr_code_2, color: AppColors.textMuted, size: 24),
@@ -413,16 +426,16 @@ class _TuitionScreenState extends State<TuitionScreen> {
                         children: [
                           Text(
                             'Tài khoản nhận tiền VietQR hiện tại:',
-                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.mossLight),
+                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.textSecondary),
                           ),
                           const SizedBox(width: 8),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: AppColors.mossAccent.withOpacity(0.12),
+                              color: AppColors.positive.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: Text('Đang kích hoạt', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.mossAccent)),
+                            child: Text('Đang kích hoạt', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.positive)),
                           ),
                         ],
                       ),
@@ -434,15 +447,17 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     ],
                   ),
                 ),
-                ElevatedButton.icon(
-                  onPressed: _showBankConfigDialog,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossPrimary,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                PressEffect(
+                  child: ElevatedButton.icon(
+                    onPressed: _showBankConfigDialog,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    ),
+                    icon: const Icon(Icons.edit, size: 14, color: Colors.white),
+                    label: const Text('Đổi tài khoản', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                   ),
-                  icon: const Icon(Icons.edit, size: 14, color: Colors.white),
-                  label: const Text('Đổi tài khoản', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                 ),
               ],
             ),
@@ -463,8 +478,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 childAspectRatio: 2.5,
                 children: [
                   _statCard('Tổng học phí tháng này', '${currencyFormat.format(service.totalTuitionCollected + service.totalTuitionRemaining)}đ', AppColors.textPrimary, Icons.account_balance),
-                  _statCard('Đã thu thành công', '${currencyFormat.format(service.totalTuitionCollected)}đ', const Color(0xFF1E8E4E), Icons.check_circle),
-                  _statCard('Còn nợ cần thu', '${currencyFormat.format(service.totalTuitionRemaining)}đ', const Color(0xFFB7791F), Icons.pending_actions),
+                  _statCard('Đã thu thành công', '${currencyFormat.format(service.totalTuitionCollected)}đ', const Color(0xFF1A7F43), Icons.check_circle),
+                  _statCard('Còn nợ cần thu', '${currencyFormat.format(service.totalTuitionRemaining)}đ', const Color(0xFF8F5B06), Icons.pending_actions),
                 ],
               );
             },
@@ -507,25 +522,29 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     Wrap(
                       spacing: 10,
                       children: [
-                        OutlinedButton.icon(
-                          onPressed: _showBankConfigDialog,
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.mossLight,
-                            side: BorderSide(color: AppColors.borderLight),
-                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        PressEffect(
+                          child: OutlinedButton.icon(
+                            onPressed: _showBankConfigDialog,
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.mossLight,
+                              side: BorderSide(color: AppColors.borderLight),
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                            ),
+                            icon: const Icon(Icons.settings, size: 15),
+                            label: const Text('Cài đặt VietQR của tôi', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
                           ),
-                          icon: const Icon(Icons.settings, size: 15),
-                          label: const Text('Cài đặt VietQR của tôi', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
                         ),
-                        ElevatedButton.icon(
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Đã xuất báo cáo tài chính của lớp ra file Excel (.xlsx)')),
-                            );
-                          },
-                          style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary),
-                          icon: Icon(Icons.table_view, size: 16),
-                          label: Text('Xuất báo cáo Excel'),
+                        PressEffect(
+                          child: ElevatedButton.icon(
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('Đã xuất báo cáo tài chính của lớp ra file Excel (.xlsx)')),
+                              );
+                            },
+                            style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary),
+                            icon: Icon(Icons.table_view, size: 16),
+                            label: Text('Xuất báo cáo Excel'),
+                          ),
                         ),
                       ],
                     ),
@@ -546,7 +565,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
                           backgroundColor: item.isPaid ? AppColors.mossDeep : (AppColors.isDark ? const Color(0xFF2E2419) : AppColors.cream),
                           child: Icon(
                             item.isPaid ? Icons.check : Icons.access_time,
-                            color: item.isPaid ? AppColors.mossAccent : AppColors.gold,
+                            color: item.isPaid ? AppColors.positive : AppColors.gold,
                             size: 18,
                           ),
                         ),
@@ -587,34 +606,38 @@ class _TuitionScreenState extends State<TuitionScreen> {
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w500,
-                                color: item.isPaid ? AppColors.mossAccent : AppColors.warning,
+                                color: item.isPaid ? AppColors.positive : AppColors.warning,
                               ),
                             ),
                           ],
                         ),
                         const SizedBox(width: 16),
                         if (!item.isPaid)
-                          ElevatedButton.icon(
-                            onPressed: () => _showVietQrDialog(item),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossPrimary,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          PressEffect(
+                            child: ElevatedButton.icon(
+                              onPressed: () => _showVietQrDialog(item),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.mossPrimary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              ),
+                              icon: const Icon(Icons.qr_code, size: 15),
+                              label: const Text('Tạo VietQR', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                             ),
-                            icon: const Icon(Icons.qr_code, size: 15),
-                            label: const Text('Tạo VietQR', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                           )
                         else
-                          OutlinedButton(
-                            onPressed: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('Biên lai điện tử đã được lưu trữ an toàn.')),
-                              );
-                            },
-                            style: OutlinedButton.styleFrom(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          PressEffect(
+                            child: OutlinedButton(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Biên lai điện tử đã được lưu trữ an toàn.')),
+                                );
+                              },
+                              style: OutlinedButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              ),
+                              child: const Text('Xem biên lai', style: TextStyle(fontSize: 12)),
                             ),
-                            child: const Text('Xem biên lai', style: TextStyle(fontSize: 12)),
                           ),
                       ],
                     );

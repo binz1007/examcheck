@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/press_effect.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -54,9 +55,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       decoration: BoxDecoration(
                         color: AppColors.mossDeep,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.teal.withOpacity(0.3)),
+                        border: Border.all(color: AppColors.mossPrimary.withOpacity(0.3)),
                       ),
-                      child: Icon(Icons.tune_rounded, color: isDark ? AppColors.mossAccent : AppColors.teal, size: 24),
+                      child: Icon(Icons.tune_rounded, color: AppColors.mossAccent, size: 24),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -120,59 +121,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       children: [
                         // Light Mode Option
                         Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              if (_dataService.isDarkMode) {
-                                _dataService.toggleTheme();
-                                setState(() {});
-                              }
-                            },
-                            borderRadius: BorderRadius.circular(12),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                color: !isDark ? AppColors.mossDeep.withOpacity(0.4) : AppColors.canvas,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: !isDark ? AppColors.teal : AppColors.border,
-                                  width: !isDark ? 2 : 1.2,
+                          child: PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                if (_dataService.isDarkMode) {
+                                  _dataService.toggleTheme();
+                                  setState(() {});
+                                }
+                              },
+                              borderRadius: BorderRadius.circular(12),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: !isDark ? AppColors.mossDeep.withOpacity(0.4) : AppColors.canvas,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: !isDark ? AppColors.mossPrimary : AppColors.border,
+                                    width: !isDark ? 2 : 1.2,
+                                  ),
                                 ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFFEFE9DE).withOpacity(0.5),
-                                      shape: BoxShape.circle,
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFEFE9DE).withOpacity(0.5),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(Icons.light_mode_rounded, color: Color(0xFF8F5B06), size: 20),
                                     ),
-                                    child: const Icon(Icons.light_mode_rounded, color: Color(0xFFC2551F), size: 20),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Giao diện sáng (Light)',
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.textPrimary,
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Giao diện sáng (Light)',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.textPrimary,
+                                            ),
                                           ),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          'Nền giấy ấm, dễ đọc ban ngày',
-                                          style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-                                        ),
-                                      ],
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            'Nền giấy ấm, dễ đọc ban ngày',
+                                            style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  if (!isDark)
-                                    Icon(Icons.check_circle_rounded, color: AppColors.teal, size: 20),
-                                ],
+                                    if (!isDark)
+                                      Icon(Icons.check_circle_rounded, color: AppColors.mossPrimary, size: 20),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -181,59 +184,61 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
                         // Dark Mode Option
                         Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              if (!_dataService.isDarkMode) {
-                                _dataService.toggleTheme();
-                                setState(() {});
-                              }
-                            },
-                            borderRadius: BorderRadius.circular(12),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.all(16),
-                              decoration: BoxDecoration(
-                                color: isDark ? AppColors.mossDeep.withOpacity(0.4) : AppColors.canvas,
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: isDark ? AppColors.mossAccent : AppColors.border,
-                                  width: isDark ? 2 : 1.2,
+                          child: PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                if (!_dataService.isDarkMode) {
+                                  _dataService.toggleTheme();
+                                  setState(() {});
+                                }
+                              },
+                              borderRadius: BorderRadius.circular(12),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: isDark ? AppColors.mossDeep.withOpacity(0.4) : AppColors.canvas,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: isDark ? AppColors.mossAccent : AppColors.border,
+                                    width: isDark ? 2 : 1.2,
+                                  ),
                                 ),
-                              ),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: const Color(0xFF262421),
-                                      shape: BoxShape.circle,
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFF262421),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: const Icon(Icons.dark_mode_rounded, color: Color(0xFF8A847A), size: 20),
                                     ),
-                                    child: const Icon(Icons.dark_mode_rounded, color: Color(0xFF3AA9A2), size: 20),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          'Giao diện tối (Dark)',
-                                          style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.textPrimary,
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            'Giao diện tối (Dark)',
+                                            style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.textPrimary,
+                                            ),
                                           ),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          'Nền tối ấm, dịu mắt ban đêm',
-                                          style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-                                        ),
-                                      ],
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            'Nền tối ấm, dịu mắt ban đêm',
+                                            style: TextStyle(fontSize: 11, color: AppColors.textMuted),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  if (isDark)
-                                    Icon(Icons.check_circle_rounded, color: AppColors.mossAccent, size: 20),
-                                ],
+                                    if (isDark)
+                                      Icon(Icons.check_circle_rounded, color: AppColors.mossAccent, size: 20),
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -289,7 +294,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(color: AppColors.teal, width: 1.5),
+                          borderSide: BorderSide(color: AppColors.mossPrimary, width: 1.5),
                         ),
                       ),
                       items: [
@@ -323,7 +328,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(color: AppColors.teal, width: 1.5),
+                          borderSide: BorderSide(color: AppColors.mossPrimary, width: 1.5),
                         ),
                       ),
                     ),
@@ -375,7 +380,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(color: AppColors.teal, width: 1.5),
+                          borderSide: BorderSide(color: AppColors.mossPrimary, width: 1.5),
                         ),
                       ),
                     ),
@@ -383,7 +388,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       value: _enableAutoZalo,
-                      activeColor: AppColors.teal,
+                      activeColor: AppColors.mossPrimary,
                       title: Text(
                         'Tự động gửi thông báo điểm & điểm danh cho phụ huynh qua Zalo',
                         style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
@@ -398,7 +403,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       value: _enableAntiCheating,
-                      activeColor: AppColors.teal,
+                      activeColor: AppColors.mossPrimary,
                       title: Text(
                         'Giám sát chống gian lận trong các bài thi online',
                         style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
@@ -413,7 +418,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     SwitchListTile(
                       contentPadding: EdgeInsets.zero,
                       value: _enableOcrHandwriting,
-                      activeColor: AppColors.teal,
+                      activeColor: AppColors.mossPrimary,
                       title: Text(
                         'Kích hoạt nhận diện chữ viết tay tiếng Việt tự luận (OCR V-Handwriting)',
                         style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
@@ -433,23 +438,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
               // 5. SAVE BUTTON
               Align(
                 alignment: Alignment.centerRight,
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Đã lưu cài đặt hệ thống & cấu hình AI Engine thành công')),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.teal,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  ),
-                  icon: const Icon(Icons.check, size: 18, color: Colors.white),
-                  label: const Text(
-                    'Lưu tất cả cài đặt',
-                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Colors.white),
+                child: PressEffect(
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Đã lưu cài đặt hệ thống & cấu hình AI Engine thành công')),
+                      );
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    icon: const Icon(Icons.check, size: 18, color: Colors.white),
+                    label: const Text(
+                      'Lưu tất cả cài đặt',
+                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Colors.white),
+                    ),
                   ),
                 ),
               ),

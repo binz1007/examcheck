@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../utils/format.dart';
 import '../services/educational_ai_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/press_effect.dart';
 
 class EducationalChatScreen extends StatefulWidget {
   final bool isStandaloneDialog;
@@ -171,19 +172,23 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           style: TextStyle(color: AppColors.textMuted, fontSize: 13),
         ),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text('Hủy', style: TextStyle(color: AppColors.textMuted)),
+          PressEffect(
+            child: TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text('Hủy', style: TextStyle(color: AppColors.textMuted)),
+            ),
           ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(ctx);
-              setState(() {
-                _service.clearConversation();
-              });
-            },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
-            child: const Text('Đồng ý', style: TextStyle(fontWeight: FontWeight.w500)),
+          PressEffect(
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+                setState(() {
+                  _service.clearConversation();
+                });
+              },
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
+              child: const Text('Đồng ý', style: TextStyle(fontWeight: FontWeight.w500)),
+            ),
           ),
         ],
       ),
@@ -256,7 +261,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                           color: _service.hasGeminiApiKey
-                              ? AppColors.mossAccent.withOpacity(0.4)
+                              ? AppColors.positive.withOpacity(0.4)
                               : AppColors.gold.withOpacity(0.4),
                         ),
                       ),
@@ -265,7 +270,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                           Icon(
                             _service.hasGeminiApiKey ? Icons.check_circle_rounded : Icons.info_outline_rounded,
                             size: 18,
-                            color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.gold,
+                            color: _service.hasGeminiApiKey ? AppColors.positive : AppColors.gold,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
@@ -276,7 +281,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
-                                color: _service.hasGeminiApiKey ? AppColors.mossLight : AppColors.gold,
+                                color: _service.hasGeminiApiKey ? AppColors.positive : AppColors.gold,
                               ),
                             ),
                           ),
@@ -321,17 +326,19 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(color: AppColors.mossAccent, width: 1.5),
                         ),
-                        suffixIcon: IconButton(
-                          icon: Icon(
-                            isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                            size: 18,
-                            color: AppColors.textMuted,
+                        suffixIcon: PressEffect(
+                          child: IconButton(
+                            icon: Icon(
+                              isObscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                              size: 18,
+                              color: AppColors.textMuted,
+                            ),
+                            onPressed: () {
+                              setModalState(() {
+                                isObscured = !isObscured;
+                              });
+                            },
                           ),
-                          onPressed: () {
-                            setModalState(() {
-                              isObscured = !isObscured;
-                            });
-                          },
                         ),
                       ),
                     ),
@@ -368,31 +375,33 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                             style: TextStyle(fontSize: 11, color: AppColors.textMuted, height: 1.45),
                           ),
                           const SizedBox(height: 8),
-                          InkWell(
-                            onTap: () {
-                              Clipboard.setData(const ClipboardData(text: 'https://aistudio.google.com/app/apikey'));
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text('Đã sao chép link: https://aistudio.google.com/app/apikey'),
-                                  duration: Duration(seconds: 2),
-                                ),
-                              );
-                            },
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.copy_rounded, size: 13, color: AppColors.textMuted),
-                                const SizedBox(width: 4),
-                                Text(
-                                  'Copy link Google AI Studio',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.mossAccent,
-                                    decoration: TextDecoration.underline,
+                          PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                Clipboard.setData(const ClipboardData(text: 'https://aistudio.google.com/app/apikey'));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(
+                                    content: Text('Đã sao chép link: https://aistudio.google.com/app/apikey'),
+                                    duration: Duration(seconds: 2),
                                   ),
-                                ),
-                              ],
+                                );
+                              },
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.copy_rounded, size: 13, color: AppColors.textMuted),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    'Copy link Google AI Studio',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.mossAccent,
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ],
@@ -414,7 +423,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                             Icon(
                               (testSuccess ?? false) ? Icons.check_circle : Icons.error_outline,
                               size: 16,
-                              color: (testSuccess ?? false) ? AppColors.mossAccent : AppColors.danger,
+                              color: (testSuccess ?? false) ? AppColors.positive : AppColors.danger,
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -423,7 +432,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
-                                  color: (testSuccess ?? false) ? AppColors.mossLight : AppColors.danger,
+                                  color: (testSuccess ?? false) ? AppColors.positive : AppColors.danger,
                                 ),
                               ),
                             ),
@@ -437,77 +446,83 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
             ),
             actions: [
               if (_service.hasGeminiApiKey)
-                TextButton(
-                  onPressed: () async {
-                    await _service.setApiKey(null);
-                    Navigator.pop(ctx);
-                    setState(() {});
-                    if (mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Đã xóa API Key. EduBot trở về chế độ Cục Bộ.')),
-                      );
-                    }
-                  },
-                  child: const Text('Xóa Key', style: TextStyle(color: AppColors.danger)),
+                PressEffect(
+                  child: TextButton(
+                    onPressed: () async {
+                      await _service.setApiKey(null);
+                      Navigator.pop(ctx);
+                      setState(() {});
+                      if (mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Đã xóa API Key. EduBot trở về chế độ Cục Bộ.')),
+                        );
+                      }
+                    },
+                    child: Text('Xóa Key', style: TextStyle(color: AppColors.danger)),
+                  ),
                 ),
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: Text('Đóng', style: TextStyle(color: AppColors.textMuted)),
+              PressEffect(
+                child: TextButton(
+                  onPressed: () => Navigator.pop(ctx),
+                  child: Text('Đóng', style: TextStyle(color: AppColors.textMuted)),
+                ),
               ),
-              ElevatedButton.icon(
-                onPressed: isTesting
-                    ? null
-                    : () async {
-                        final key = apiKeyController.text.trim();
-                        if (key.isEmpty) {
-                          await _service.setApiKey(null);
-                          Navigator.pop(ctx);
-                          setState(() {});
-                          return;
-                        }
+              PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: isTesting
+                      ? null
+                      : () async {
+                          final key = apiKeyController.text.trim();
+                          if (key.isEmpty) {
+                            await _service.setApiKey(null);
+                            Navigator.pop(ctx);
+                            setState(() {});
+                            return;
+                          }
 
-                        setModalState(() {
-                          isTesting = true;
-                          testStatusMessage = 'Đang kiểm tra kết nối với Google Gemini...';
-                          testSuccess = null;
-                        });
+                          setModalState(() {
+                            isTesting = true;
+                            testStatusMessage = 'Đang kiểm tra kết nối với Google Gemini...';
+                            testSuccess = null;
+                          });
 
-                        try {
-                          await _service.setApiKey(key);
-                          // Thử nghiệm gọi 1 câu kiểm tra
-                          await _service.askEduBot('Xin chào 1+1 bằng mấy?');
-                          setModalState(() {
-                            isTesting = false;
-                            testSuccess = true;
-                            testStatusMessage = 'Kết nối thành công. Đã kích hoạt Gemini Flash & Bộ nhớ ngữ cảnh.';
-                          });
-                          await Future.delayed(const Duration(milliseconds: 600));
-                          if (ctx.mounted) Navigator.pop(ctx);
-                          setState(() {});
-                        } catch (e) {
-                          setModalState(() {
-                            isTesting = false;
-                            testSuccess = false;
-                            testStatusMessage = 'Lỗi kết nối: ${e.toString().replaceAll("Exception: ", "")}';
-                          });
-                        }
-                      },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.teal,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                icon: isTesting
-                    ? const SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                      )
-                    : const Icon(Icons.check, size: 16, color: Colors.white),
-                label: Text(
-                  isTesting ? 'Đang thử nghiệm...' : 'Lưu & kích hoạt',
-                  style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
+                          try {
+                            await _service.setApiKey(key);
+                            // Thử nghiệm gọi 1 câu kiểm tra
+                            await _service.askEduBot('Xin chào 1+1 bằng mấy?');
+                            setModalState(() {
+                              isTesting = false;
+                              testSuccess = true;
+                              testStatusMessage = 'Kết nối thành công. Đã kích hoạt Gemini Flash & Bộ nhớ ngữ cảnh.';
+                            });
+                            await Future.delayed(const Duration(milliseconds: 600));
+                            if (ctx.mounted) Navigator.pop(ctx);
+                            setState(() {});
+                          } catch (e) {
+                            setModalState(() {
+                              isTesting = false;
+                              testSuccess = false;
+                              testStatusMessage = 'Lỗi kết nối: ${e.toString().replaceAll("Exception: ", "")}';
+                            });
+                          }
+                        },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  ),
+                  icon: isTesting
+                      ? const SizedBox(
+                          width: 14,
+                          height: 14,
+                          child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        )
+                      : const Icon(Icons.check, size: 16, color: Colors.white),
+                  label: Text(
+                    isTesting ? 'Đang thử nghiệm...' : 'Lưu & kích hoạt',
+                    style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
+                  ),
                 ),
               ),
             ],
@@ -541,21 +556,21 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
             SizedBox(height: 12),
             _PolicyBullet(
               icon: Icons.gavel_rounded,
-              color: Color(0xFFD64545),
+              color: Color(0xFFC9234A),
               title: 'Nghiêm cấm Chính trị',
               desc: 'Không bàn luận đảng phái, bầu cử, thể chế, chiến tranh, lãnh đạo quốc gia hay xung đột quốc tế.',
             ),
             SizedBox(height: 8),
             _PolicyBullet(
               icon: Icons.temple_buddhist_rounded,
-              color: Color(0xFFB7791F),
+              color: Color(0xFF8F5B06),
               title: 'Nghiêm cấm Tôn giáo',
               desc: 'Không truyền bá giáo lý tôn giáo, mê tín dị đoan, bói toán hay tranh luận tín ngưỡng.',
             ),
             SizedBox(height: 8),
             _PolicyBullet(
               icon: Icons.person_off_rounded,
-              color: Color(0xFFC2551F),
+              color: Color(0xFF7B7266),
               title: 'Nghiêm cấm Giới tính & 18+',
               desc: 'Không chứa nội dung tình dục, khiêu dâm, quấy rối, phân biệt đối xử hoặc định kiến giới.',
             ),
@@ -574,10 +589,12 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           ],
         ),
         actions: [
-          ElevatedButton(
-            onPressed: () => Navigator.pop(ctx),
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
-            child: const Text('Đã hiểu', style: TextStyle(fontWeight: FontWeight.w500)),
+          PressEffect(
+            child: ElevatedButton(
+              onPressed: () => Navigator.pop(ctx),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
+              child: const Text('Đã hiểu', style: TextStyle(fontWeight: FontWeight.w500)),
+            ),
           ),
         ],
       ),
@@ -662,61 +679,63 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
-                        color: AppColors.mossAccent.withOpacity(0.15),
+                        color: AppColors.positive.withOpacity(0.15),
                         borderRadius: BorderRadius.circular(4),
-                        border: Border.all(color: AppColors.mossAccent.withOpacity(0.4)),
+                        border: Border.all(color: AppColors.positive.withOpacity(0.4)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.verified_rounded, size: 10, color: AppColors.mossAccent),
+                          Icon(Icons.verified_rounded, size: 10, color: AppColors.positive),
                           SizedBox(width: 4),
                           Text(
                             'Chỉ giáo dục',
                             style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.mossAccent,
+                              color: AppColors.positive,
                             ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 6),
-                    InkWell(
-                      onTap: _showApiKeyConfigModal,
-                      borderRadius: BorderRadius.circular(4),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: _service.hasGeminiApiKey
-                              ? AppColors.mossDeep
-                              : AppColors.cardHover,
-                          borderRadius: BorderRadius.circular(4),
-                          border: Border.all(
+                    PressEffect(
+                      child: InkWell(
+                        onTap: _showApiKeyConfigModal,
+                        borderRadius: BorderRadius.circular(4),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          decoration: BoxDecoration(
                             color: _service.hasGeminiApiKey
-                                ? AppColors.mossAccent
-                                : AppColors.border,
+                                ? AppColors.mossDeep
+                                : AppColors.cardHover,
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(
+                              color: _service.hasGeminiApiKey
+                                  ? AppColors.positive
+                                  : AppColors.border,
+                            ),
                           ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              _service.hasGeminiApiKey ? Icons.bolt_rounded : Icons.offline_bolt_outlined,
-                              size: 11,
-                              color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.textMuted,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              _service.hasGeminiApiKey ? 'Gemini Flash' : 'Cục bộ',
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w600,
-                                color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.textMuted,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                _service.hasGeminiApiKey ? Icons.bolt_rounded : Icons.offline_bolt_outlined,
+                                size: 11,
+                                color: _service.hasGeminiApiKey ? AppColors.positive : AppColors.textMuted,
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 4),
+                              Text(
+                                _service.hasGeminiApiKey ? 'Gemini Flash' : 'Cục bộ',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600,
+                                  color: _service.hasGeminiApiKey ? AppColors.positive : AppColors.textMuted,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -729,7 +748,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                       : 'Giải bài tập • Phương pháp ôn thi • Mở cài đặt để kích hoạt Gemini',
                   style: TextStyle(
                     fontSize: 11,
-                    color: _service.hasGeminiApiKey ? AppColors.mossLight : AppColors.textMuted,
+                    color: _service.hasGeminiApiKey ? AppColors.positive : AppColors.textMuted,
                     fontWeight: _service.hasGeminiApiKey ? FontWeight.w500 : FontWeight.normal,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -737,32 +756,40 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
               ],
             ),
           ),
-          IconButton(
-            onPressed: _showApiKeyConfigModal,
-            icon: Icon(
-              _service.hasGeminiApiKey ? Icons.smart_toy_rounded : Icons.key_rounded,
-              color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.gold,
-              size: 20,
+          PressEffect(
+            child: IconButton(
+              onPressed: _showApiKeyConfigModal,
+              icon: Icon(
+                _service.hasGeminiApiKey ? Icons.smart_toy_rounded : Icons.key_rounded,
+                color: _service.hasGeminiApiKey ? AppColors.positive : AppColors.gold,
+                size: 20,
+              ),
+              tooltip: _service.hasGeminiApiKey
+                  ? 'Gemini AI: Đang hoạt động (Bấm để xem/đổi API Key)'
+                  : 'Cài đặt Gemini API Key (để nhớ ngữ cảnh đa lượt)',
             ),
-            tooltip: _service.hasGeminiApiKey
-                ? 'Gemini AI: Đang hoạt động (Bấm để xem/đổi API Key)'
-                : 'Cài đặt Gemini API Key (để nhớ ngữ cảnh đa lượt)',
           ),
-          IconButton(
-            onPressed: _showSafetyPolicyModal,
-            icon: Icon(Icons.shield_outlined, color: AppColors.textMuted, size: 20),
-            tooltip: 'Xem quy chuẩn an toàn',
+          PressEffect(
+            child: IconButton(
+              onPressed: _showSafetyPolicyModal,
+              icon: Icon(Icons.shield_outlined, color: AppColors.textMuted, size: 20),
+              tooltip: 'Xem quy chuẩn an toàn',
+            ),
           ),
-          IconButton(
-            onPressed: _clearChatHistory,
-            icon: Icon(Icons.refresh_rounded, color: AppColors.textMuted, size: 20),
-            tooltip: 'Làm mới cuộc trò chuyện',
+          PressEffect(
+            child: IconButton(
+              onPressed: _clearChatHistory,
+              icon: Icon(Icons.refresh_rounded, color: AppColors.textMuted, size: 20),
+              tooltip: 'Làm mới cuộc trò chuyện',
+            ),
           ),
           if (widget.isStandaloneDialog)
-            IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: Icon(Icons.close_rounded, color: AppColors.textMuted, size: 20),
-              tooltip: 'Đóng',
+            PressEffect(
+              child: IconButton(
+                onPressed: () => Navigator.pop(context),
+                icon: Icon(Icons.close_rounded, color: AppColors.textMuted, size: 20),
+                tooltip: 'Đóng',
+              ),
             ),
         ],
       ),
@@ -779,7 +806,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
       ),
       child: Row(
         children: [
-          Icon(Icons.verified_user_rounded, color: AppColors.mossAccent, size: 15),
+          Icon(Icons.verified_user_rounded, color: AppColors.positive, size: 15),
           SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -787,7 +814,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
-                color: AppColors.mossAccent,
+                color: AppColors.textSecondary,
               ),
               overflow: TextOverflow.ellipsis,
             ),
@@ -811,15 +838,15 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: isWarning ? const Color(0xFFD64545).withOpacity(0.15) : AppColors.mossDeep,
+                color: isWarning ? const Color(0xFFC9234A).withOpacity(0.15) : AppColors.mossDeep,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isWarning ? const Color(0xFFD64545) : AppColors.mossAccent.withOpacity(0.4),
+                  color: isWarning ? const Color(0xFFC9234A) : AppColors.mossAccent.withOpacity(0.4),
                 ),
               ),
               child: Icon(
                 isWarning ? Icons.shield_rounded : Icons.school_rounded,
-                color: isWarning ? const Color(0xFFD64545) : AppColors.mossAccent,
+                color: isWarning ? const Color(0xFFC9234A) : AppColors.mossAccent,
                 size: 16,
               ),
             ),
@@ -844,7 +871,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                   color: isUser
                       ? AppColors.mossAccent.withOpacity(0.3)
                       : isWarning
-                          ? const Color(0xFFD64545)
+                          ? const Color(0xFFC9234A)
                           : AppColors.border,
                   width: isWarning ? 1.5 : 1.0,
                 ),
@@ -858,7 +885,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFD64545),
+                            color: const Color(0xFFC9234A),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -882,7 +909,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                       color: isUser
                           ? Colors.white
                           : isWarning
-                              ? const Color(0xFFE5484D)
+                              ? const Color(0xFFC9234A)
                               : AppColors.textPrimary,
                     ),
                   ),
@@ -899,17 +926,19 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                       ),
                       if (!isUser) ...[
                         const SizedBox(width: 8),
-                        InkWell(
-                          onTap: () {
-                            Clipboard.setData(ClipboardData(text: msg.text));
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Đã sao chép phản hồi vào bộ nhớ tạm'),
-                                duration: Duration(seconds: 1),
-                              ),
-                            );
-                          },
-                          child: Icon(Icons.copy_rounded, size: 12, color: AppColors.textMuted),
+                        PressEffect(
+                          child: InkWell(
+                            onTap: () {
+                              Clipboard.setData(ClipboardData(text: msg.text));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text('Đã sao chép phản hồi vào bộ nhớ tạm'),
+                                  duration: Duration(seconds: 1),
+                                ),
+                              );
+                            },
+                            child: Icon(Icons.copy_rounded, size: 12, color: AppColors.textMuted),
+                          ),
                         ),
                       ],
                     ],
@@ -990,19 +1019,21 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
 
           return Container(
             margin: const EdgeInsets.only(right: 8),
-            child: ActionChip(
-              onPressed: () => _sendMessage(p['query'] as String),
-              backgroundColor: isTest ? AppColors.danger.withOpacity(0.08) : AppColors.canvas,
-              side: BorderSide(
-                color: isTest ? const Color(0xFFD64545).withOpacity(0.7) : AppColors.border,
-              ),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              label: Text(
-                p['label'] as String,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: isTest ? const Color(0xFFE5484D) : AppColors.textPrimary,
+            child: PressEffect(
+              child: ActionChip(
+                onPressed: () => _sendMessage(p['query'] as String),
+                backgroundColor: isTest ? AppColors.danger.withOpacity(0.08) : AppColors.canvas,
+                side: BorderSide(
+                  color: isTest ? const Color(0xFFC9234A).withOpacity(0.7) : AppColors.border,
+                ),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                label: Text(
+                  p['label'] as String,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: isTest ? const Color(0xFFC9234A) : AppColors.textPrimary,
+                  ),
                 ),
               ),
             ),
@@ -1055,10 +1086,12 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                   gradient: AppColors.primaryGradient,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: IconButton(
-                  onPressed: _isLoading ? null : () => _sendMessage(),
-                  icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
-                  tooltip: 'Gửi câu hỏi',
+                child: PressEffect(
+                  child: IconButton(
+                    onPressed: _isLoading ? null : () => _sendMessage(),
+                    icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
+                    tooltip: 'Gửi câu hỏi',
+                  ),
                 ),
               ),
             ],

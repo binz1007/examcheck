@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../widgets/press_effect.dart';
 
-// Hướng thiết kế "bàn chấm bài": nền xám ấm màu giấy, teal #007979 là màu nhấn
-// duy nhất, cam đất chỉ dùng cho cảnh báo. Bề mặt không có gradient hay glow,
+// Hướng thiết kế "bàn chấm bài": nền xám ấm màu giấy, đỏ gạch #A63D2B (mực đỏ của
+// giáo viên) là màu nhấn duy nhất, chỉ dùng cho hành động và mục đang chọn.
+// Đúng/đạt là xanh lá (positive), sai/lỗi là đỏ hồng (danger), cảnh báo là vàng đất. Bề mặt không có gradient hay glow,
 // chiều sâu đến từ bậc nền và đường viền mảnh.
 // Quy trình unslop của Damir Sokolovsky (@heydamir), CC BY 4.0.
 
@@ -10,11 +12,8 @@ class AppColors {
   // Trạng thái theme (false = sáng, true = tối)
   static bool isDark = false;
 
-  // Màu thương hiệu
-  static const Color teal = Color(0xFF007979);
-  static const Color cyan = Color(0xFF24B1B1);
-  static const Color cream = Color(0xFFFFE2AF);
-  static const Color terracotta = Color(0xFFC2551F);
+  // Nền nhạt cho nhãn cảnh báo
+  static const Color cream = Color(0xFFFBF0D3);
 
   // Bề mặt: một dải trung tính ngả ấm như giấy kiểm tra
   static Color get background => isDark ? const Color(0xFF161513) : const Color(0xFFF6F5F2);
@@ -24,20 +23,19 @@ class AppColors {
   static Color get elevated => isDark ? const Color(0xFF262421) : const Color(0xFFEFEDE8);
   static Color get modal => isDark ? const Color(0xFF1C1A18) : const Color(0xFFFFFFFF);
 
-  // Màu nhấn teal: một sắc, đủ tương phản cho chữ trên cả hai nền
-  static const Color mossPrimary = Color(0xFF007979);
-  static Color get mossAccent => isDark ? const Color(0xFF3AA9A2) : const Color(0xFF007979);
+  // Màu nhấn đỏ gạch: một sắc, đủ tương phản cho chữ trên cả hai nền
+  static const Color mossPrimary = Color(0xFFA63D2B);
+  static Color get mossAccent => isDark ? const Color(0xFFE58A76) : const Color(0xFFA63D2B);
   static Color get mossDeep => isDark ? const Color(0xFF262421) : const Color(0xFFEFEDE8);
-  static Color get mossDark => isDark ? const Color(0xFF005A5A) : const Color(0xFF005858);
-  static Color get mossLight => isDark ? const Color(0xFF3AA9A2) : const Color(0xFF007979);
-  static const Color mossMint = Color(0xFFFFE2AF);
+  static Color get mossDark => isDark ? const Color(0xFF7E2E20) : const Color(0xFF7E2E20);
+  static Color get mossLight => isDark ? const Color(0xFFE58A76) : const Color(0xFFA63D2B);
   // Không còn glow: giữ tên để code cũ vẫn chạy, nhưng trong suốt
   static Color get mossGlow => const Color(0x00000000);
 
   // Đường viền mảnh: màu chữ chính ở 8 đến 12%
   static Color get border => isDark ? const Color(0x1FEFE9DE) : const Color(0x1A1F1B16);
   static Color get borderLight => isDark ? const Color(0x14EFE9DE) : const Color(0x121F1B16);
-  static const Color borderActive = Color(0xFF007979);
+  static const Color borderActive = Color(0xFFA63D2B);
 
   // Ba vai trò chữ
   static Color get textPrimary => isDark ? const Color(0xFFEFE9DE) : const Color(0xFF1F1B16);
@@ -45,20 +43,21 @@ class AppColors {
   static Color get textMuted => isDark ? const Color(0xFF8A847A) : const Color(0xFF7B7266);
 
   // Màu ngữ nghĩa, đã hạ độ rực để nằm trong bảng màu
-  static const Color success = Color(0xFF15803D);
-  static const Color warning = Color(0xFFC2551F);
-  static const Color danger = Color(0xFFD64545);
-  static const Color info = Color(0xFF007979);
+  static Color get positive => isDark ? const Color(0xFF5DBB82) : const Color(0xFF147034);
+  static Color get success => positive;
+  static Color get warning => isDark ? const Color(0xFFDDB04F) : const Color(0xFF8F5B06);
+  static Color get danger => isDark ? const Color(0xFFF07A8F) : const Color(0xFFC9234A);
+  static Color get chartNeutral => isDark ? const Color(0xFF5C564D) : const Color(0xFFCBC4B8);
   static const Color purple = Color(0xFF7B7266);
-  static Color get gold => isDark ? const Color(0xFFE09A5F) : const Color(0xFFC2551F);
+  static Color get gold => isDark ? const Color(0xFFDDB04F) : const Color(0xFF8F5B06);
 
   // Gradient cũ giờ là màu phẳng (cùng một màu ở hai đầu), giữ tên để tương thích
   static LinearGradient _flat(Color c) => LinearGradient(colors: [c, c]);
 
   static LinearGradient get primaryGradient => _flat(mossPrimary);
   static LinearGradient get glowGradient => _flat(mossPrimary);
-  static LinearGradient get warmGradient => _flat(terracotta);
-  static LinearGradient get terracottaGradient => _flat(terracotta);
+  static LinearGradient get warmGradient => _flat(warning);
+  static LinearGradient get terracottaGradient => _flat(warning);
   static LinearGradient get heroGradient => _flat(card);
   static LinearGradient get cardGradient => _flat(card);
 
@@ -130,7 +129,7 @@ class AppTheme {
             primary: AppColors.mossPrimary,
             onPrimary: Colors.white,
             secondary: AppColors.mossPrimary,
-            tertiary: AppColors.terracotta,
+            tertiary: AppColors.warning,
             surface: AppColors.card,
             error: AppColors.danger,
           );
@@ -149,7 +148,10 @@ class AppTheme {
       cardColor: AppColors.card,
       dividerColor: AppColors.border,
       colorScheme: scheme,
-      splashFactory: NoSplash.splashFactory,
+      // Ấn vào thì loang màu; phần nhún nằm ở PressEffect
+      splashFactory: const StrongRipple(),
+      splashColor: AppColors.mossAccent,
+      highlightColor: Colors.transparent,
       textTheme: baseText.apply(
         bodyColor: AppColors.textPrimary,
         displayColor: AppColors.textPrimary,

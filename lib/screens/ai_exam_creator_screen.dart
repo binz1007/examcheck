@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
+import '../widgets/press_effect.dart';
 
 class ManualQuestionDraft {
   TextEditingController contentController;
@@ -148,7 +149,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: BorderSide(color: AppColors.mossAccent),
+            side: BorderSide(color: AppColors.positive),
           ),
           content: Row(
             children: [
@@ -182,36 +183,40 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
-            child: TabBar(
-              controller: _tabController,
-              // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
-              isScrollable: MediaQuery.sizeOf(context).width < 720,
-              tabAlignment: MediaQuery.sizeOf(context).width < 720
-                  ? TabAlignment.start
-                  : TabAlignment.fill,
-              indicator: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.border),
+            child: Material(
+              type: MaterialType.transparency,
+              child: TabBar(
+                splashBorderRadius: BorderRadius.circular(10),
+                controller: _tabController,
+                // Màn hẹp: tab cuộn ngang để nhãn không bị cắt
+                isScrollable: MediaQuery.sizeOf(context).width < 720,
+                tabAlignment: MediaQuery.sizeOf(context).width < 720
+                    ? TabAlignment.start
+                    : TabAlignment.fill,
+                indicator: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: AppColors.border),
+                ),
+                indicatorSize: TabBarIndicatorSize.tab,
+                dividerColor: Colors.transparent,
+                labelColor: AppColors.textPrimary,
+                unselectedLabelColor: AppColors.textMuted,
+                tabs: const [
+                  Tab(
+                    icon: Icon(Icons.auto_awesome, size: 18),
+                    text: 'Soạn đề bằng AI theo ma trận',
+                  ),
+                  Tab(
+                    icon: Icon(Icons.edit_note_rounded, size: 18),
+                    text: 'Tự soạn đề thủ công',
+                  ),
+                  Tab(
+                    icon: Icon(Icons.local_library_outlined, size: 18),
+                    text: 'Kho đề thi & thư viện tài liệu công khai',
+                  ),
+                ],
               ),
-              indicatorSize: TabBarIndicatorSize.tab,
-              dividerColor: Colors.transparent,
-              labelColor: AppColors.textPrimary,
-              unselectedLabelColor: AppColors.textMuted,
-              tabs: const [
-                Tab(
-                  icon: Icon(Icons.auto_awesome, size: 18),
-                  text: 'Soạn đề bằng AI theo ma trận',
-                ),
-                Tab(
-                  icon: Icon(Icons.edit_note_rounded, size: 18),
-                  text: 'Tự soạn đề thủ công',
-                ),
-                Tab(
-                  icon: Icon(Icons.local_library_outlined, size: 18),
-                  text: 'Kho đề thi & thư viện tài liệu công khai',
-                ),
-              ],
             ),
           ),
 
@@ -396,16 +401,16 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Ma trận nhận thức chuẩn BGD:',
-                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.mossLight)),
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
                           SizedBox(height: 8),
                           Wrap(
                             spacing: 12,
                             runSpacing: 4,
                             children: [
                               Text('• Nhận biết: 40%', style: TextStyle(fontSize: 11, color: Color(0xFF007979))),
-                              Text('• Thông hiểu: 30%', style: TextStyle(fontSize: 11, color: Color(0xFF1E8E4E))),
-                              Text('• Vận dụng: 20%', style: TextStyle(fontSize: 11, color: Color(0xFFB7791F))),
-                              Text('• VD Cao: 10%', style: TextStyle(fontSize: 11, color: Color(0xFFE5484D))),
+                              Text('• Thông hiểu: 30%', style: TextStyle(fontSize: 11, color: Color(0xFF1A7F43))),
+                              Text('• Vận dụng: 20%', style: TextStyle(fontSize: 11, color: Color(0xFF8F5B06))),
+                              Text('• VD Cao: 10%', style: TextStyle(fontSize: 11, color: Color(0xFFC9234A))),
                             ],
                           ),
                         ],
@@ -417,23 +422,25 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                     // Submit AI Button
                     SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton.icon(
-                        onPressed: _isGenerating ? null : _generateAiExam,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossPrimary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                        ),
-                        icon: _isGenerating
-                            ? SizedBox(
-                                width: 16,
-                                height: 16,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                              )
-                            : Icon(Icons.bolt, size: 18),
-                        label: Text(
-                          _isGenerating ? 'AI đang tổng hợp & sinh đề...' : 'Tạo đề thi 1-click bằng AI',
-                          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                      child: PressEffect(
+                        child: ElevatedButton.icon(
+                          onPressed: _isGenerating ? null : _generateAiExam,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.mossPrimary,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                          ),
+                          icon: _isGenerating
+                              ? SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                )
+                              : Icon(Icons.bolt, size: 18),
+                          label: Text(
+                            _isGenerating ? 'AI đang tổng hợp & sinh đề...' : 'Tạo đề thi 1-click bằng AI',
+                            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                          ),
                         ),
                       ),
                     ),
@@ -476,7 +483,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                               const SizedBox(height: 4),
                               Text(
                                 '${activeExam.subject} • ${activeExam.grade} • ${activeExam.durationMinutes} phút • ${activeExam.totalQuestions} câu • ${activeExam.examCode}',
-                                style: TextStyle(fontSize: 12, color: AppColors.mossLight),
+                                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                               ),
                             ],
                           ),
@@ -484,24 +491,28 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                         Wrap(
                           spacing: 8,
                           children: [
-                            OutlinedButton.icon(
-                              onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Đã trộn và xuất 4 mã đề (101, 102, 103, 104) kèm file Word/PDF')),
-                                );
-                              },
-                              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8)),
-                              icon: Icon(Icons.shuffle, size: 14),
-                              label: Text('Trộn 4 mã đề', style: TextStyle(fontSize: 12)),
-                            ),
-                            ElevatedButton.icon(
-                              onPressed: () => _showShareExamDialog(activeExam),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.mossPrimary,
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            PressEffect(
+                              child: OutlinedButton.icon(
+                                onPressed: () {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Đã trộn và xuất 4 mã đề (101, 102, 103, 104) kèm file Word/PDF')),
+                                  );
+                                },
+                                style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8)),
+                                icon: Icon(Icons.shuffle, size: 14),
+                                label: Text('Trộn 4 mã đề', style: TextStyle(fontSize: 12)),
                               ),
-                              icon: Icon(Icons.share, size: 14),
-                              label: Text('Giao link bài làm', style: TextStyle(fontSize: 12)),
+                            ),
+                            PressEffect(
+                              child: ElevatedButton.icon(
+                                onPressed: () => _showShareExamDialog(activeExam),
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.mossPrimary,
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                ),
+                                icon: Icon(Icons.share, size: 14),
+                                label: Text('Giao link bài làm', style: TextStyle(fontSize: 12)),
+                              ),
                             ),
                           ],
                         ),
@@ -568,7 +579,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                                   color: isCorrect ? AppColors.mossDeep.withOpacity(0.4) : Colors.transparent,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: isCorrect ? AppColors.mossAccent : AppColors.border,
+                                    color: isCorrect ? AppColors.positive : AppColors.border,
                                   ),
                                 ),
                                 child: Row(
@@ -578,7 +589,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: isCorrect ? AppColors.mossAccent : AppColors.textMuted,
+                                        color: isCorrect ? AppColors.positive : AppColors.textMuted,
                                       ),
                                     ),
                                     const SizedBox(width: 8),
@@ -592,7 +603,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                                       ),
                                     ),
                                     if (isCorrect)
-                                      Icon(Icons.check_circle, size: 14, color: AppColors.mossAccent),
+                                      Icon(Icons.check_circle, size: 14, color: AppColors.positive),
                                   ],
                                 ),
                               );
@@ -688,52 +699,60 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      OutlinedButton.icon(
-                        onPressed: _openBulkImportDialog,
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.mossLight,
-                          side: BorderSide(color: AppColors.mossAccent),
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      PressEffect(
+                        child: OutlinedButton.icon(
+                          onPressed: _openBulkImportDialog,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.mossLight,
+                            side: BorderSide(color: AppColors.mossAccent),
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          ),
+                          icon: Icon(Icons.paste, size: 16, color: AppColors.textMuted),
+                          label: Text('Nhập nhanh text / Word', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                         ),
-                        icon: Icon(Icons.paste, size: 16, color: AppColors.textMuted),
-                        label: Text('Nhập nhanh text / Word', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                       ),
-                      OutlinedButton.icon(
-                        onPressed: _shuffleManualCodes,
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.textSecondary,
-                          side: BorderSide(color: AppColors.border),
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      PressEffect(
+                        child: OutlinedButton.icon(
+                          onPressed: _shuffleManualCodes,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.textSecondary,
+                            side: BorderSide(color: AppColors.border),
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          ),
+                          icon: Icon(Icons.shuffle, size: 16),
+                          label: Text('Trộn 4 mã đề', style: TextStyle(fontSize: 12)),
                         ),
-                        icon: Icon(Icons.shuffle, size: 16),
-                        label: Text('Trộn 4 mã đề', style: TextStyle(fontSize: 12)),
                       ),
-                      ElevatedButton.icon(
-                        onPressed: _addNewManualQuestion,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossDeep,
-                          foregroundColor: AppColors.mossLight,
-                          side: BorderSide(color: AppColors.mossAccent),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      PressEffect(
+                        child: ElevatedButton.icon(
+                          onPressed: _addNewManualQuestion,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.mossDeep,
+                            foregroundColor: AppColors.mossLight,
+                            side: BorderSide(color: AppColors.mossAccent),
+                            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                          ),
+                          icon: Icon(Icons.add_circle_outline, size: 16, color: AppColors.mossAccent),
+                          label: Text('+ Thêm câu hỏi', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                         ),
-                        icon: Icon(Icons.add_circle_outline, size: 16, color: AppColors.mossAccent),
-                        label: Text('+ Thêm câu hỏi', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                       ),
-                      ElevatedButton.icon(
-                        onPressed: () => _saveManualExam(andShare: true),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossPrimary,
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                          elevation: 0,
-                          shadowColor: AppColors.mossGlow,
+                      PressEffect(
+                        child: ElevatedButton.icon(
+                          onPressed: () => _saveManualExam(andShare: true),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.mossPrimary,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            elevation: 0,
+                            shadowColor: AppColors.mossGlow,
+                          ),
+                          icon: Icon(Icons.save_rounded, size: 16),
+                          label: Text('Lưu & giao đề ngay', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                         ),
-                        icon: Icon(Icons.save_rounded, size: 16),
-                        label: Text('Lưu & giao đề ngay', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
                       ),
                     ],
                   ),
@@ -894,7 +913,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                         const SizedBox(width: 6),
                         Text(
                           '${_manualQuestions.length} Câu hỏi trắc nghiệm',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.mossLight),
+                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary),
                         ),
                       ],
                     ),
@@ -980,7 +999,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
               'Click vào nút tròn (A/B/C/D) để đánh dấu đáp án ĐÚNG',
               style: TextStyle(
                 fontSize: 12,
-                color: AppColors.mossAccent.withValues(alpha: 0.9),
+                color: AppColors.textSecondary.withValues(alpha: 0.9),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -1066,18 +1085,22 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                       const Spacer(),
 
                       // Duplicate Button
-                      IconButton(
-                        onPressed: () => _duplicateManualQuestion(qIdx),
-                        icon: Icon(Icons.copy_rounded, size: 18, color: AppColors.textMuted),
-                        tooltip: 'Nhân bản câu này',
+                      PressEffect(
+                        child: IconButton(
+                          onPressed: () => _duplicateManualQuestion(qIdx),
+                          icon: Icon(Icons.copy_rounded, size: 18, color: AppColors.textMuted),
+                          tooltip: 'Nhân bản câu này',
+                        ),
                       ),
 
                       // Delete Button
                       if (_manualQuestions.length > 1)
-                        IconButton(
-                          onPressed: () => _removeManualQuestion(qIdx),
-                          icon: Icon(Icons.delete_outline, size: 18, color: Color(0xFFD64545)),
-                          tooltip: 'Xoá câu này',
+                        PressEffect(
+                          child: IconButton(
+                            onPressed: () => _removeManualQuestion(qIdx),
+                            icon: Icon(Icons.delete_outline, size: 18, color: Color(0xFFC9234A)),
+                            tooltip: 'Xoá câu này',
+                          ),
                         ),
                     ],
                   ),
@@ -1109,24 +1132,26 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                         color: isCorrect ? AppColors.mossDeep.withValues(alpha: 0.35) : AppColors.canvas,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: isCorrect ? AppColors.mossAccent : AppColors.border,
+                          color: isCorrect ? AppColors.positive : AppColors.border,
                           width: isCorrect ? 1.4 : 1.0,
                         ),
                       ),
                       child: Row(
                         children: [
                           // Select Correct Answer Radio Button
-                          InkWell(
-                            onTap: () {
-                              setState(() => q.correctIndex = optIdx);
-                            },
-                            borderRadius: BorderRadius.circular(16),
-                            child: Padding(
-                              padding: const EdgeInsets.all(4),
-                              child: Icon(
-                                isCorrect ? Icons.check_circle : Icons.radio_button_unchecked,
-                                size: 20,
-                                color: isCorrect ? AppColors.mossAccent : AppColors.textMuted,
+                          PressEffect(
+                            child: InkWell(
+                              onTap: () {
+                                setState(() => q.correctIndex = optIdx);
+                              },
+                              borderRadius: BorderRadius.circular(16),
+                              child: Padding(
+                                padding: const EdgeInsets.all(4),
+                                child: Icon(
+                                  isCorrect ? Icons.check_circle : Icons.radio_button_unchecked,
+                                  size: 20,
+                                  color: isCorrect ? AppColors.positive : AppColors.textMuted,
+                                ),
                               ),
                             ),
                           ),
@@ -1136,7 +1161,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: isCorrect ? AppColors.mossAccent : AppColors.card,
+                              color: isCorrect ? AppColors.positive : AppColors.card,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -1174,13 +1199,13 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: AppColors.mossAccent.withValues(alpha: 0.2),
+                                color: AppColors.positive.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 'Đáp án đúng',
                                 style: TextStyle(
-                                  color: AppColors.mossAccent,
+                                  color: AppColors.positive,
                                   fontSize: 10,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -1216,55 +1241,61 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
         Row(
           children: [
             Expanded(
-              child: OutlinedButton.icon(
-                onPressed: _openBulkImportDialog,
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  side: BorderSide(color: AppColors.mossAccent, width: 1),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                ),
-                icon: Icon(Icons.paste, color: AppColors.textMuted),
-                label: Text(
-                  'Nhập nhanh từ file Word / Văn bản',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: AppColors.mossLight),
+              child: PressEffect(
+                child: OutlinedButton.icon(
+                  onPressed: _openBulkImportDialog,
+                  style: OutlinedButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    side: BorderSide(color: AppColors.mossAccent, width: 1),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: Icon(Icons.paste, color: AppColors.textMuted),
+                  label: Text(
+                    'Nhập nhanh từ file Word / Văn bản',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: AppColors.mossLight),
+                  ),
                 ),
               ),
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: ElevatedButton.icon(
-                onPressed: _addNewManualQuestion,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossDeep,
-                  foregroundColor: AppColors.mossLight,
-                  side: BorderSide(color: AppColors.mossAccent),
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                ),
-                icon: Icon(Icons.add_circle, color: AppColors.mossAccent),
-                label: Text(
-                  '+ Thêm câu hỏi mới',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+              child: PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: _addNewManualQuestion,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossDeep,
+                    foregroundColor: AppColors.mossLight,
+                    side: BorderSide(color: AppColors.mossAccent),
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  ),
+                  icon: Icon(Icons.add_circle, color: AppColors.mossAccent),
+                  label: Text(
+                    '+ Thêm câu hỏi mới',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                  ),
                 ),
               ),
             ),
             const SizedBox(width: 14),
             Expanded(
               flex: 2,
-              child: ElevatedButton.icon(
-                onPressed: () => _saveManualExam(andShare: true),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossPrimary,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  elevation: 0,
-                  shadowColor: AppColors.mossGlow,
-                ),
-                icon: const Icon(Icons.check_circle, size: 20),
-                label: const Text(
-                  'Hoàn tất & lưu đề thi vào kho của tôi',
-                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              child: PressEffect(
+                child: ElevatedButton.icon(
+                  onPressed: () => _saveManualExam(andShare: true),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    elevation: 0,
+                    shadowColor: AppColors.mossGlow,
+                  ),
+                  icon: const Icon(Icons.check_circle, size: 20),
+                  label: const Text(
+                    'Hoàn tất & lưu đề thi vào kho của tôi',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
                 ),
               ),
             ),
@@ -1386,11 +1417,11 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: BorderSide(color: AppColors.mossAccent),
+          side: BorderSide(color: AppColors.positive),
         ),
         content: Row(
           children: [
-            Icon(Icons.check_circle, color: AppColors.mossAccent),
+            Icon(Icons.check_circle, color: AppColors.positive),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -1448,7 +1479,9 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                       ),
                     ],
                   ),
-                  IconButton(onPressed: () => Navigator.pop(ctx), icon: Icon(Icons.close, color: AppColors.textMuted)),
+                  PressEffect(
+                    child: IconButton(onPressed: () => Navigator.pop(ctx), icon: Icon(Icons.close, color: AppColors.textMuted)),
+                  ),
                 ],
               ),
               const SizedBox(height: 8),
@@ -1468,10 +1501,11 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  TextButton.icon(
-                    onPressed: () {
-                      bulkTextController.text =
-'''Câu 4: Giá trị lớn nhất của hàm số y = -x⁴ + 2x² + 3 trên đoạn [0; 2] là:
+                  PressEffect(
+                    child: TextButton.icon(
+                      onPressed: () {
+                        bulkTextController.text =
+  '''Câu 4: Giá trị lớn nhất của hàm số y = -x⁴ + 2x² + 3 trên đoạn [0; 2] là:
 A. 4
 B. 3
 C. -5
@@ -1486,18 +1520,21 @@ C. 0
 D. 3
 Đáp án: B
 Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 tiệm cận ngang y = 1 và y = -1.''';
-                    },
-                    icon: Icon(Icons.auto_fix_high, size: 16, color: AppColors.textMuted),
-                    label: Text('Điền đề mẫu thử nghiệm', style: TextStyle(color: AppColors.mossAccent, fontSize: 12)),
+                      },
+                      icon: Icon(Icons.auto_fix_high, size: 16, color: AppColors.textMuted),
+                      label: Text('Điền đề mẫu thử nghiệm', style: TextStyle(color: AppColors.mossAccent, fontSize: 12)),
+                    ),
                   ),
-                  ElevatedButton.icon(
-                    onPressed: () {
-                      _parseAndAddBulkQuestions(bulkTextController.text);
-                      Navigator.pop(ctx);
-                    },
-                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
-                    icon: const Icon(Icons.bolt, size: 16),
-                    label: const Text('Bóc tách & thêm vào đề', style: TextStyle(fontWeight: FontWeight.w500)),
+                  PressEffect(
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        _parseAndAddBulkQuestions(bulkTextController.text);
+                        Navigator.pop(ctx);
+                      },
+                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
+                      icon: const Icon(Icons.bolt, size: 16),
+                      label: const Text('Bóc tách & thêm vào đề', style: TextStyle(fontWeight: FontWeight.w500)),
+                    ),
                   ),
                 ],
               ),
@@ -1697,7 +1734,7 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                               '${item.subject} • ${item.grade}',
                               style: TextStyle(
                                 fontSize: 11,
-                                color: AppColors.mossAccent,
+                                color: AppColors.textSecondary,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -1750,19 +1787,21 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                             '${item.questionsCount} câu • ${item.downloads} tải',
                             style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                           ),
-                          ElevatedButton(
-                            onPressed: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('Đã nạp "${item.title}" vào danh sách bài thi của lớp')),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossPrimary,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                              minimumSize: Size.zero,
+                          PressEffect(
+                            child: ElevatedButton(
+                              onPressed: () {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(content: Text('Đã nạp "${item.title}" vào danh sách bài thi của lớp')),
+                                );
+                              },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.mossPrimary,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                minimumSize: Size.zero,
+                              ),
+                              child: const Text('Giao bài ngay', style: TextStyle(fontSize: 12)),
                             ),
-                            child: const Text('Giao bài ngay', style: TextStyle(fontSize: 12)),
                           ),
                         ],
                       ),
@@ -1828,15 +1867,17 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                               'Học sinh quét mã QR hoặc nhập Mã Phòng để bắt đầu làm bài',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: AppColors.mossLight,
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      IconButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        icon: Icon(Icons.close, color: AppColors.textMuted),
+                      PressEffect(
+                        child: IconButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          icon: Icon(Icons.close, color: AppColors.textMuted),
+                        ),
                       ),
                     ],
                   ),
@@ -1927,22 +1968,24 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                                 ),
                               ),
                             ),
-                            InkWell(
-                              onTap: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Đã sao chép link phòng thi vào bộ nhớ tạm')),
-                                );
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: AppColors.card,
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: AppColors.border),
-                                ),
-                                child: Text(
-                                  'Copy Link',
-                                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.mossLight),
+                            PressEffect(
+                              child: InkWell(
+                                onTap: () {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Đã sao chép link phòng thi vào bộ nhớ tạm')),
+                                  );
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.card,
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(color: AppColors.border),
+                                  ),
+                                  child: Text(
+                                    'Copy Link',
+                                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.mossLight),
+                                  ),
                                 ),
                               ),
                             ),
@@ -1956,35 +1999,39 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                       Row(
                         children: [
                           Expanded(
-                            child: OutlinedButton(
-                              onPressed: () => Navigator.pop(ctx),
-                              style: OutlinedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(vertical: 14),
-                                side: BorderSide(color: AppColors.border),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                            child: PressEffect(
+                              child: OutlinedButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  side: BorderSide(color: AppColors.border),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                ),
+                                child: Text('Đóng', style: TextStyle(color: AppColors.textMuted)),
                               ),
-                              child: Text('Đóng', style: TextStyle(color: AppColors.textMuted)),
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             flex: 2,
-                            child: ElevatedButton.icon(
-                              onPressed: () {
-                                Navigator.pop(ctx);
-                                widget.onNavigateTab?.call(8);
-                              },
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.mossPrimary,
-                                foregroundColor: Colors.white,
-                                padding: const EdgeInsets.symmetric(vertical: 14),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                elevation: 0,
-                              ),
-                              icon: const Icon(Icons.school, size: 18),
-                              label: const Text(
-                                'Vào làm thử với tư cách học sinh',
-                                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                            child: PressEffect(
+                              child: ElevatedButton.icon(
+                                onPressed: () {
+                                  Navigator.pop(ctx);
+                                  widget.onNavigateTab?.call(8);
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  backgroundColor: AppColors.mossPrimary,
+                                  foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(vertical: 14),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                  elevation: 0,
+                                ),
+                                icon: const Icon(Icons.school, size: 18),
+                                label: const Text(
+                                  'Vào làm thử với tư cách học sinh',
+                                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                                ),
                               ),
                             ),
                           ),

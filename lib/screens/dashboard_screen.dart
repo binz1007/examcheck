@@ -5,6 +5,7 @@ import '../theme/app_theme.dart';
 import '../models/all_models.dart';
 import '../widgets/bubble_mark.dart';
 import '../widgets/omr_sheet.dart';
+import '../widgets/press_effect.dart';
 
 class DashboardScreen extends StatefulWidget {
   final Function(int) onNavigateTab;
@@ -130,23 +131,27 @@ class _DashboardScreenState extends State<DashboardScreen> {
               children: [
                 SizedBox(
                   height: 44,
-                  child: ElevatedButton.icon(
-                    onPressed: () => widget.onNavigateTab(1),
-                    icon: const Icon(Icons.document_scanner_outlined, size: 18),
-                    label: const Text('Quét phiếu'),
-                    style: ElevatedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: PressEffect(
+                    child: ElevatedButton.icon(
+                      onPressed: () => widget.onNavigateTab(1),
+                      icon: const Icon(Icons.document_scanner_outlined, size: 18),
+                      label: const Text('Quét phiếu'),
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                      ),
                     ),
                   ),
                 ),
                 SizedBox(
                   height: 44,
-                  child: OutlinedButton(
-                    onPressed: () => widget.onNavigateTab(2),
-                    style: OutlinedButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: PressEffect(
+                    child: OutlinedButton(
+                      onPressed: () => widget.onNavigateTab(2),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                      ),
+                      child: const Text('Soạn đề'),
                     ),
-                    child: const Text('Soạn đề'),
                   ),
                 ),
               ],
@@ -228,28 +233,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final active = _studioTabIndex == index;
     return Padding(
       padding: const EdgeInsets.only(right: 4),
-      child: InkWell(
-        onTap: () => setState(() => _studioTabIndex = index),
-        borderRadius: BorderRadius.circular(6),
-        hoverColor: AppColors.cardHover,
-        child: Container(
-          height: 48,
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: active ? AppColors.mossAccent : Colors.transparent,
-                width: 2,
+      child: PressEffect(
+        child: InkWell(
+          onTap: () => setState(() => _studioTabIndex = index),
+          borderRadius: BorderRadius.circular(6),
+          hoverColor: AppColors.cardHover,
+          child: Container(
+            height: 48,
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  color: active ? AppColors.mossAccent : Colors.transparent,
+                  width: 2,
+                ),
               ),
             ),
-          ),
-          child: Text(
-            title,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: active ? FontWeight.w500 : FontWeight.w400,
-              color: active ? AppColors.textPrimary : AppColors.textMuted,
+            child: Text(
+              title,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: active ? FontWeight.w500 : FontWeight.w400,
+                color: active ? AppColors.textPrimary : AppColors.textMuted,
+              ),
             ),
           ),
         ),
@@ -277,7 +284,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _note(String text) {
     return Row(
       children: [
-        BubbleMark(size: 10, color: AppColors.mossAccent),
+        BubbleMark(size: 10, color: AppColors.textSecondary),
         const SizedBox(width: 8),
         Expanded(
           child: Text(text, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
@@ -329,7 +336,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ],
                     ),
                   ),
-                  Icon(Icons.check, color: AppColors.mossAccent, size: 16),
+                  Icon(Icons.check, color: AppColors.positive, size: 16),
                 ],
               ),
             ),
@@ -337,9 +344,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
             SizedBox(
               width: double.infinity,
               height: 40,
-              child: ElevatedButton(
-                onPressed: () => setState(() => _assignedSuccess = true),
-                child: const Text('Giao cho cả lớp'),
+              child: PressEffect(
+                child: ElevatedButton(
+                  onPressed: () => setState(() => _assignedSuccess = true),
+                  child: const Text('Giao cho cả lớp'),
+                ),
               ),
             ),
             if (_assignedSuccess) ...[
@@ -349,9 +358,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               SizedBox(
                 width: double.infinity,
                 height: 40,
-                child: OutlinedButton(
-                  onPressed: () => widget.onNavigateTab(8),
-                  child: const Text('Mở phòng thi EXAM-102'),
+                child: PressEffect(
+                  child: OutlinedButton(
+                    onPressed: () => widget.onNavigateTab(8),
+                    child: const Text('Mở phòng thi EXAM-102'),
+                  ),
                 ),
               ),
             ],
@@ -372,40 +383,42 @@ class _DashboardScreenState extends State<DashboardScreen> {
               runSpacing: 8,
               children: service.attendanceList.take(6).map((item) {
                 final isPresent = item.status == AttendanceStatus.present;
-                return InkWell(
-                  onTap: () {
-                    service.toggleAttendance(item.studentId);
-                    setState(() => _attendanceSaveToast = null);
-                  },
-                  borderRadius: BorderRadius.circular(8),
-                  child: Container(
-                    height: 32,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    decoration: BoxDecoration(
-                      color: isPresent ? AppColors.card : AppColors.background,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: isPresent ? AppColors.border : AppColors.danger.withValues(alpha: 0.5),
+                return PressEffect(
+                  child: InkWell(
+                    onTap: () {
+                      service.toggleAttendance(item.studentId);
+                      setState(() => _attendanceSaveToast = null);
+                    },
+                    borderRadius: BorderRadius.circular(8),
+                    child: Container(
+                      height: 32,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color: isPresent ? AppColors.card : AppColors.background,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: isPresent ? AppColors.border : AppColors.danger.withValues(alpha: 0.5),
+                        ),
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        BubbleMark(
-                          size: 10,
-                          filled: isPresent,
-                          color: isPresent ? AppColors.mossAccent : AppColors.danger,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          item.studentName.split(' ').last,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: isPresent ? AppColors.textPrimary : AppColors.danger,
-                            decoration: isPresent ? null : TextDecoration.lineThrough,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          BubbleMark(
+                            size: 10,
+                            filled: isPresent,
+                            color: isPresent ? AppColors.positive : AppColors.danger,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 8),
+                          Text(
+                            item.studentName.split(' ').last,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: isPresent ? AppColors.textPrimary : AppColors.danger,
+                              decoration: isPresent ? null : TextDecoration.lineThrough,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -415,16 +428,18 @@ class _DashboardScreenState extends State<DashboardScreen> {
             SizedBox(
               width: double.infinity,
               height: 40,
-              child: ElevatedButton(
-                onPressed: () {
-                  final absent = service.saveAndNotifyParents();
-                  setState(() {
-                    _attendanceSaveToast = absent > 0
-                        ? 'Đã lưu và nhắn Zalo cho $absent phụ huynh có con vắng hoặc đi trễ'
-                        : 'Đã lưu. Cả lớp có mặt đầy đủ';
-                  });
-                },
-                child: const Text('Lưu và báo phụ huynh'),
+              child: PressEffect(
+                child: ElevatedButton(
+                  onPressed: () {
+                    final absent = service.saveAndNotifyParents();
+                    setState(() {
+                      _attendanceSaveToast = absent > 0
+                          ? 'Đã lưu và nhắn Zalo cho $absent phụ huynh có con vắng hoặc đi trễ'
+                          : 'Đã lưu. Cả lớp có mặt đầy đủ';
+                    });
+                  },
+                  child: const Text('Lưu và báo phụ huynh'),
+                ),
               ),
             ),
             if (_attendanceSaveToast != null) ...[
@@ -472,19 +487,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ),
                     if (item.isPaid)
-                      BubbleStatus('Đã thu', color: AppColors.mossAccent)
+                      BubbleStatus('Đã thu', color: AppColors.positive)
                     else
                       SizedBox(
                         height: 32,
-                        child: OutlinedButton(
-                          onPressed: () => service.payTuition(item.id),
-                          style: OutlinedButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            textStyle: AppTheme.withFont(
-                              const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                        child: PressEffect(
+                          child: OutlinedButton(
+                            onPressed: () => service.payTuition(item.id),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              textStyle: AppTheme.withFont(
+                                const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
+                              ),
                             ),
+                            child: const Text('Ghi nhận đã thu'),
                           ),
-                          child: const Text('Ghi nhận đã thu'),
                         ),
                       ),
                   ],
@@ -625,7 +642,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
               ),
-              TextButton(onPressed: onAction, child: Text(actionLabel)),
+              PressEffect(
+                child: TextButton(onPressed: onAction, child: Text(actionLabel)),
+              ),
             ],
           ),
           const SizedBox(height: 8),

@@ -14,6 +14,7 @@ import 'screens/settings_screen.dart';
 import 'screens/student_exam_room_screen.dart';
 import 'screens/educational_chat_screen.dart';
 import 'services/data_service.dart';
+import 'widgets/press_effect.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -209,69 +210,71 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                   right: _chatButtonRight,
                   child: MouseRegion(
                     cursor: SystemMouseCursors.click,
-                    child: GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onPanStart: (details) {
-                        _totalDragDistance = 0.0;
-                        setState(() {
-                          _isDraggingChatButton = true;
-                        });
-                      },
-                      onPanUpdate: (details) {
-                        _totalDragDistance += details.delta.distance;
-                        setState(() {
-                          _chatButtonY = (_chatButtonY + details.delta.dy).clamp(
-                            75.0,
-                            (constraints.maxHeight - (isDesktop ? 85.0 : 136.0)).clamp(75.0, double.infinity),
-                          );
-                          _chatButtonRight = (_chatButtonRight - details.delta.dx).clamp(10.0, 90.0);
-                        });
-                      },
-                      onPanEnd: (details) {
-                        final wasTap = _totalDragDistance < 8.0;
-                        setState(() {
-                          _isDraggingChatButton = false;
-                          _chatButtonRight = 16.0;
-                        });
-                        if (wasTap) {
+                    child: PressEffect(
+                      child: GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onPanStart: (details) {
+                          _totalDragDistance = 0.0;
+                          setState(() {
+                            _isDraggingChatButton = true;
+                          });
+                        },
+                        onPanUpdate: (details) {
+                          _totalDragDistance += details.delta.distance;
+                          setState(() {
+                            _chatButtonY = (_chatButtonY + details.delta.dy).clamp(
+                              75.0,
+                              (constraints.maxHeight - (isDesktop ? 85.0 : 136.0)).clamp(75.0, double.infinity),
+                            );
+                            _chatButtonRight = (_chatButtonRight - details.delta.dx).clamp(10.0, 90.0);
+                          });
+                        },
+                        onPanEnd: (details) {
+                          final wasTap = _totalDragDistance < 8.0;
+                          setState(() {
+                            _isDraggingChatButton = false;
+                            _chatButtonRight = 16.0;
+                          });
+                          if (wasTap) {
+                            EducationalChatScreen.showAsDialog(context);
+                          }
+                        },
+                        onTap: () {
                           EducationalChatScreen.showAsDialog(context);
-                        }
-                      },
-                      onTap: () {
-                        EducationalChatScreen.showAsDialog(context);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        curve: Curves.easeOutCubic,
-                        height: isDesktop ? 40 : 44,
-                        padding: EdgeInsets.symmetric(horizontal: isDesktop ? 12 : 13),
-                        decoration: BoxDecoration(
-                          color: AppColors.card,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(
-                            color: _isDraggingChatButton ? AppColors.mossAccent : AppColors.border,
-                          ),
-                          boxShadow: const [
-                            BoxShadow(color: Color(0x0F000000), blurRadius: 24, offset: Offset(0, 8)),
-                          ],
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(Icons.forum_outlined, size: 16, color: AppColors.mossAccent),
-                            // Điện thoại chỉ hiện icon để không che nội dung
-                            if (isDesktop) ...[
-                              const SizedBox(width: 8),
-                              Text(
-                                'Hỏi EduBot',
-                                style: TextStyle(
-                                  color: AppColors.textPrimary,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 14,
-                                ),
-                              ),
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 150),
+                          curve: Curves.easeOutCubic,
+                          height: isDesktop ? 40 : 44,
+                          padding: EdgeInsets.symmetric(horizontal: isDesktop ? 12 : 13),
+                          decoration: BoxDecoration(
+                            color: AppColors.card,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: _isDraggingChatButton ? AppColors.mossAccent : AppColors.border,
+                            ),
+                            boxShadow: const [
+                              BoxShadow(color: Color(0x0F000000), blurRadius: 24, offset: Offset(0, 8)),
                             ],
-                          ],
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.forum_outlined, size: 16, color: AppColors.mossAccent),
+                              // Điện thoại chỉ hiện icon để không che nội dung
+                              if (isDesktop) ...[
+                                const SizedBox(width: 8),
+                                Text(
+                                  'Hỏi EduBot',
+                                  style: TextStyle(
+                                    color: AppColors.textPrimary,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
                         ),
                       ),
                     ),

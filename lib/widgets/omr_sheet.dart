@@ -4,7 +4,7 @@ import '../models/all_models.dart';
 import '../theme/app_theme.dart';
 
 /// Phiếu trả lời trắc nghiệm đã chấm, vẽ lại từ kết quả nhận diện:
-/// ô tô bút chì, vòng mực đỏ ở câu sai, vòng teal ở đáp án đúng.
+/// ô tô bút chì, vòng mực đỏ ở câu sai, vòng xanh ở đáp án đúng.
 class OmrSheet extends StatelessWidget {
   final OmrGradingResult result;
 
@@ -14,7 +14,7 @@ class OmrSheet extends StatelessWidget {
   static final _scoreFormat = NumberFormat('0.0#', 'vi_VN');
 
   // Mực đỏ của giáo viên: chỉ dùng trong phiếu
-  static const Color redInk = Color(0xFFC8372D);
+  static Color get redInk => AppColors.mossAccent;
 
   Color get _pencil => AppColors.isDark ? const Color(0xFFD9D3C7) : const Color(0xFF2B2724);
 
@@ -58,12 +58,12 @@ class OmrSheet extends StatelessWidget {
                   children: [
                     Text(
                       _scoreFormat.format(result.score),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 32,
                         height: 1,
                         fontWeight: FontWeight.w500,
                         color: redInk,
-                        fontFeatures: [FontFeature.tabularFigures()],
+                        fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -103,7 +103,7 @@ class OmrSheet extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text('Học sinh tô', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
                 const SizedBox(width: 16),
-                _legendBubble(filled: false, ring: AppColors.mossAccent),
+                _legendBubble(filled: false, ring: AppColors.positive),
                 const SizedBox(width: 6),
                 Text('Đáp án đúng', style: TextStyle(fontSize: 12, color: AppColors.textMuted)),
                 const Spacer(),
@@ -112,7 +112,7 @@ class OmrSheet extends StatelessWidget {
                     child: Text(
                       'Sai câu ${wrong.take(6).join(', ')}${wrong.length > 6 ? '…' : ''}',
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 12, color: redInk),
+                      style: TextStyle(fontSize: 12, color: redInk),
                     ),
                   ),
               ],
@@ -166,7 +166,7 @@ class OmrSheet extends StatelessWidget {
       ring = redInk;
       ringWidth = 1.5;
     } else if (isMissedAnswer) {
-      ring = AppColors.mossAccent;
+      ring = AppColors.positive;
       ringWidth = 1.5;
     }
 
@@ -192,7 +192,7 @@ class OmrSheet extends StatelessWidget {
               style: TextStyle(
                 fontSize: 8,
                 height: 1,
-                color: isMissedAnswer ? AppColors.mossAccent : AppColors.textMuted.withValues(alpha: 0.7),
+                color: isMissedAnswer ? AppColors.positive : AppColors.textMuted.withValues(alpha: 0.7),
               ),
             ),
     );
