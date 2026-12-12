@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - unslop-ui # Chỉ kiểm tra và build, không đưa web lên mạng
   pull_request:
     branches:
       - main
@@ -38,11 +39,17 @@ jobs:
       - name: 🔍 Static Code Analysis
         run: flutter analyze --no-fatal-infos
 
-      - name: 🧪 Test EduBot
-        run: flutter test test/edubot_test.dart
+      - name: 🧪 Test
+        run: flutter test test/edubot_test.dart test/question_parser_test.dart
 
       - name: 🚀 Build Flutter Web Release
-        run: flutter build web --release
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          flutter build web --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
 
       - name: 📤 Upload Build Artifact
         uses: actions/upload-artifact@v4
@@ -65,11 +72,38 @@ jobs:
           path: build/web
 
   # ============================================================================
+  # JOB: KIỂM TRA QUYỀN TRUY CẬP CƠ SỞ DỮ LIỆU
+  # ============================================================================
+  test-database:
+    name: 🔐 Test database access rules
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: ci-only
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+      - name: 🔐 Run schema and security tests
+        run: |
+          for file in tests/00_supabase_stub.sql schema.sql tests/security_test.sql; do
+            psql -v ON_ERROR_STOP=1 -q -f "supabase/$file"
+          done
+
+  # ============================================================================
   # JOB: ĐƯA WEB LÊN GITHUB PAGES (chỉ khi bấm Run workflow)
   # ============================================================================
   deploy-pages:
     name: 🌐 Deploy to GitHub Pages
-    needs: build-and-verify
+    needs: [build-and-verify, test-database]
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:

@@ -13,6 +13,8 @@ import 'screens/analytics_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/student_exam_room_screen.dart';
 import 'screens/educational_chat_screen.dart';
+import 'config/cloud_config.dart';
+import 'screens/classroom/classroom_screen.dart';
 import 'services/data_service.dart';
 import 'widgets/press_effect.dart';
 
@@ -59,7 +61,9 @@ class MainLayoutScreen extends StatefulWidget {
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   final service = DataService();
-  int _currentIndex = 0;
+  // Có máy chủ thì mở thẳng lớp học thật
+  static const int _classroomIndex = 10;
+  int _currentIndex = CloudConfig.isConfigured ? _classroomIndex : 0;
   bool _isSidebarCollapsed = false;
   bool _wasDark = AppColors.isDark;
 
@@ -108,6 +112,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     'Cài đặt',
     'Cổng học sinh thi',
     'EduBot',
+    'Lớp học trực tuyến',
   ];
 
   final List<String> _pageSubtitles = [
@@ -121,11 +126,13 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     'Mô hình AI, Zalo OA và bảo mật phòng thi',
     'Phòng thi trực tuyến có đồng hồ đếm ngược và kết quả ngay sau khi nộp',
     'Trợ lý học tập, chỉ trả lời kiến thức học đường',
+    'Giao đề, làm bài và xem điểm, lưu theo tài khoản',
   ];
 
   void _onNavigate(int index) {
     setState(() {
-      _currentIndex = index;
+      // Cổng học sinh mẫu nhường chỗ cho lớp học thật khi đã có máy chủ
+      _currentIndex = CloudConfig.isConfigured && index == 8 ? _classroomIndex : index;
     });
   }
 
@@ -186,7 +193,10 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                           onNavigateToStudentPortal: () => _onNavigate(8),
                           onNavigateToTeacherStudio: () => _onNavigate(0),
                           isStudentPortalActive: _currentIndex == 8,
+                          isClassroomActive: _currentIndex == _classroomIndex,
                         ),
+                        if (CloudConfig.isConfigured && _currentIndex < 7)
+                          _SampleDataNotice(onOpenClassroom: () => _onNavigate(_classroomIndex)),
 
                         // Active Screen with IndexedStack or Animated Switcher
                         Expanded(
@@ -203,6 +213,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                               const SettingsScreen(),
                               StudentExamRoomScreen(onBackToTeacherStudio: () => _onNavigate(0)),
                               const EducationalChatScreen(),
+                              if (CloudConfig.isConfigured) const ClassroomScreen(),
                             ],
                           ),
                         ),
@@ -342,6 +353,34 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                 ),
         );
       },
+    );
+  }
+}
+
+/// Các mục cũ chưa nối máy chủ: nói rõ để không ai nhầm với lớp thật.
+class _SampleDataNotice extends StatelessWidget {
+  final VoidCallback onOpenClassroom;
+  const _SampleDataNotice({required this.onOpenClassroom});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.elevated,
+        border: Border(bottom: BorderSide(color: AppColors.border)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Mục này dùng dữ liệu mẫu và không được lưu',
+              style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+            ),
+          ),
+          TextButton(onPressed: onOpenClassroom, child: const Text('Mở lớp học thật')),
+        ],
+      ),
     );
   }
 }

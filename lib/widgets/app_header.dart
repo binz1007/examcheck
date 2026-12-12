@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../config/cloud_config.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../screens/teacher_auth_screen.dart';
@@ -14,6 +15,9 @@ class AppHeader extends StatelessWidget {
   final VoidCallback? onNavigateToTeacherStudio;
   final bool isStudentPortalActive;
 
+  /// Đang ở lớp học thật: ẩn phần chọn lớp và nút chấm của dữ liệu mẫu.
+  final bool isClassroomActive;
+
   const AppHeader({
     super.key,
     required this.title,
@@ -24,6 +28,7 @@ class AppHeader extends StatelessWidget {
     this.onNavigateToStudentPortal,
     this.onNavigateToTeacherStudio,
     this.isStudentPortalActive = false,
+    this.isClassroomActive = false,
   });
 
   @override
@@ -65,7 +70,9 @@ class AppHeader extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      isStudentPortalActive ? 'Phòng thi trực tuyến' : service.selectedClass,
+                      isClassroomActive
+                          ? 'Lưu theo tài khoản'
+                          : (isStudentPortalActive ? 'Phòng thi trực tuyến' : service.selectedClass),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: AppColors.textMuted),
@@ -132,7 +139,7 @@ class AppHeader extends StatelessWidget {
           const SizedBox(width: 16),
 
           // Chọn lớp
-          Container(
+          if (!isClassroomActive) Container(
             height: 36,
             padding: const EdgeInsets.only(left: 12, right: 8),
             decoration: BoxDecoration(
@@ -193,7 +200,7 @@ class AppHeader extends StatelessWidget {
           const SizedBox(width: 8),
 
           // Chuyển giữa studio giáo viên và cổng học sinh: liên kết chữ, không phải nút thứ hai
-          PressEffect(
+          if (!isClassroomActive) PressEffect(
             child: TextButton(
               onPressed: isStudentPortalActive ? onNavigateToTeacherStudio : onNavigateToStudentPortal,
               style: TextButton.styleFrom(
@@ -201,7 +208,9 @@ class AppHeader extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 minimumSize: const Size(0, 36),
               ),
-              child: Text(isStudentPortalActive ? 'Studio giáo viên' : 'Cổng học sinh'),
+              child: Text(CloudConfig.isConfigured
+                  ? 'Lớp học trực tuyến'
+                  : (isStudentPortalActive ? 'Studio giáo viên' : 'Cổng học sinh')),
             ),
           ),
 
@@ -218,7 +227,7 @@ class AppHeader extends StatelessWidget {
 
           const SizedBox(width: 8),
 
-          SizedBox(
+          if (!isClassroomActive) SizedBox(
             height: 36,
             child: PressEffect(
               child: ElevatedButton.icon(
@@ -253,6 +262,11 @@ class AppHeader extends StatelessWidget {
   }
 
   void _openTeacherAuthModal(BuildContext context, bool isRegister) {
+    // Đăng nhập mẫu không kiểm tra mật khẩu: có máy chủ thì chuyển sang đăng nhập thật
+    if (CloudConfig.isConfigured) {
+      onNavigateToStudentPortal?.call();
+      return;
+    }
     showDialog(
       context: context,
       builder: (context) {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../config/cloud_config.dart';
 import '../services/data_service.dart';
 import '../screens/teacher_auth_screen.dart';
 import 'bubble_mark.dart';
@@ -58,7 +59,15 @@ class AppSidebar extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
               children: [
-                _navGroupLabel('Giảng dạy'),
+                if (CloudConfig.isConfigured) ...[
+                  _navGroupLabel('Lớp thật'),
+                  _navItem(
+                    index: 10,
+                    icon: Icons.cloud_done_outlined,
+                    title: 'Lớp học trực tuyến',
+                  ),
+                ],
+                _navGroupLabel(CloudConfig.isConfigured ? 'Giảng dạy (dữ liệu mẫu)' : 'Giảng dạy'),
                 _navItem(
                   index: 0,
                   icon: Icons.space_dashboard_outlined,
@@ -103,7 +112,7 @@ class AppSidebar extends StatelessWidget {
                 ),
 
                 _navGroupLabel('Học sinh'),
-                _navItem(
+                if (!CloudConfig.isConfigured) _navItem(
                   index: 8,
                   icon: Icons.school_outlined,
                   title: 'Cổng học sinh thi',
@@ -200,6 +209,10 @@ class AppSidebar extends StatelessWidget {
   }
 
   void _openTeacherAccountDialog(BuildContext context) {
+    if (CloudConfig.isConfigured) {
+      onDestinationSelected(10);
+      return;
+    }
     final service = DataService();
     final teacher = service.currentTeacher;
 
