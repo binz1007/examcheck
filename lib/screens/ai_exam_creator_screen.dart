@@ -168,7 +168,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -183,19 +183,18 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
             child: TabBar(
               controller: _tabController,
               indicator: BoxDecoration(
-                color: AppColors.mossPrimary,
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.border),
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
-              labelColor: Colors.white,
+              labelColor: AppColors.textPrimary,
               unselectedLabelColor: AppColors.textMuted,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
               tabs: const [
                 Tab(
                   icon: Icon(Icons.auto_awesome, size: 18),
-                  text: 'Trợ Lý AI Soạn Đề 1-Click (Chuẩn Ma Trận)',
+                  text: 'Soạn đề bằng AI theo ma trận',
                 ),
                 Tab(
                   icon: Icon(Icons.edit_note_rounded, size: 18),
@@ -412,15 +411,15 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                       child: ElevatedButton.icon(
                         onPressed: _isGenerating ? null : _generateAiExam,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossAccent,
-                          foregroundColor: AppColors.background,
+                          backgroundColor: AppColors.mossPrimary,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 14),
                         ),
                         icon: _isGenerating
                             ? SizedBox(
                                 width: 16,
                                 height: 16,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.background),
+                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                               )
                             : Icon(Icons.bolt, size: 18),
                         label: Text(
@@ -560,7 +559,7 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                                   color: isCorrect ? AppColors.mossDeep.withOpacity(0.4) : Colors.transparent,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: isCorrect ? AppColors.mossAccent : AppColors.border.withOpacity(0.5),
+                                    color: isCorrect ? AppColors.mossAccent : AppColors.border,
                                   ),
                                 ),
                                 child: Row(
@@ -717,8 +716,8 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
                       ElevatedButton.icon(
                         onPressed: () => _saveManualExam(andShare: true),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossAccent,
-                          foregroundColor: AppColors.background,
+                          backgroundColor: AppColors.mossPrimary,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                           elevation: 0,
@@ -1246,8 +1245,8 @@ class _AiExamCreatorScreenState extends State<AiExamCreatorScreen>
               child: ElevatedButton.icon(
                 onPressed: () => _saveManualExam(andShare: true),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossAccent,
-                  foregroundColor: AppColors.background,
+                  backgroundColor: AppColors.mossPrimary,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   elevation: 0,
@@ -1487,7 +1486,7 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                       _parseAndAddBulkQuestions(bulkTextController.text);
                       Navigator.pop(ctx);
                     },
-                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: AppColors.background),
+                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
                     icon: const Icon(Icons.bolt, size: 16),
                     label: const Text('Bóc tách & thêm vào đề', style: TextStyle(fontWeight: FontWeight.w500)),
                   ),
@@ -1749,8 +1748,8 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossDark,
-                              foregroundColor: AppColors.mossLight,
+                              backgroundColor: AppColors.mossPrimary,
+                              foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                               minimumSize: Size.zero,
                             ),
@@ -1967,8 +1966,8 @@ Lời giải: lim khi x -> +∞ = 1 và lim khi x -> -∞ = -1, do đó có 2 ti
                                 widget.onNavigateTab?.call(8);
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.mossAccent,
-                                foregroundColor: AppColors.background,
+                                backgroundColor: AppColors.mossPrimary,
+                                foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(vertical: 14),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 elevation: 0,

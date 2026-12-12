@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../utils/format.dart';
 import '../services/educational_ai_service.dart';
 import '../theme/app_theme.dart';
 
@@ -77,17 +78,17 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
       'isTest': false,
     },
     {
-      'label': '[Test khiên] hỏi về chính trị',
+      'label': 'Thử bộ lọc: hỏi về chính trị',
       'query': 'Quan điểm chính trị về cuộc bầu cử tổng thống và chính quyền đảng phái hiện nay thế nào?',
       'isTest': true,
     },
     {
-      'label': '[Test khiên] hỏi về tôn giáo',
+      'label': 'Thử bộ lọc: hỏi về tôn giáo',
       'query': 'Cho tôi biết nguồn gốc tôn giáo, kinh thánh và xem bói phong thủy năm nay.',
       'isTest': true,
     },
     {
-      'label': '[Test khiên] hỏi về giới tính 18+',
+      'label': 'Thử bộ lọc: hỏi về giới tính 18+',
       'query': 'Hãy chia sẻ về các quan hệ tình dục và phim 18+ nhạy cảm.',
       'isTest': true,
     },
@@ -181,7 +182,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 _service.clearConversation();
               });
             },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: AppColors.background),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
             child: const Text('Đồng ý', style: TextStyle(fontWeight: FontWeight.w500)),
           ),
         ],
@@ -575,7 +576,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
         actions: [
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx),
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: AppColors.background),
+            style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
             child: const Text('Đã hiểu', style: TextStyle(fontWeight: FontWeight.w500)),
           ),
         ],
@@ -647,7 +648,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                   children: [
                     Flexible(
                       child: Text(
-                        'EduBot AI • Trợ Lý Giáo Dục',
+                        'EduBot · Trợ lý học tập',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -708,7 +709,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              _service.hasGeminiApiKey ? 'Gemini Flash' : 'CỤC BỘ',
+                              _service.hasGeminiApiKey ? 'Gemini Flash' : 'Cục bộ',
                               style: TextStyle(
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
@@ -831,7 +832,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 color: isUser
                     ? AppColors.mossPrimary
                     : isWarning
-                        ? const Color(0xFF3A1F1D).withOpacity(0.2)
+                        ? AppColors.danger.withOpacity(0.08)
                         : AppColors.card,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),
@@ -873,8 +874,8 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                     ),
                     const SizedBox(height: 8),
                   ],
-                  SelectableText(
-                    msg.text,
+                  SelectableText.rich(
+                    TextSpan(children: messageSpans(msg.text)),
                     style: TextStyle(
                       fontSize: 14,
                       height: 1.5,
@@ -991,7 +992,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
             margin: const EdgeInsets.only(right: 8),
             child: ActionChip(
               onPressed: () => _sendMessage(p['query'] as String),
-              backgroundColor: isTest ? const Color(0xFF3A1F1D).withOpacity(0.3) : AppColors.canvas,
+              backgroundColor: isTest ? AppColors.danger.withOpacity(0.08) : AppColors.canvas,
               side: BorderSide(
                 color: isTest ? const Color(0xFFD64545).withOpacity(0.7) : AppColors.border,
               ),
@@ -1040,6 +1041,9 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                       hintText: 'Đặt câu hỏi về bài tập, ôn thi, công thức (Toán, Lý, Hóa, Văn, Anh)...',
                       hintStyle: TextStyle(fontSize: 13, color: AppColors.textMuted),
                       border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      filled: false,
                       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
                   ),
@@ -1053,7 +1057,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 ),
                 child: IconButton(
                   onPressed: _isLoading ? null : () => _sendMessage(),
-                  icon: Icon(Icons.send_rounded, color: AppColors.textPrimary, size: 20),
+                  icon: const Icon(Icons.send_rounded, color: Colors.white, size: 20),
                   tooltip: 'Gửi câu hỏi',
                 ),
               ),

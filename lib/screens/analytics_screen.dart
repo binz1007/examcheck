@@ -16,7 +16,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -188,7 +188,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                           _topicBar('Nguyên hàm & tích phân ứng dụng', 0.74, AppColors.info),
                           _topicBar('Hình học không gian & Oxyz', 0.62, AppColors.gold),
                           _topicBar('Số phức & cực trị số phức', 0.79, AppColors.mossLight),
-                          _topicBar('Mũ & logarit thực tế', 0.85, AppColors.purple),
+                          _topicBar('Mũ & logarit thực tế', 0.85, AppColors.mossAccent),
                         ],
                       ),
                     ),

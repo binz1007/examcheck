@@ -193,7 +193,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
               // ===============================================================
               if (_currentIndex != 9)
                 Positioned(
-                  top: _chatButtonY.clamp(75.0, (constraints.maxHeight - 85.0).clamp(75.0, double.infinity)),
+                  top: _chatButtonY.clamp(75.0, (constraints.maxHeight - (isDesktop ? 85.0 : 136.0)).clamp(75.0, double.infinity)),
                   right: _chatButtonRight,
                   child: MouseRegion(
                     cursor: SystemMouseCursors.click,
@@ -210,7 +210,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                         setState(() {
                           _chatButtonY = (_chatButtonY + details.delta.dy).clamp(
                             75.0,
-                            (constraints.maxHeight - 85.0).clamp(75.0, double.infinity),
+                            (constraints.maxHeight - (isDesktop ? 85.0 : 136.0)).clamp(75.0, double.infinity),
                           );
                           _chatButtonRight = (_chatButtonRight - details.delta.dx).clamp(10.0, 90.0);
                         });

@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 // ----------------- EXAM & QUESTION MODELS -----------------
 
 enum QuestionDifficulty {
-  nhanBiet('Nhận biết', Color(0xFF38BDF8)),
-  thongHieu('Thông hiểu', Color(0xFF4ADE80)),
-  vanDung('Vận dụng', Color(0xFFFBBF24)),
-  vanDungCao('Vận dụng cao', Color(0xFFF87171));
+  nhanBiet('Nhận biết', Color(0xFF007979)),
+  thongHieu('Thông hiểu', Color(0xFF1E8E4E)),
+  vanDung('Vận dụng', Color(0xFFB7791F)),
+  vanDungCao('Vận dụng cao', Color(0xFFD64545));
 
   final String label;
   final Color color;
@@ -200,10 +200,10 @@ class Student {
 // ----------------- ATTENDANCE MODEL -----------------
 
 enum AttendanceStatus {
-  present('Có mặt', Color(0xFF22C55E)),
-  late('Đi trễ', Color(0xFFF59E0B)),
-  excused('Vắng có phép', Color(0xFF38BDF8)),
-  unexcused('Vắng không phép', Color(0xFFEF4444));
+  present('Có mặt', Color(0xFF1E8E4E)),
+  late('Đi trễ', Color(0xFFB7791F)),
+  excused('Vắng có phép', Color(0xFF7B7266)),
+  unexcused('Vắng không phép', Color(0xFFD64545));
 
   final String label;
   final Color color;

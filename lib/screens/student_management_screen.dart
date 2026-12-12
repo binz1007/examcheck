@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../utils/format.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
@@ -46,7 +47,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
     }).toList();
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -74,8 +75,8 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                 ElevatedButton.icon(
                   onPressed: () => _showAddStudentDialog(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossAccent,
-                    foregroundColor: AppColors.background,
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                   ),
                   icon: const Icon(Icons.person_add, size: 17),
@@ -151,10 +152,10 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                                     children: [
                                       CircleAvatar(
                                         radius: 18,
-                                        backgroundColor: AppColors.mossDark,
+                                        backgroundColor: AppColors.elevated,
                                         child: Text(
                                           student.name.split(' ').last[0],
-                                          style: TextStyle(color: AppColors.mossLight, fontWeight: FontWeight.w500),
+                                          style: TextStyle(color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                                         ),
                                       ),
                                       const SizedBox(width: 12),
@@ -177,7 +178,7 @@ class _StudentManagementScreenState extends State<StudentManagementScreen> {
                                         crossAxisAlignment: CrossAxisAlignment.end,
                                         children: [
                                           Text(
-                                            'GPA: ${student.gpa}',
+                                            'GPA ${formatScore(student.gpa)}',
                                             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.mossAccent),
                                           ),
                                           Text(

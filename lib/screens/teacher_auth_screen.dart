@@ -742,8 +742,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
               child: ElevatedButton.icon(
                 onPressed: _handleStudentRegister,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossAccent,
-                  foregroundColor: AppColors.background,
+                  backgroundColor: AppColors.mossPrimary,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   elevation: 0,
@@ -871,8 +871,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
               child: ElevatedButton.icon(
                 onPressed: _handleStudentLogin,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossAccent,
-                  foregroundColor: AppColors.background,
+                  backgroundColor: AppColors.mossPrimary,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -1071,8 +1071,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
               child: ElevatedButton.icon(
                 onPressed: _handleRegister,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossAccent,
-                  foregroundColor: AppColors.background,
+                  backgroundColor: AppColors.mossPrimary,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -1203,8 +1203,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
               child: ElevatedButton.icon(
                 onPressed: _handleLogin,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossAccent,
-                  foregroundColor: AppColors.background,
+                  backgroundColor: AppColors.mossPrimary,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),

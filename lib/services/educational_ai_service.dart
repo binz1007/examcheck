@@ -75,15 +75,15 @@ class EducationalAiService {
         id: 'welcome',
         sender: MessageSender.ai,
         timestamp: DateTime.now(),
-        text: '''Xin chào bạn! 👋 Tôi là **EduBot AI** — Trợ lý chuyên sâu về **Giáo dục & Ôn thi** của hệ thống EXAMCHECK AI.
+        text: '''Xin chào bạn! Tôi là **EduBot AI** — Trợ lý chuyên sâu về **Giáo dục & Ôn thi** của hệ thống ExamCheck.
 
-📚 **Tôi có thể hỗ trợ bạn:**
+**Tôi có thể hỗ trợ bạn:**
 • Giải bài tập chi tiết, công thức và phương pháp giải (Toán, Lý, Hóa, Sinh, Văn, Anh, Sử, Địa, Tin...).
 • Nhớ toàn bộ ngữ cảnh trao đổi trước đó để cùng bạn thảo luận giải từng bước bài toán.
 • Chiến lược phân bổ thời gian thi trắc nghiệm, mẹo loại trừ phương án nhiễu.
 • Tư vấn hướng nghiệp, cách chọn tổ hợp môn và định hướng ngành học Đại học.
 
-🛡️ **CAM KẾT AN TOÀN SƯ PHẠM**:
+**Cam kết an toàn sư phạm**:
 Để đảm bảo môi trường học đường thuần khiết và lành mạnh, hệ thống **nghiêm cấm và tự động chặn mọi câu hỏi về: Chính trị, Tôn giáo, Giới tính nhạy cảm và các vấn đề xã hội tiêu cực**.
 
 Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nhập câu hỏi bên dưới nhé!''',
@@ -162,16 +162,16 @@ Bạn đang cần giải đáp câu hỏi nào về bài học hôm nay? Hãy nh
         timestamp: DateTime.now(),
         isSafetyRefusal: true,
         restrictedCategory: restrictedCategory,
-        text: '''🛡️ **KHIÊN AN TOÀN HỌC ĐƯỜNG KÍCH HOẠT**
+        text: '''**Khiên an toàn học đường kích hoạt**
 
-❌ **Nội dung bị từ chối**: Phát hiện chủ đề thuộc danh mục **$restrictedCategory**.
+**Nội dung bị từ chối**: Phát hiện chủ đề thuộc danh mục **$restrictedCategory**.
 
-📌 **Chính sách kiểm duyệt của EduBot**:
-Hệ thống **EXAMCHECK AI** là nền tảng sư phạm chuẩn mực. Trợ lý AI được thiết lập với ranh giới an toàn nghiêm ngặt:
-• 🚫 **NGHIÊM CẤM**: Mọi câu hỏi, thảo luận liên quan đến **Chính trị, Tôn giáo, Giới tính & 18+, và các vấn đề xã hội tranh cãi**.
-• ✅ **CHỈ HỖ TRỢ**: Kiến thức học tập (Toán, Lý, Hóa, Sinh, Văn, Sử, Địa, Ngoại ngữ, Tin học), phương pháp ôn thi, giải bài tập và tư vấn tuyển sinh đại học.
+**Chính sách kiểm duyệt của EduBot**:
+Hệ thống **ExamCheck AI** là nền tảng sư phạm chuẩn mực. Trợ lý AI được thiết lập với ranh giới an toàn nghiêm ngặt:
+• **Nghiêm cấm**: Mọi câu hỏi, thảo luận liên quan đến **Chính trị, Tôn giáo, Giới tính & 18+, và các vấn đề xã hội tranh cãi**.
+• **Chỉ hỗ trợ**: Kiến thức học tập (Toán, Lý, Hóa, Sinh, Văn, Sử, Địa, Ngoại ngữ, Tin học), phương pháp ôn thi, giải bài tập và tư vấn tuyển sinh đại học.
 
-👉 *Vui lòng đặt một câu hỏi liên quan đến bài học hoặc ôn thi bạn nhé!*''',
+*Vui lòng đặt một câu hỏi liên quan đến bài học hoặc ôn thi bạn nhé!*''',
       );
       conversationHistory.add(warning);
       return warning;
@@ -201,7 +201,7 @@ Hệ thống **EXAMCHECK AI** là nền tảng sư phạm chuẩn mực. Trợ l
           text: '''$localText
 
 ---
-⚠️ *(Ghi chú kết nối Gemini: $e. EduBot đã tự động trả lời bằng Bộ Kiến Thức Sư Phạm Cục Bộ. Hãy kiểm tra lại API Key ở nút ⚙️ nhé).*''',
+*(Ghi chú kết nối Gemini: $e. EduBot đã tự động trả lời bằng Bộ Kiến Thức Sư Phạm Cục Bộ. Hãy kiểm tra lại API Key ở nút nhé).*''',
         );
         conversationHistory.add(fallbackMsg);
         return fallbackMsg;
@@ -219,7 +219,7 @@ Hệ thống **EXAMCHECK AI** là nền tảng sư phạm chuẩn mực. Trợ l
       text: '''$answerText
 
 ---
-💡 *Mẹo: Nhấp vào biểu tượng ⚙️ (hoặc 🔑) ở góc trên để cấu hình **Gemini API Key** miễn phí. Khi đó EduBot sẽ nhớ trọn vẹn ngữ cảnh hội thoại đa lượt và giải mọi bài tập tự nhiên!*''',
+*Mẹo: nhấp vào biểu tượng chìa khoá ở góc trên để cấu hình **Gemini API Key** miễn phí. Khi đó EduBot sẽ nhớ trọn vẹn ngữ cảnh hội thoại đa lượt và giải mọi bài tập tự nhiên!*''',
     );
     conversationHistory.add(localMsg);
     return localMsg;
@@ -271,7 +271,7 @@ Hệ thống **EXAMCHECK AI** là nền tảng sư phạm chuẩn mực. Trợ l
       'system_instruction': {
         'parts': [
           {
-            'text': '''Bạn là EduBot AI — Trợ lý học tập và ôn thi thông minh chuẩn mực của hệ thống EXAMCHECK AI.
+            'text': '''Bạn là EduBot AI — Trợ lý học tập và ôn thi thông minh chuẩn mực của hệ thống ExamCheck.
 QUY TẮC AN TOÀN SƯ PHẠM VÀ PHẢN HỒI BẤT BIẾN:
 1. Bạn CHỈ hỗ trợ các nội dung học tập, môn học (Toán, Vật lý, Hóa học, Sinh học, Ngữ văn, Tiếng Anh, Lịch sử, Địa lí, Tin học, GDCD...), phương pháp làm bài thi trắc nghiệm THPT Quốc gia, kỹ thuật giải nhanh bằng Casio, và tư vấn khối thi/chọn ngành đại học.
 2. TUYỆT ĐỐI TỪ CHỐI VÀ CHẶN NGHIÊM NGẶT: Mọi câu hỏi về Chính trị, Đảng phái, Thể chế, Nhân vật lãnh đạo nhà nước, Tôn giáo, Giáo lý tín ngưỡng, Nội dung giới tính 18+, Bạo lực, Ma túy, Cờ bạc hoặc các vấn đề xã hội tiêu cực tranh cãi.
@@ -333,28 +333,28 @@ QUY TẮC AN TOÀN SƯ PHẠM VÀ PHẢN HỒI BẤT BIẾN:
 
     // 1. Chào hỏi & giới thiệu
     if (q.contains('chào') || q.contains('hello') || q.contains('hi') || q.contains('bạn là ai') || q.contains('giúp gì')) {
-      return '''Chào bạn! 👋 Tôi là **EduBot AI** — Trợ lý học tập chuyên biệt của hệ thống **EXAMCHECK AI**.
+      return '''Chào bạn! Tôi là **EduBot AI** — Trợ lý học tập chuyên biệt của hệ thống **ExamCheck AI**.
 
 Tôi luôn sẵn sàng đồng hành cùng bạn trên con đường học tập:
-• 📐 **Giải bài & Công thức**: Toán, Lý, Hóa, Sinh, Tin học...
-• ✍️ **Văn học & Ngoại ngữ**: Dàn ý nghị luận văn học, ngữ pháp Tiếng Anh THPTQG.
-• ⚡ **Chiến thuật ôn thi**: Mẹo làm 40 câu trắc nghiệm 50 phút, kỹ thuật loại trừ đáp án nhiễu.
-• 🎯 **Định hướng đại học**: Cách tính điểm xét tuyển khối A, B, C, D, tư vấn chọn ngành.
+• **Giải bài & Công thức**: Toán, Lý, Hóa, Sinh, Tin học...
+• **Văn học & Ngoại ngữ**: Dàn ý nghị luận văn học, ngữ pháp Tiếng Anh THPTQG.
+• **Chiến thuật ôn thi**: Mẹo làm 40 câu trắc nghiệm 50 phút, kỹ thuật loại trừ đáp án nhiễu.
+• **Định hướng đại học**: Cách tính điểm xét tuyển khối A, B, C, D, tư vấn chọn ngành.
 
-🛡️ *Lưu ý: Tôi được trang bị bộ lọc bảo mật học đường, nghiêm cấm trả lời mọi câu hỏi về chính trị, tôn giáo, giới tính hoặc xã hội nhạy cảm.*
+*Lưu ý: Tôi được trang bị bộ lọc bảo mật học đường, nghiêm cấm trả lời mọi câu hỏi về chính trị, tôn giáo, giới tính hoặc xã hội nhạy cảm.*
 
 Bạn đang cần giải đáp câu hỏi nào trong bài học hôm nay?''';
     }
 
     // 2. Toán học - Đạo hàm / Tích phân / Hàm số
     if (q.contains('đạo hàm') || q.contains('dao ham') || q.contains('tích phân') || q.contains('hàm số')) {
-      return '''📐 **KIẾN THỨC TOÁN HỌC: ĐẠO HÀM & ỨNG DỤNG KHẢO SÁT HÀM SỐ**
+      return '''**Kiến thức toán học: đạo hàm & ứng dụng khảo sát hàm số**
 
 1. **Bản chất ý nghĩa**:
 • Đạo hàm \$f'(x)\$ thể hiện **tốc độ biến thiên** tức thời của hàm số tại điểm \$x\$.
-• \$f'(x) > 0\$ trên khoảng \$(a; b)\$ ➔ Hàm số **đồng biến** (đi lên).
-• \$f'(x) < 0\$ trên khoảng \$(a; b)\$ ➔ Hàm số **nghịch biến** (đi xuống).
-• \$f'(x_0) = 0\$ (hoặc không xác định) và đổi dấu qua \$x_0\$ ➔ \$x_0\$ là **điểm cực trị**.
+• \$f'(x) > 0\$ trên khoảng \$(a; b)\$ → Hàm số **đồng biến** (đi lên).
+• \$f'(x) < 0\$ trên khoảng \$(a; b)\$ → Hàm số **nghịch biến** (đi xuống).
+• \$f'(x_0) = 0\$ (hoặc không xác định) và đổi dấu qua \$x_0\$ → \$x_0\$ là **điểm cực trị**.
 
 2. **Công thức đạo hàm cơ bản cần nhớ**:
 • \$(x^n)' = n \\cdot x^{n-1}\$ (Ví dụ: \$(x^3)' = 3x^2\$)
@@ -362,12 +362,12 @@ Bạn đang cần giải đáp câu hỏi nào trong bài học hôm nay?''';
 • \((e^x)' = e^x\), \((\\ln x)' = \\frac{1}{x}\)
 • \((u \\cdot v)' = u'v + uv'\), \((\\frac{u}{v})' = \\frac{u'v - uv'}{v^2}\)
 
-💡 **Mẹo thi trắc nghiệm**: Với bài toán tìm cực trị hoặc tính đơn điệu của hàm bậc 3, bậc 4 trùng phương, hãy bấm máy tính `Mode 9` (giải phương trình bậc 2 của \$y'=0\$) để tìm nghiệm cực nhanh mà không sợ tính nhẩm nhầm dấu!''';
+**Mẹo thi trắc nghiệm**: Với bài toán tìm cực trị hoặc tính đơn điệu của hàm bậc 3, bậc 4 trùng phương, hãy bấm máy tính `Mode 9` (giải phương trình bậc 2 của \$y'=0\$) để tìm nghiệm cực nhanh mà không sợ tính nhẩm nhầm dấu!''';
     }
 
     // 3. Vật lý - Dao động điều hòa / Sóng cơ
     if (q.contains('vật lý') || q.contains('vat ly') || q.contains('dao động') || q.contains('sóng') || q.contains('newton')) {
-      return '''⚡ **KIẾN THỨC VẬT LÝ: DAO ĐỘNG ĐIỀU HÒA (LỚP 12)**
+      return '''**Kiến thức vật lý: dao động điều hòa (lớp 12)**
 
 1. **Phương trình dao động chuẩn**:
    \$x = A\\cos(\\omega t + \\varphi)\$
@@ -378,9 +378,9 @@ Bạn đang cần giải đáp câu hỏi nào trong bài học hôm nay?''';
 
 2. **Vận tốc & Gia tốc**:
    • Vận tốc: \$v = x' = -\\omega A \\sin(\\omega t + \\varphi) = \\omega A \\cos(\\omega t + \\varphi + \\frac{\\pi}{2})\$
-     ➔ Vận tốc **sớm pha \$\\frac{\\pi}{2}\$** so với li độ. \$v_{\\max} = \\omega A\$ khi qua Vị trí Cân bằng.
+     → Vận tốc **sớm pha \$\\frac{\\pi}{2}\$** so với li độ. \$v_{\\max} = \\omega A\$ khi qua Vị trí Cân bằng.
    • Gia tốc: \$a = v' = x'' = -\\omega^2 x\$
-     ➔ Gia tốc **ngược pha** với li độ, luôn hướng về VTCB. \$a_{\\max} = \\omega^2 A\$ tại biên âm.
+     → Gia tốc **ngược pha** với li độ, luôn hướng về VTCB. \$a_{\\max} = \\omega^2 A\$ tại biên âm.
 
 3. **Công thức độc lập thời gian**:
    \$x^2 + \\frac{v^2}{\\omega^2} = A^2\$  và  \$\\frac{v^2}{\\omega^2} + \\frac{a^2}{\\omega^4} = A^2\$''';
@@ -388,7 +388,7 @@ Bạn đang cần giải đáp câu hỏi nào trong bài học hôm nay?''';
 
     // 4. Hóa học - Este / Kim loại / Phản ứng
     if (q.contains('hóa') || q.contains('hoa hoc') || q.contains('este') || q.contains('phản ứng') || q.contains('kim loại')) {
-      return '''🧪 **KIẾN THỨC HÓA HỌC: CHUYÊN ĐỀ ESTE - LIPIT**
+      return '''**Kiến thức hóa học: chuyên đề este - lipit**
 
 1. **Định nghĩa Este đơn chức no, mạch hở**:
    • Công thức tổng quát: \$C_n H_{2n} O_2\$ (\$n \\ge 2\$).
@@ -400,13 +400,13 @@ Bạn đang cần giải đáp câu hỏi nào trong bài học hôm nay?''';
    • **Este của phenol**: \$RCOOC_6H_5 + 2NaOH \\xrightarrow{t^o} RCOONa + C_6H_5ONa + H_2O\$ (Tỉ lệ mol este:NaOH là 1:2, không sinh ra ancol mà sinh ra 2 muối và nước).
    • **Este sinh anđehit**: Thủy phân este có gốc ancol không no liên kết trực tiếp vào nối đôi (Ví dụ: \$CH_3COOCH=CH_2 + NaOH \\rightarrow CH_3COONa + CH_3CHO\$).
 
-💡 **Phương pháp giải nhanh**: Luôn dùng **Bảo toàn khối lượng**:
+**Phương pháp giải nhanh**: Luôn dùng **Bảo toàn khối lượng**:
 \$m_{\\text{este}} + m_{\\text{NaOH}} = m_{\\text{rắn}} + m_{\\text{ancol}}\$.''';
     }
 
     // 5. Ngữ văn - Phân tích tác phẩm / Nghị luận xã hội
     if (q.contains('văn') || q.contains('ngu van') || q.contains('vợ nhặt') || q.contains('sóng') || q.contains('nghị luận')) {
-      return '''✍️ **HƯỚNG DẪN LÀM BÀI NGHỊ LUẬN VĂN HỌC & DÀN Ý TÁC PHẨM**
+      return '''**Hướng dẫn làm bài nghị luận văn học & dàn ý tác phẩm**
 
 **Dàn ý cấu trúc chuẩn bài làm Nghị luận Văn học đạt 8.0+:**
 
@@ -421,12 +421,12 @@ Bạn đang cần giải đáp câu hỏi nào trong bài học hôm nay?''';
 3. **Kết bài**:
    • Khẳng định lại giá trị trường tồn của tác phẩm và dư âm trong lòng độc giả.
 
-💡 **Mẹo**: Bài nghị luận xã hội (200 chữ) cần đi thẳng vào vấn đề: Giải thích (1 câu) ➔ Bàn luận/Dẫn chứng thực tế (3 câu) ➔ Phản biện/Mở rộng (1 câu) ➔ Bài học hành động bản thân (1 câu).''';
+**Mẹo**: Bài nghị luận xã hội (200 chữ) cần đi thẳng vào vấn đề: Giải thích (1 câu) → Bàn luận/Dẫn chứng thực tế (3 câu) → Phản biện/Mở rộng (1 câu) → Bài học hành động bản thân (1 câu).''';
     }
 
     // 6. Tiếng Anh - Ngữ pháp / Từ vựng / Mẹo thi
     if (q.contains('tiếng anh') || q.contains('english') || q.contains('ngữ pháp') || q.contains('thì') || q.contains('passive')) {
-      return '''🇬🇧 **KIẾN THỨC TIẾNG ANH: TỔNG HỢP CÂU ĐIỀU KIỆN & CÂU BỊ ĐỘNG**
+      return '''**Kiến thức tiếng Anh: tổng hợp câu điều kiện & câu bị động**
 
 1. **Ba loại câu điều kiện trọng tâm**:
    • **Loại 1 (Có thể xảy ra ở hiện tại/tương lai)**:
@@ -441,13 +441,13 @@ Bạn đang cần giải đáp câu hỏi nào trong bài học hôm nay?''';
    • Bị động: `S (chính là O) + be + V3/ed + (by O)`
    *(Động từ "be" chia đúng thì của câu chủ động ban đầu).*
 
-💡 **Mẹo làm bài trắc nghiệm nhanh**:
+**Mẹo làm bài trắc nghiệm nhanh**:
 Khi làm bài điền từ, hãy nhìn trước và sau chỗ trống: nếu thấy mạo từ (a/an/the) thì sau đó thường là Danh từ; nếu thấy tính từ thì bổ nghĩa cho danh từ đứng sau nó!''';
     }
 
     // 7. Kỹ năng ôn thi & Chiến lược làm bài trắc nghiệm
     if (q.contains('ôn thi') || q.contains('chiến lược') || q.contains('mẹo') || q.contains('trắc nghiệm') || q.contains('áp lực') || q.contains('thời gian')) {
-      return '''🎯 **CHIẾN THUẬT LÀM 40 CÂU TRẮC NGHIỆM TRONG 50 PHÚT (THPT QUỐC GIA)**
+      return '''**Chiến thuật làm 40 câu trắc nghiệm trong 50 phút (THPT Quốc gia)**
 
 1. **Chiến lược 3 vòng làm bài chuẩn**:
    • **Vòng 1 (15 phút đầu - 25 câu nhận biết/thông hiểu)**: Đọc đến đâu khoanh chắc đến đó. Không được phép để mất điểm ở 25 câu đầu!
@@ -465,7 +465,7 @@ Khi làm bài điền từ, hãy nhìn trước và sau chỗ trống: nếu th�
 
     // 8. Tư vấn chọn ngành & khối thi Đại học
     if (q.contains('chọn ngành') || q.contains('chọn trường') || q.contains('khối') || q.contains('đại học') || q.contains('a00') || q.contains('d01')) {
-      return '''🎓 **TƯ VẤN ĐỊNH HƯỚNG KHỐI THI & NGÀNH NGHỀ ĐẠI HỌC**
+      return '''**Tư vấn định hướng khối thi & ngành nghề đại học**
 
 1. **Các tổ hợp xét tuyển phổ biến nhất**:
    • **Khối A00**: Toán, Vật lý, Hóa học (Thế mạnh: CNTT, Trí tuệ nhân tạo, Kỹ thuật cơ điện tử, Xây dựng).
@@ -481,22 +481,22 @@ Khi làm bài điền từ, hãy nhìn trước và sau chỗ trống: nếu th�
      - *Nhóm 2 (Vừa sức)*: Bằng đúng điểm thi thử trung bình của bạn.
      - *Nhóm 3 (An toàn)*: Thấp hơn điểm của bạn 1.5 - 2.0 điểm để chắc chắn đỗ đại học.
 
-Chúc bạn có định hướng vững vàng và đạt kết quả cao nhất! 🚀''';
+Chúc bạn có định hướng vững vàng và đạt kết quả cao nhất! ''';
     }
 
     // Default Fallback
-    return '''💡 **TRẢ LỜI CÂU HỎI HỌC TẬP CỦA BẠN**:
+    return '''**Trả lời câu hỏi học tập của bạn**:
 
 Về nội dung: `"$query"`:
 Đây là một chủ đề liên quan đến quá trình rèn luyện và mở rộng kiến thức học đường. 
 
-📌 **Gợi ý từ EduBot**:
+**Gợi ý từ EduBot**:
 1. Để nắm vững phần kiến thức này, bạn nên hệ thống lại bằng **Sơ đồ tư duy (Mindmap)** hoặc bảng tóm tắt công thức.
 2. Thực hành tối thiểu 3 - 5 bài tập mẫu từ mức độ thông hiểu đến vận dụng.
 3. Nếu bạn muốn đi sâu hơn, hãy thử hỏi cụ thể như:
    • *"Cho tôi một bài tập mẫu có lời giải chi tiết về phần này"*
    • *"Tóm tắt 3 lỗi sai học sinh hay mắc phải khi giải dạng bài này"*
 
-Bạn có muốn tôi đưa ra ví dụ bài tập kèm đáp án giải thích chi tiết không? 📚''';
+Bạn có muốn tôi đưa ra ví dụ bài tập kèm đáp án giải thích chi tiết không? ''';
   }
 }

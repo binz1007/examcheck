@@ -32,7 +32,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final isDark = AppColors.isDark;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1000),
@@ -164,7 +164,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          'Tươi tắn, trong trẻo, tương phản sắc nét',
+                                          'Nền giấy ấm, dễ đọc ban ngày',
                                           style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                                         ),
                                       ],
@@ -225,7 +225,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          'Obsidian Deep Teal dịu mắt ban đêm',
+                                          'Nền tối ấm, dịu mắt ban đêm',
                                           style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                                         ),
                                       ],
@@ -262,7 +262,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         Icon(Icons.psychology_outlined, size: 20, color: AppColors.textMuted),
                         const SizedBox(width: 8),
                         Text(
-                          '1. AI Vision Model (Bộ Xử Lý Thị Giác Chấm Thi)',
+                          '1. AI Vision Model (bộ xử lý ảnh chấm thi)',
                           style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                         ),
                       ],

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../utils/format.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
@@ -139,7 +140,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
             Icon(Icons.check_circle, color: AppColors.mossAccent),
             const SizedBox(width: 10),
             Text(
-              'Nộp bài thành công. AI đã chấm: ${result.score} / 10 điểm.',
+              'Nộp bài thành công. AI đã chấm: ${formatScore(result.score)} / 10 điểm.',
               style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
             ),
           ],
@@ -196,7 +197,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.mossAccent),
                       ),
-                      child: Icon(Icons.school, color: AppColors.textPrimary, size: 28),
+                      child: const Icon(Icons.school, color: Colors.white, size: 28),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -493,12 +494,12 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       _startExamTimer(exam.durationMinutes);
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossAccent,
-                      foregroundColor: AppColors.background,
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     ),
-                    icon: Icon(Icons.play_arrow, size: 20, color: AppColors.background),
+                    icon: const Icon(Icons.play_arrow, size: 20, color: Colors.white),
                     label: Text(
                       'Bắt đầu làm bài thi ngay',
                       style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
@@ -693,8 +694,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                                   _startExamTimer(item.durationMinutes);
                                 },
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: item.isCompleted ? AppColors.canvas : AppColors.mossAccent,
-                                  foregroundColor: item.isCompleted ? AppColors.mossLight : AppColors.background,
+                                  backgroundColor: item.isCompleted ? AppColors.canvas : AppColors.mossPrimary,
+                                  foregroundColor: item.isCompleted ? AppColors.mossLight : Colors.white,
                                   side: item.isCompleted ? BorderSide(color: AppColors.mossAccent) : BorderSide.none,
                                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -772,8 +773,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       ElevatedButton.icon(
                         onPressed: _showSubmitConfirmDialog,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossAccent,
-                          foregroundColor: AppColors.background,
+                          backgroundColor: AppColors.mossPrimary,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                         ),
                         icon: Icon(Icons.send_rounded, size: 14),
@@ -789,7 +790,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
-                          color: isUrgent ? const Color(0xFF3A1F1D) : AppColors.canvas,
+                          color: isUrgent ? AppColors.danger.withOpacity(0.08) : AppColors.canvas,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(color: isUrgent ? AppColors.danger : AppColors.mossAccent),
                         ),
@@ -813,7 +814,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                         decoration: BoxDecoration(
-                          color: _tabSwitchCount == 0 ? AppColors.mossDeep : const Color(0xFF3A1F1D),
+                          color: _tabSwitchCount == 0 ? AppColors.mossDeep : AppColors.danger.withOpacity(0.08),
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(color: _tabSwitchCount == 0 ? AppColors.mossAccent : AppColors.danger),
                         ),
@@ -868,7 +869,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
-                      color: _tabSwitchCount == 0 ? AppColors.mossDeep : const Color(0xFF3A1F1D),
+                      color: _tabSwitchCount == 0 ? AppColors.mossDeep : AppColors.danger.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(color: _tabSwitchCount == 0 ? AppColors.mossAccent : AppColors.danger),
                     ),
@@ -894,7 +895,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                     decoration: BoxDecoration(
-                      color: isUrgent ? const Color(0xFF3A1F1D) : AppColors.canvas,
+                      color: isUrgent ? AppColors.danger.withOpacity(0.08) : AppColors.canvas,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: isUrgent ? AppColors.danger : AppColors.mossAccent),
                     ),
@@ -920,8 +921,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                   ElevatedButton.icon(
                     onPressed: _showSubmitConfirmDialog,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossAccent,
-                      foregroundColor: AppColors.background,
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
                     icon: const Icon(Icons.send_rounded, size: 16),
@@ -1069,7 +1070,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                               else
                                 ElevatedButton.icon(
                                   onPressed: _showSubmitConfirmDialog,
-                                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: Colors.black),
+                                  style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
                                   icon: const Icon(Icons.check, size: 18),
                                   label: const Text('Nộp bài thi', style: TextStyle(fontWeight: FontWeight.w600)),
                                 ),
@@ -1150,8 +1151,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                             child: ElevatedButton(
                               onPressed: _showSubmitConfirmDialog,
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.mossAccent,
-                                foregroundColor: AppColors.background,
+                                backgroundColor: AppColors.mossPrimary,
+                                foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(vertical: 12),
                               ),
                               child: const Text('Hoàn thành & nộp bài', style: TextStyle(fontWeight: FontWeight.w500)),
@@ -1213,7 +1214,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                 Navigator.pop(context);
                 _submitExam();
               },
-              style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: Colors.black),
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
               child: const Text('Nộp bài ngay', style: TextStyle(fontWeight: FontWeight.w500)),
             ),
           ],
@@ -1233,7 +1234,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
     final isHigh = sub.score >= 8.0;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 96),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 820),
@@ -1259,10 +1260,10 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                       child: Column(
                         children: [
                           Text(
-                            '${sub.score}',
+                            formatScore(sub.score),
                             style: TextStyle(fontSize: 42, fontWeight: FontWeight.w600, color: Colors.white),
                           ),
-                          Text('ĐIỂM / 10', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.mossLight)),
+                          Text('Điểm / 10', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.white70)),
                         ],
                       ),
                     ),
@@ -1304,7 +1305,11 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                           _stage = 0; // Return to Register / Pick exam
                         });
                       },
-                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossDark),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.card,
+                        foregroundColor: AppColors.textPrimary,
+                        side: BorderSide(color: AppColors.border),
+                      ),
                       icon: Icon(Icons.replay, size: 16),
                       label: Text('Làm bài thi khác'),
                     ),
@@ -1313,7 +1318,7 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
                   Expanded(
                     child: ElevatedButton.icon(
                       onPressed: widget.onBackToTeacherStudio,
-                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: Colors.black),
+                      style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossPrimary, foregroundColor: Colors.white),
                       icon: Icon(Icons.school, size: 16),
                       label: Text('Về Studio giáo viên (xem sổ điểm)', style: TextStyle(fontWeight: FontWeight.w500)),
                     ),

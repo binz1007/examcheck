@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../utils/format.dart';
 import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
@@ -78,7 +79,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               Icon(Icons.check_circle, color: AppColors.mossAccent, size: 20),
               const SizedBox(width: 10),
               Text(
-                'AI đã quét & chấm xong bài ${newResult.studentName} • Điểm: ${newResult.score}/10 (0.32s)',
+                'AI đã quét & chấm xong bài ${newResult.studentName} • Điểm: ${formatScore(newResult.score)}/10 (0.32s)',
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontWeight: FontWeight.w500,
@@ -111,7 +112,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -126,15 +127,14 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             child: TabBar(
               controller: _tabController,
               indicator: BoxDecoration(
-                color: AppColors.mossPrimary,
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.border),
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
-              labelColor: Colors.white,
+              labelColor: AppColors.textPrimary,
               unselectedLabelColor: AppColors.textMuted,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
               tabs: const [
                 Tab(
                   icon: Icon(Icons.document_scanner, size: 18),
@@ -297,8 +297,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                       ElevatedButton.icon(
                         onPressed: () => _openLiveCameraScannerModal(context),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.mossAccent,
-                          foregroundColor: AppColors.background,
+                          backgroundColor: AppColors.mossPrimary,
+                          foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           elevation: 0,
                         ),
@@ -413,8 +413,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   ElevatedButton.icon(
                     onPressed: () => _openLiveCameraScannerModal(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossAccent,
-                      foregroundColor: AppColors.background,
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       elevation: 0,
@@ -627,7 +627,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           decoration: BoxDecoration(
             color: bubble.isCorrect
                 ? Colors.transparent
-                : const Color(0xFF3A1F1D).withOpacity(0.4),
+                : AppColors.danger.withOpacity(0.08),
             borderRadius: BorderRadius.circular(6),
           ),
           child: Row(
@@ -744,7 +744,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 child: Column(
                   children: [
                     Text(
-                      '${result.score}',
+                      formatScore(result.score),
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.w600,
@@ -756,7 +756,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.mossLight,
+                        color: Colors.white70,
                       ),
                     ),
                   ],
@@ -899,13 +899,13 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     children: [
                       CircleAvatar(
                         radius: 14,
-                        backgroundColor: AppColors.mossDark,
+                        backgroundColor: AppColors.elevated,
                         child: Text(
                           '${index + 1}',
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.w500,
-                            color: AppColors.mossLight,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                       ),
@@ -930,7 +930,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                         ),
                       ),
                       Text(
-                        '${item.score}',
+                        formatScore(item.score),
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -1196,7 +1196,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                               ),
                             ),
                             Text(
-                              '${essay.totalScore} / ${essay.maxScore}',
+                              '${formatScore(essay.totalScore)} / ${formatScore(essay.maxScore)}',
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w600,
@@ -1274,8 +1274,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossAccent,
-                              foregroundColor: AppColors.background,
+                              backgroundColor: AppColors.mossPrimary,
+                              foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(vertical: 14),
                             ),
                             icon: const Icon(Icons.verified, size: 18),
@@ -1886,8 +1886,8 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                 child: ElevatedButton.icon(
                   onPressed: _resetForNextScan,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossAccent,
-                    foregroundColor: AppColors.background,
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     elevation: 0,
@@ -2201,8 +2201,8 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
           ElevatedButton.icon(
             onPressed: _isScanning ? null : _triggerScan,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.mossAccent,
-              foregroundColor: AppColors.background,
+              backgroundColor: AppColors.mossPrimary,
+              foregroundColor: Colors.white,
               minimumSize: const Size.fromHeight(50),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
               elevation: 0,

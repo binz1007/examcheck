@@ -78,15 +78,39 @@ class AppTheme {
   static ThemeData get lightTheme => _build(Brightness.light);
   static ThemeData get darkTheme => _build(Brightness.dark);
 
+  // google_fonts nạp mỗi độ đậm thành một họ riêng, nên style của nút, tab, ô nhập
+  // phải tự khai báo font, không thì rơi về Roboto
+  static TextStyle _font(double size, {Color? color, FontWeight weight = FontWeight.w400}) =>
+      GoogleFonts.beVietnamPro(fontSize: size, color: color, fontWeight: weight, letterSpacing: 0);
+
+  // Material giãn chữ mặc định tới 0.5px, làm tiếng Việt có dấu bị rời
+  static TextTheme _noTracking(TextTheme t) => t.copyWith(
+        displayLarge: t.displayLarge?.copyWith(letterSpacing: 0),
+        displayMedium: t.displayMedium?.copyWith(letterSpacing: 0),
+        displaySmall: t.displaySmall?.copyWith(letterSpacing: 0),
+        headlineLarge: t.headlineLarge?.copyWith(letterSpacing: 0),
+        headlineMedium: t.headlineMedium?.copyWith(letterSpacing: 0),
+        headlineSmall: t.headlineSmall?.copyWith(letterSpacing: 0),
+        titleLarge: t.titleLarge?.copyWith(letterSpacing: 0),
+        titleMedium: t.titleMedium?.copyWith(letterSpacing: 0),
+        titleSmall: t.titleSmall?.copyWith(letterSpacing: 0),
+        bodyLarge: t.bodyLarge?.copyWith(letterSpacing: 0),
+        bodyMedium: t.bodyMedium?.copyWith(letterSpacing: 0),
+        bodySmall: t.bodySmall?.copyWith(letterSpacing: 0),
+        labelLarge: t.labelLarge?.copyWith(letterSpacing: 0),
+        labelMedium: t.labelMedium?.copyWith(letterSpacing: 0),
+        labelSmall: t.labelSmall?.copyWith(letterSpacing: 0),
+      );
+
   static ThemeData _build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    final baseText = GoogleFonts.beVietnamProTextTheme(
+    final baseText = _noTracking(GoogleFonts.beVietnamProTextTheme(
       isDark ? ThemeData.dark().textTheme : ThemeData.light().textTheme,
-    );
+    ));
 
     final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(8));
     const buttonPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 12);
-    const buttonText = TextStyle(fontWeight: FontWeight.w500, fontSize: 14);
+    final buttonText = _font(14, weight: FontWeight.w500);
 
     final scheme = isDark
         ? ColorScheme.dark(
@@ -150,22 +174,25 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.textPrimary,
-        contentTextStyle: TextStyle(color: AppColors.background, fontSize: 14),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        backgroundColor: AppColors.elevated,
+        contentTextStyle: _font(14, color: AppColors.textPrimary),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(color: AppColors.border),
+        ),
       ),
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
           color: AppColors.textPrimary,
           borderRadius: BorderRadius.circular(6),
         ),
-        textStyle: TextStyle(color: AppColors.background, fontSize: 12),
+        textStyle: _font(12, color: AppColors.background),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.card,
-        hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 14),
-        labelStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+        hintStyle: _font(14, color: AppColors.textMuted),
+        labelStyle: _font(14, color: AppColors.textSecondary),
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         border: inputBorder,
         enabledBorder: inputBorder,
@@ -215,15 +242,15 @@ class AppTheme {
         backgroundColor: AppColors.card,
         side: BorderSide(color: AppColors.border),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-        labelStyle: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+        labelStyle: _font(12, color: AppColors.textSecondary),
       ),
       tabBarTheme: TabBarThemeData(
         labelColor: AppColors.textPrimary,
         unselectedLabelColor: AppColors.textSecondary,
         indicatorColor: AppColors.mossAccent,
         dividerColor: AppColors.border,
-        labelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 14),
-        unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w400, fontSize: 14),
+        labelStyle: _font(14, weight: FontWeight.w500),
+        unselectedLabelStyle: _font(14),
       ),
     );
   }

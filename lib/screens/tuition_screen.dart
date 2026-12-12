@@ -218,8 +218,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossAccent,
-                    foregroundColor: AppColors.background,
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
                   ),
                   icon: const Icon(Icons.check, size: 16),
                   label: const Text('Lưu tài khoản ngân hàng', style: TextStyle(fontWeight: FontWeight.w600)),
@@ -351,8 +351,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossAccent,
-                      foregroundColor: AppColors.background,
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
                     child: const Text('Xác nhận đã thu học phí', style: TextStyle(fontWeight: FontWeight.w600)),
@@ -382,7 +382,7 @@ class _TuitionScreenState extends State<TuitionScreen> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -419,10 +419,10 @@ class _TuitionScreenState extends State<TuitionScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
-                              color: AppColors.mossAccent,
+                              color: AppColors.mossAccent.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(4),
                             ),
-                            child: Text('Đang kích hoạt', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Colors.black)),
+                            child: Text('Đang kích hoạt', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.mossAccent)),
                           ),
                         ],
                       ),
@@ -437,11 +437,11 @@ class _TuitionScreenState extends State<TuitionScreen> {
                 ElevatedButton.icon(
                   onPressed: _showBankConfigDialog,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossAccent,
-                    foregroundColor: AppColors.background,
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   ),
-                  icon: Icon(Icons.edit, size: 14, color: AppColors.background),
+                  icon: const Icon(Icons.edit, size: 14, color: Colors.white),
                   label: const Text('Đổi tài khoản', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 12)),
                 ),
               ],
@@ -597,8 +597,8 @@ class _TuitionScreenState extends State<TuitionScreen> {
                           ElevatedButton.icon(
                             onPressed: () => _showVietQrDialog(item),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossAccent,
-                              foregroundColor: AppColors.background,
+                              backgroundColor: AppColors.mossPrimary,
+                              foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             ),
                             icon: const Icon(Icons.qr_code, size: 15),

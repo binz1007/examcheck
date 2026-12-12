@@ -65,7 +65,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -80,15 +80,14 @@ class _AttendanceScreenState extends State<AttendanceScreen>
             child: TabBar(
               controller: _tabController,
               indicator: BoxDecoration(
-                color: AppColors.mossPrimary,
-                borderRadius: BorderRadius.circular(12),
+                color: AppColors.card,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: AppColors.border),
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
-              labelColor: Colors.white,
+              labelColor: AppColors.textPrimary,
               unselectedLabelColor: AppColors.textMuted,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
               tabs: const [
                 Tab(
                   icon: Icon(Icons.touch_app, size: 18),
@@ -172,9 +171,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   ElevatedButton.icon(
                     onPressed: () => _openAddStudentDialog(context),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossDeep,
-                      foregroundColor: AppColors.mossLight,
-                      side: BorderSide(color: AppColors.mossAccent),
+                      backgroundColor: AppColors.card,
+                      foregroundColor: AppColors.textPrimary,
+                      side: BorderSide(color: AppColors.border),
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     ),
                     icon: Icon(Icons.person_add_alt_1, size: 16, color: AppColors.textMuted),
@@ -205,8 +204,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossAccent,
-                      foregroundColor: AppColors.background,
+                      backgroundColor: AppColors.mossPrimary,
+                      foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
                     icon: Icon(Icons.send_rounded, size: 16),
@@ -243,6 +242,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                     hintText: 'Tìm nhanh học sinh (VD: Nguyễn Văn A, đi khám bệnh, trễ...)',
                     hintStyle: TextStyle(fontSize: 13, color: AppColors.textMuted),
                     border: InputBorder.none,
+                    enabledBorder: InputBorder.none,
+                    focusedBorder: InputBorder.none,
+                    filled: false,
                     isDense: true,
                     contentPadding: EdgeInsets.zero,
                     suffixIcon: _searchQuery.isNotEmpty
@@ -299,8 +301,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 ElevatedButton.icon(
                   onPressed: () => _openAddStudentDialog(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossAccent,
-                    foregroundColor: AppColors.background,
+                    backgroundColor: AppColors.mossPrimary,
+                    foregroundColor: Colors.white,
                   ),
                   icon: const Icon(Icons.add, size: 16),
                   label: const Text('Thêm học sinh này vào điểm danh'),
@@ -319,7 +321,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   crossAxisCount: cols,
                   crossAxisSpacing: 16,
                   mainAxisSpacing: 16,
-                  childAspectRatio: 2.2,
+                  mainAxisExtent: 96,
                 ),
                 itemCount: filteredList.length,
                 itemBuilder: (context, index) {
@@ -333,8 +335,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         color: AppColors.card,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: item.status.color.withOpacity(0.55),
-                          width: 1.5,
+                          color: item.status == AttendanceStatus.present
+                              ? AppColors.border
+                              : item.status.color.withOpacity(0.5),
                         ),
                       ),
                       child: Row(
@@ -438,9 +441,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                 decoration: BoxDecoration(
-                                  color: item.status.color.withOpacity(0.15),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: item.status.color),
+                                  color: item.status.color.withOpacity(0.12),
+                                  borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
                                   item.status.label,
@@ -482,6 +484,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
     return ChoiceChip(
       label: Text(label, style: TextStyle(fontSize: 12, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500)),
       selected: isSelected,
+      showCheckmark: false,
       onSelected: (_) => setState(() => _filterStatus = status),
       selectedColor: AppColors.mossDeep,
       backgroundColor: AppColors.canvas,
@@ -780,8 +783,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossAccent,
-                              foregroundColor: AppColors.background,
+                              backgroundColor: AppColors.mossPrimary,
+                              foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                             ),
                             icon: const Icon(Icons.check, size: 16),
@@ -983,8 +986,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.mossAccent,
-                              foregroundColor: AppColors.background,
+                              backgroundColor: AppColors.mossPrimary,
+                              foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                             ),
                             icon: const Icon(Icons.person_add, size: 16),
