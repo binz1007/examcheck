@@ -82,32 +82,25 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               indicator: BoxDecoration(
                 color: AppColors.mossPrimary,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.mossGlow,
-                    blurRadius: 10,
-                    offset: Offset(0, 2),
-                  ),
-                ],
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
               labelColor: Colors.white,
               unselectedLabelColor: AppColors.textMuted,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
-              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+              labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
               tabs: const [
                 Tab(
                   icon: Icon(Icons.touch_app, size: 18),
-                  text: 'Điểm Danh 1-Chạm & Báo Zalo',
+                  text: 'Điểm danh 1-chạm & báo Zalo',
                 ),
                 Tab(
                   icon: Icon(Icons.qr_code_2, size: 18),
-                  text: 'Quét Mã QR Động (Đổi Sau 15s)',
+                  text: 'Quét mã QR động (đổi sau 15s)',
                 ),
                 Tab(
                   icon: Icon(Icons.face_retouching_natural, size: 18),
-                  text: 'Nhận Diện Khuôn Mặt AI (Face ID)',
+                  text: 'Nhận diện khuôn mặt AI (Face ID)',
                 ),
               ],
             ),
@@ -154,7 +147,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: AppColors.card,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
           child: Row(
@@ -165,9 +158,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   runSpacing: 10,
                   children: [
                     _counterBadge('Tổng số', '${service.attendanceList.length}', AppColors.textPrimary),
-                    _counterBadge('Có mặt', '${service.presentCount}', const Color(0xFF22C55E)),
-                    _counterBadge('Đi trễ', '${service.lateCount}', const Color(0xFFF59E0B)),
-                    _counterBadge('Vắng mặt', '${service.absentCount}', const Color(0xFFEF4444)),
+                    _counterBadge('Có mặt', '${service.presentCount}', const Color(0xFF1E8E4E)),
+                    _counterBadge('Đi trễ', '${service.lateCount}', const Color(0xFFB7791F)),
+                    _counterBadge('Vắng mặt', '${service.absentCount}', const Color(0xFFD64545)),
                   ],
                 ),
               ),
@@ -184,14 +177,14 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       side: BorderSide(color: AppColors.mossAccent),
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     ),
-                    icon: Icon(Icons.person_add_alt_1, size: 16, color: AppColors.mossAccent),
-                    label: const Text('➕ Thêm HS Điểm Danh', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5)),
+                    icon: Icon(Icons.person_add_alt_1, size: 16, color: AppColors.textMuted),
+                    label: const Text('Thêm HS điểm danh', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 13)),
                   ),
                   OutlinedButton.icon(
                     onPressed: () {
                       service.markAllPresent();
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('✓ Đã đánh dấu cả lớp Có Mặt!')),
+                        const SnackBar(content: Text('Đã đánh dấu cả lớp Có Mặt')),
                       );
                     },
                     icon: const Icon(Icons.done_all, size: 16),
@@ -205,8 +198,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                           backgroundColor: AppColors.mossDeep,
                           content: Text(
                             count > 0
-                                ? '✓ Đã lưu sổ điểm danh & gửi Zalo kèm ghi chú cho $count phụ huynh!'
-                                : '✓ Đã lưu sổ điểm danh! Cả lớp đều có mặt đủ.',
+                                ? 'Đã lưu sổ điểm danh & gửi Zalo kèm ghi chú cho $count phụ huynh'
+                                : 'Đã lưu sổ điểm danh. Cả lớp đều có mặt đủ.',
                           ),
                         ),
                       );
@@ -218,8 +211,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                     ),
                     icon: Icon(Icons.send_rounded, size: 16),
                     label: Text(
-                      'Lưu & Gửi Zalo Phụ Huynh',
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                      'Lưu & gửi Zalo phụ huynh',
+                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                     ),
                   ),
                 ],
@@ -247,7 +240,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   onChanged: (val) => setState(() => _searchQuery = val.trim()),
                   style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
                   decoration: InputDecoration(
-                    hintText: '🔍 Tìm nhanh học sinh (VD: Nguyễn Văn A, đi khám bệnh, trễ...)',
+                    hintText: 'Tìm nhanh học sinh (VD: Nguyễn Văn A, đi khám bệnh, trễ...)',
                     hintStyle: TextStyle(fontSize: 13, color: AppColors.textMuted),
                     border: InputBorder.none,
                     isDense: true,
@@ -300,7 +293,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 const SizedBox(height: 12),
                 Text(
                   'Không tìm thấy học sinh nào phù hợp với "$_searchQuery"',
-                  style: TextStyle(fontSize: 14, color: AppColors.textSecondary, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 14, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton.icon(
@@ -351,7 +344,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             message: 'Bấm vào để đổi trạng thái nhanh',
                             child: InkWell(
                               onTap: () => service.toggleAttendance(item.studentId),
-                              borderRadius: BorderRadius.circular(20),
+                              borderRadius: BorderRadius.circular(16),
                               child: CircleAvatar(
                                 radius: 20,
                                 backgroundColor: item.status.color.withOpacity(0.2),
@@ -378,13 +371,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                   item.studentName,
                                   style: TextStyle(
                                     fontSize: 14,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.textPrimary,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(height: 3),
+                                const SizedBox(height: 4),
                                 if (item.note != null && item.note!.isNotEmpty)
                                   Row(
                                     children: [
@@ -401,7 +394,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                           item.note!,
                                           style: TextStyle(
                                             fontSize: 11,
-                                            fontWeight: FontWeight.w600,
+                                            fontWeight: FontWeight.w500,
                                             color: item.status.color,
                                           ),
                                           maxLines: 1,
@@ -427,8 +420,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                 if (item.zaloSent) ...[
                                   const SizedBox(height: 2),
                                   Text(
-                                    '✓ Đã gửi tin nhắn Zalo',
-                                    style: TextStyle(fontSize: 9.5, color: AppColors.mossAccent, fontWeight: FontWeight.bold),
+                                    'Đã gửi tin nhắn Zalo',
+                                    style: TextStyle(fontSize: 10, color: AppColors.mossAccent, fontWeight: FontWeight.w500),
                                   ),
                                 ],
                               ],
@@ -443,7 +436,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                 decoration: BoxDecoration(
                                   color: item.status.color.withOpacity(0.15),
                                   borderRadius: BorderRadius.circular(8),
@@ -453,7 +446,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                   item.status.label,
                                   style: TextStyle(
                                     fontSize: 11,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w600,
                                     color: item.status.color,
                                   ),
                                 ),
@@ -466,7 +459,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                   const SizedBox(width: 2),
                                   Text(
                                     'Sửa',
-                                    style: TextStyle(fontSize: 10, color: AppColors.mossLight, fontWeight: FontWeight.w700),
+                                    style: TextStyle(fontSize: 10, color: AppColors.mossLight, fontWeight: FontWeight.w500),
                                   ),
                                 ],
                               ),
@@ -487,7 +480,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   Widget _statusFilterChip(String label, AttendanceStatus? status) {
     final isSelected = _filterStatus == status;
     return ChoiceChip(
-      label: Text(label, style: TextStyle(fontSize: 11.5, fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500)),
+      label: Text(label, style: TextStyle(fontSize: 12, fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500)),
       selected: isSelected,
       onSelected: (_) => setState(() => _filterStatus = status),
       selectedColor: AppColors.mossDeep,
@@ -515,8 +508,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
             return Dialog(
               backgroundColor: AppColors.card,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-                side: BorderSide(color: AppColors.borderLight, width: 1.2),
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: AppColors.borderLight, width: 1),
               ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 520),
@@ -535,7 +528,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               color: AppColors.mossDeep,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: Icon(Icons.edit_calendar_rounded, color: AppColors.mossAccent, size: 22),
+                            child: Icon(Icons.edit_calendar_rounded, color: AppColors.textMuted, size: 22),
                           ),
                           const SizedBox(width: 14),
                           Expanded(
@@ -543,13 +536,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Điểm Danh & Ghi Chú Thủ Công',
-                                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
+                                  'Điểm danh & ghi chú thủ công',
+                                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                                 ),
-                                const SizedBox(height: 3),
+                                const SizedBox(height: 4),
                                 Text(
                                   'Học sinh: ${item.studentName} · ${item.className}',
-                                  style: TextStyle(fontSize: 13, color: AppColors.mossLight, fontWeight: FontWeight.w600),
+                                  style: TextStyle(fontSize: 13, color: AppColors.mossLight, fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
@@ -567,7 +560,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       // Status Selector (4 buttons)
                       Text(
                         '1. Chọn trạng thái điểm danh:',
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                       ),
                       const SizedBox(height: 10),
                       Wrap(
@@ -617,7 +610,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                     status.label,
                                     style: TextStyle(
                                       fontSize: 13,
-                                      fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                                       color: isSelected ? Colors.white : AppColors.textSecondary,
                                     ),
                                   ),
@@ -634,7 +627,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       if (selectedStatus == AttendanceStatus.present || selectedStatus == AttendanceStatus.late) ...[
                         Text(
                           '2. Giờ vào lớp (Thời gian check-in):',
-                          style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary),
                         ),
                         const SizedBox(height: 6),
                         Row(
@@ -643,9 +636,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               width: 130,
                               child: TextField(
                                 controller: timeController,
-                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.textPrimary),
+                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textPrimary),
                                 decoration: InputDecoration(
-                                  prefixIcon: Icon(Icons.schedule, size: 16, color: AppColors.mossAccent),
+                                  prefixIcon: Icon(Icons.schedule, size: 16, color: AppColors.textMuted),
                                   contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                                   hintText: '07:30',
                                   filled: true,
@@ -659,7 +652,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               spacing: 6,
                               children: ['07:15', '07:30', '07:45', '08:00', '08:15'].map((t) {
                                 return ActionChip(
-                                  label: Text(t, style: TextStyle(fontSize: 11.5)),
+                                  label: Text(t, style: TextStyle(fontSize: 12)),
                                   backgroundColor: AppColors.canvas,
                                   padding: EdgeInsets.zero,
                                   onPressed: () {
@@ -678,7 +671,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         selectedStatus == AttendanceStatus.present
                             ? 'Ghi chú thêm (tùy chọn):'
                             : 'Ghi chú lý do vắng / trễ (Gửi phụ huynh qua Zalo):',
-                        style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary),
                       ),
                       const SizedBox(height: 6),
                       TextField(
@@ -703,12 +696,12 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         spacing: 6,
                         runSpacing: 6,
                         children: [
-                          '🏥 Có phép đi khám bệnh',
-                          '🤒 Sốt / Ốm xin nghỉ',
-                          '🚗 Trễ do kẹt xe / Hỏng xe',
-                          '👨‍👩‍👧 Bận việc gia đình có xin phép',
-                          '🌧️ Mưa bão ngập lụt',
-                          '🦷 Đi khám nha khoa',
+                          'Có phép đi khám bệnh',
+                          'Sốt / Ốm xin nghỉ',
+                          'Trễ do kẹt xe / Hỏng xe',
+                          'Bận việc gia đình có xin phép',
+                          'Mưa bão ngập lụt',
+                          'Đi khám nha khoa',
                         ].map((chip) {
                           return InkWell(
                             onTap: () {
@@ -719,7 +712,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             },
                             borderRadius: BorderRadius.circular(8),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
                                 color: AppColors.canvas,
                                 borderRadius: BorderRadius.circular(8),
@@ -727,7 +720,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               ),
                               child: Text(
                                 chip,
-                                style: TextStyle(fontSize: 11.5, color: AppColors.mossLight),
+                                style: TextStyle(fontSize: 12, color: AppColors.mossLight),
                               ),
                             ),
                           );
@@ -748,7 +741,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             ),
                             Text(
                               'Gửi tin nhắn Zalo kèm ghi chú ngay cho phụ huynh',
-                              style: TextStyle(fontSize: 12.5, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                              style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
                             ),
                           ],
                         ),
@@ -779,9 +772,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                 SnackBar(
                                   backgroundColor: AppColors.mossDeep,
                                   content: Text(
-                                    '✓ Đã cập nhật điểm danh: ${item.studentName} ➔ ${selectedStatus.label}'
+                                    'Đã cập nhật điểm danh: ${item.studentName} → ${selectedStatus.label}'
                                     '${noteController.text.isNotEmpty ? ' (Ghi chú: ${noteController.text})' : ''}'
-                                    '${notifyZalo ? ' · Đã gửi Zalo cho phụ huynh!' : ''}',
+                                    '${notifyZalo ? ' · Đã gửi Zalo cho phụ huynh' : ''}',
                                   ),
                                 ),
                               );
@@ -792,7 +785,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                             ),
                             icon: const Icon(Icons.check, size: 16),
-                            label: const Text('Lưu Điểm Danh', style: TextStyle(fontWeight: FontWeight.w800)),
+                            label: const Text('Lưu điểm danh', style: TextStyle(fontWeight: FontWeight.w600)),
                           ),
                         ],
                       ),
@@ -825,8 +818,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
             return Dialog(
               backgroundColor: AppColors.card,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-                side: BorderSide(color: AppColors.borderLight, width: 1.2),
+                borderRadius: BorderRadius.circular(16),
+                side: BorderSide(color: AppColors.borderLight, width: 1),
               ),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 480),
@@ -844,7 +837,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               color: AppColors.mossDeep,
                               borderRadius: BorderRadius.circular(12),
                             ),
-                            child: Icon(Icons.person_add_alt_1, color: AppColors.mossAccent, size: 22),
+                            child: Icon(Icons.person_add_alt_1, color: AppColors.textMuted, size: 22),
                           ),
                           const SizedBox(width: 14),
                           Expanded(
@@ -852,10 +845,10 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Thêm Học Sinh Vào Điểm Danh',
-                                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: AppColors.textPrimary),
+                                  'Thêm học sinh vào điểm danh',
+                                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                                 ),
-                                SizedBox(height: 3),
+                                SizedBox(height: 4),
                                 Text(
                                   'Dành cho học sinh đến trễ hoặc điểm danh bổ sung',
                                   style: TextStyle(fontSize: 12, color: AppColors.textMuted),
@@ -874,11 +867,11 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       const SizedBox(height: 16),
 
                       // Student Name
-                      Text('Họ và tên học sinh *', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Họ và tên học sinh *', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: nameController,
-                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
                         decoration: InputDecoration(
                           hintText: 'VD: Nguyễn Văn A',
                           filled: true,
@@ -890,7 +883,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       const SizedBox(height: 14),
 
                       // Class selection
-                      Text('Lớp học:', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Lớp học:', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -916,7 +909,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       const SizedBox(height: 14),
 
                       // Status Choice
-                      Text('Trạng thái điểm danh:', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Trạng thái điểm danh:', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 8,
@@ -930,7 +923,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             backgroundColor: AppColors.canvas,
                             labelStyle: TextStyle(
                               color: isSelected ? s.color : AppColors.textMuted,
-                              fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
                             ),
                             side: BorderSide(color: isSelected ? s.color : AppColors.border),
                           );
@@ -940,7 +933,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       const SizedBox(height: 14),
 
                       // Custom note / Reason
-                      Text('Ghi chú lý do (VD: Khám bệnh, Kẹt xe...):', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textSecondary)),
+                      Text('Ghi chú lý do (VD: Khám bệnh, Kẹt xe...):', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: noteController,
@@ -968,7 +961,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             onPressed: () {
                               if (nameController.text.trim().isEmpty) {
                                 ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Vui lòng nhập họ tên học sinh!')),
+                                  const SnackBar(content: Text('Vui lòng nhập họ tên học sinh')),
                                 );
                                 return;
                               }
@@ -984,7 +977,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                                 SnackBar(
                                   backgroundColor: AppColors.mossDeep,
                                   content: Text(
-                                    '✓ Đã thêm ${nameController.text.trim()} vào sổ điểm danh (${status.label}: ${noteController.text})',
+                                    'Đã thêm ${nameController.text.trim()} vào sổ điểm danh (${status.label}: ${noteController.text})',
                                   ),
                                 ),
                               );
@@ -995,7 +988,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                             ),
                             icon: const Icon(Icons.person_add, size: 16),
-                            label: const Text('Thêm Học Sinh', style: TextStyle(fontWeight: FontWeight.w800)),
+                            label: const Text('Thêm học sinh', style: TextStyle(fontWeight: FontWeight.w600)),
                           ),
                         ],
                       ),
@@ -1022,7 +1015,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
           value,
           style: TextStyle(
             fontSize: 16,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w600,
             color: color,
           ),
         ),
@@ -1038,7 +1031,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Center(
@@ -1047,10 +1040,10 @@ class _AttendanceScreenState extends State<AttendanceScreen>
           child: Column(
             children: [
               Text(
-                'Mã QR Điểm Danh Bảo Mật Trực Tiếp',
+                'Mã QR điểm danh bảo mật trực tiếp',
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -1058,7 +1051,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               Text(
                 'Mã QR tự động đổi sau mỗi 15 giây để chống gửi ảnh điểm danh hộ.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                style: TextStyle(fontSize: 13, color: AppColors.textMuted),
               ),
               const SizedBox(height: 24),
 
@@ -1067,14 +1060,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.mossGlow,
-                      blurRadius: 30,
-                      spreadRadius: 4,
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(16),
                 ),
                 child: QrImageView(
                   data: _qrPayload,
@@ -1090,13 +1076,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.timer_outlined, color: AppColors.mossAccent, size: 18),
+                  Icon(Icons.timer_outlined, color: AppColors.textMuted, size: 18),
                   const SizedBox(width: 8),
                   Text(
                     'Mã mới sau: ${_qrCountdown}s',
                     style: TextStyle(
                       fontSize: 14,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.mossLight,
                     ),
                   ),
@@ -1125,7 +1111,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Center(
@@ -1136,13 +1122,13 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.face_retouching_natural, color: AppColors.mossAccent, size: 24),
+                  Icon(Icons.face_retouching_natural, color: AppColors.textMuted, size: 24),
                   SizedBox(width: 8),
                   Text(
-                    'Nhận Diện Khuôn Mặt AI (Face ID Camera)',
+                    'Nhận diện khuôn mặt AI (Face ID camera)',
                     style: TextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
                     ),
                   ),
@@ -1152,7 +1138,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               Text(
                 'Camera AI quét nhận diện học sinh khi bước vào cửa lớp (Tốc độ 0.2s - Độ chính xác 99.8%)',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                style: TextStyle(fontSize: 13, color: AppColors.textMuted),
               ),
               const SizedBox(height: 24),
 
@@ -1162,7 +1148,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 width: double.infinity,
                 decoration: BoxDecoration(
                   color: AppColors.canvas,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: AppColors.mossAccent.withOpacity(0.5), width: 1.5),
                 ),
                 child: Stack(
@@ -1177,7 +1163,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                         border: Border.all(color: AppColors.mossAccent, width: 2),
                         borderRadius: BorderRadius.circular(16),
                       ),
-                      child: const Align(
+                      child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Padding(
                           padding: EdgeInsets.all(6),
@@ -1185,9 +1171,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                             'Trần Bảo Châu\n99.4% Match',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 10.5,
+                              fontSize: 11,
                               color: AppColors.mossAccent,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w500,
                               backgroundColor: Colors.black87,
                             ),
                           ),
@@ -1199,9 +1185,9 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                       right: 14,
                       child: Row(
                         children: [
-                          Icon(Icons.fiber_manual_record, color: Colors.red, size: 12),
+                          Icon(Icons.fiber_manual_record, color: AppColors.danger, size: 12),
                           SizedBox(width: 6),
-                          Text('LIVE 60FPS', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold)),
+                          Text('Live 60FPS', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500)),
                         ],
                       ),
                     ),
@@ -1212,7 +1198,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               ElevatedButton.icon(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('✓ Điểm danh Face ID thành công cho Trần Bảo Châu!')),
+                    const SnackBar(content: Text('Điểm danh Face ID thành công cho Trần Bảo Châu')),
                   );
                 },
                 style: ElevatedButton.styleFrom(
@@ -1220,7 +1206,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 ),
                 icon: const Icon(Icons.camera_alt, size: 16),
-                label: const Text('Bật Camera Điểm Danh Tự Động'),
+                label: const Text('Bật camera điểm danh tự động'),
               ),
             ],
           ),

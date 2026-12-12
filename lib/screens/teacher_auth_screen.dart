@@ -71,7 +71,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
     'Lịch Sử',
     'Tin Học',
     'Địa Lý',
-    'Khoa Học Tự Nhiên',
+    'Khoa học tự nhiên',
   ];
 
   @override
@@ -168,8 +168,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                '🎉 Chúc mừng Thầy/Cô $name đã đăng ký thành công tài khoản giáo viên!',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                'Chúc mừng Thầy/Cô $name đã đăng ký thành công tài khoản giáo viên',
+                style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
               ),
             ),
           ],
@@ -205,7 +205,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         backgroundColor: AppColors.mossDeep,
-        content: Text('✓ Đăng nhập thành công! Chào mừng ${service.currentTeacher?.name} trở lại Studio.'),
+        content: Text('Đăng nhập thành công. Chào mừng ${service.currentTeacher?.name} trở lại Studio.'),
       ),
     );
 
@@ -267,12 +267,12 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
         ),
         content: Row(
           children: [
-            Icon(Icons.school, color: AppColors.mossAccent),
+            Icon(Icons.school, color: AppColors.textMuted),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                '🎉 Đăng ký thành công học sinh $name ($code - $_selectedStuClass)! Sẵn sàng làm bài thi & bài tập.',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                'Đăng ký thành công học sinh $name ($code - $_selectedStuClass). Sẵn sàng làm bài thi & bài tập.',
+                style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.white),
               ),
             ),
           ],
@@ -309,7 +309,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         backgroundColor: AppColors.mossDeep,
-        content: Text('✓ Đăng nhập thành công học sinh ${service.currentStudent?.name}! Đang mở Cổng làm bài thi & bài tập.'),
+        content: Text('Đăng nhập thành công học sinh ${service.currentStudent?.name}. Đang mở Cổng làm bài thi & bài tập.'),
       ),
     );
 
@@ -324,15 +324,15 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
   void _showError(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        backgroundColor: const Color(0xFF451A1A),
+        backgroundColor: const Color(0xFF3A1F1D),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: Color(0xFFEF4444)),
+          side: const BorderSide(color: Color(0xFFD64545)),
         ),
         content: Row(
           children: [
-            const Icon(Icons.error_outline, color: Color(0xFFEF4444)),
+            const Icon(Icons.error_outline, color: Color(0xFFD64545)),
             const SizedBox(width: 10),
             Expanded(child: Text(message, style: const TextStyle(color: Colors.white))),
           ],
@@ -368,13 +368,6 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             color: AppColors.card,
             borderRadius: BorderRadius.circular(isMobile ? 18 : 24),
             border: Border.all(color: AppColors.borderLight, width: 1.5),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x66000000),
-                blurRadius: 30,
-                offset: Offset(0, 10),
-              ),
-            ],
           ),
           child: Stack(
             children: [
@@ -391,9 +384,6 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                           gradient: AppColors.primaryGradient,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: AppColors.mossAccent),
-                          boxShadow: [
-                            BoxShadow(color: AppColors.mossGlow, blurRadius: 14),
-                          ],
                         ),
                         child: Icon(
                           _isStudentRole ? Icons.school : Icons.person_pin,
@@ -407,20 +397,19 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                         children: [
                           Text(
                             _isStudentRole
-                                ? 'CỔNG TÀI KHOẢN HỌC SINH'
-                                : 'STUDIO XÁC THỰC GIÁO VIÊN',
+                                ? 'Cổng tài khoản học sinh'
+                                : 'Studio xác thực giáo viên',
                             style: TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
-                              letterSpacing: 0.5,
                             ),
                           ),
                           Text(
                             _isStudentRole
                                 ? 'Đăng ký vào làm bài thi & bài tập giáo viên giao'
                                 : 'Đăng ký quản lý lớp, soạn đề & tự động chấm bài thi AI',
-                            style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                            style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                           ),
                         ],
                       ),
@@ -446,13 +435,10 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                             borderRadius: BorderRadius.circular(10),
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(vertical: 9),
+                              padding: const EdgeInsets.symmetric(vertical: 8),
                               decoration: BoxDecoration(
                                 color: !_isStudentRole ? AppColors.mossPrimary : Colors.transparent,
                                 borderRadius: BorderRadius.circular(10),
-                                boxShadow: !_isStudentRole
-                                    ? [BoxShadow(color: AppColors.mossGlow, blurRadius: 8)]
-                                    : null,
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -464,10 +450,10 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    '👨‍🏫 Tôi Là Giáo Viên',
+                                    'Tôi là giáo viên',
                                     style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
                                       color: !_isStudentRole ? Colors.white : AppColors.textMuted,
                                     ),
                                   ),
@@ -484,13 +470,10 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                             borderRadius: BorderRadius.circular(10),
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 200),
-                              padding: const EdgeInsets.symmetric(vertical: 9),
+                              padding: const EdgeInsets.symmetric(vertical: 8),
                               decoration: BoxDecoration(
                                 color: _isStudentRole ? AppColors.mossPrimary : Colors.transparent,
                                 borderRadius: BorderRadius.circular(10),
-                                boxShadow: _isStudentRole
-                                    ? [BoxShadow(color: AppColors.mossGlow, blurRadius: 8)]
-                                    : null,
                               ),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -502,10 +485,10 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                                   ),
                                   const SizedBox(width: 8),
                                   Text(
-                                    '🎓 Tôi Là Học Sinh',
+                                    'Tôi là học sinh',
                                     style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 13,
                                       color: _isStudentRole ? Colors.white : AppColors.textMuted,
                                     ),
                                   ),
@@ -539,17 +522,17 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                       dividerColor: Colors.transparent,
                       labelColor: AppColors.mossLight,
                       unselectedLabelColor: AppColors.textMuted,
-                      labelStyle: TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+                      labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                       tabs: [
                         Tab(
                           text: _isStudentRole
-                              ? '✨ Đăng Ký Học Sinh Mới'
-                              : '✨ Đăng Ký Giáo Viên',
+                              ? 'Đăng ký học sinh mới'
+                              : 'Đăng ký giáo viên',
                         ),
                         Tab(
                           text: _isStudentRole
-                              ? '🔐 Học Sinh Đăng Nhập'
-                              : '🔐 Đăng Nhập Giáo Viên',
+                              ? 'Học sinh đăng nhập'
+                              : 'Đăng nhập giáo viên',
                         ),
                       ],
                     ),
@@ -613,7 +596,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Họ và tên học sinh *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Họ và tên học sinh *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _stuNameController,
@@ -630,7 +613,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Mã học sinh / SBD *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Mã học sinh / SBD *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _stuCodeController,
@@ -652,7 +635,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Lớp học *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Lớp học *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -666,7 +649,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                             value: _selectedStuClass,
                             dropdownColor: AppColors.card,
                             isExpanded: true,
-                            style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.bold),
+                            style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
                             items: service.availableClasses
                                 .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                                 .toList(),
@@ -684,7 +667,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('SĐT nhận Zalo báo điểm *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('SĐT nhận Zalo báo điểm *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _stuPhoneController,
@@ -701,7 +684,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             ),
             const SizedBox(height: 14),
 
-            Text('Trường học đang theo học', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Text('Trường học đang theo học', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
             const SizedBox(height: 6),
             TextField(
               controller: _stuSchoolController,
@@ -718,7 +701,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Mật khẩu đăng nhập *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Mật khẩu đăng nhập *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _stuPasswordController,
@@ -736,7 +719,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Nhập lại mật khẩu *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Nhập lại mật khẩu *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _stuConfirmPasswordController,
@@ -763,12 +746,12 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   foregroundColor: AppColors.background,
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  elevation: 4,
+                  elevation: 0,
                 ),
                 icon: Icon(Icons.school, size: 20),
                 label: Text(
-                  '🚀 Đăng Ký Tài Khoản Học Sinh & Vào Làm Bài Ngay',
-                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
+                  'Đăng ký tài khoản học sinh & vào làm bài ngay',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                 ),
               ),
             ),
@@ -808,7 +791,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Mã học sinh hoặc Số điện thoại *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Text('Mã học sinh hoặc Số điện thoại *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
             const SizedBox(height: 6),
             TextField(
               controller: _stuLoginCodeController,
@@ -819,7 +802,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             ),
             const SizedBox(height: 14),
 
-            Text('Mật khẩu tài khoản *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Text('Mật khẩu tài khoản *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
             const SizedBox(height: 6),
             TextField(
               controller: _stuLoginPasswordController,
@@ -844,11 +827,11 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.flash_on, color: AppColors.mossAccent, size: 15),
+                      Icon(Icons.flash_on, color: AppColors.textMuted, size: 15),
                       SizedBox(width: 6),
                       Text(
                         'Tài khoản học sinh có sẵn trong lớp:',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.mossLight),
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.mossLight),
                       ),
                     ],
                   ),
@@ -863,7 +846,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                           _stuLoginPasswordController.text = s.password;
                         },
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
                             color: AppColors.card,
                             borderRadius: BorderRadius.circular(8),
@@ -871,7 +854,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                           ),
                           child: Text(
                             '${s.name} (${s.code})',
-                            style: TextStyle(fontSize: 11, color: AppColors.textPrimary, fontWeight: FontWeight.bold),
+                            style: TextStyle(fontSize: 11, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
                           ),
                         ),
                       );
@@ -895,8 +878,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                 ),
                 icon: Icon(Icons.login, size: 20),
                 label: Text(
-                  '⚡ Đăng Nhập & Vào Làm Bài Thi / Bài Tập',
-                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
+                  'Đăng nhập & vào làm bài thi / bài tập',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                 ),
               ),
             ),
@@ -941,7 +924,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Họ và tên giáo viên *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Họ và tên giáo viên *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _nameController,
@@ -958,7 +941,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Số điện thoại (Zalo) *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Số điện thoại (Zalo) *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _phoneController,
@@ -981,7 +964,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Email trường / cá nhân *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Email trường / cá nhân *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _emailController,
@@ -999,7 +982,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Môn giảng dạy chính *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Môn giảng dạy chính *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -1013,7 +996,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                             value: _selectedSubject,
                             dropdownColor: AppColors.card,
                             isExpanded: true,
-                            style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.bold),
+                            style: TextStyle(color: AppColors.textPrimary, fontSize: 13, fontWeight: FontWeight.w500),
                             items: subjects
                                 .map((s) => DropdownMenuItem(value: s, child: Text(s)))
                                 .toList(),
@@ -1030,7 +1013,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             ),
             const SizedBox(height: 14),
 
-            Text('Trường học / Trung tâm bồi dưỡng', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Text('Trường học / Trung tâm bồi dưỡng', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
             const SizedBox(height: 6),
             TextField(
               controller: _schoolController,
@@ -1047,7 +1030,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Mật khẩu bảo mật *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Mật khẩu bảo mật *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _passwordController,
@@ -1065,7 +1048,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Xác nhận mật khẩu *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+                      Text('Xác nhận mật khẩu *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
                       const SizedBox(height: 6),
                       TextField(
                         controller: _confirmPasswordController,
@@ -1095,8 +1078,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                 ),
                 icon: Icon(Icons.rocket_launch, size: 20),
                 label: Text(
-                  '🚀 Đăng Ký Tài Khoản & Bắt Đầu Dùng Studio',
-                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
+                  'Đăng ký tài khoản & bắt đầu dùng Studio',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                 ),
               ),
             ),
@@ -1135,7 +1118,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Email hoặc Số điện thoại giáo viên *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Text('Email hoặc Số điện thoại giáo viên *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
             const SizedBox(height: 6),
             TextField(
               controller: _loginEmailController,
@@ -1146,7 +1129,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
             ),
             const SizedBox(height: 14),
 
-            Text('Mật khẩu *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
+            Text('Mật khẩu *', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary)),
             const SizedBox(height: 6),
             TextField(
               controller: _loginPasswordController,
@@ -1175,7 +1158,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                 TextButton(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Mã OTP xác thực đặt lại mật khẩu đã được gửi đến Zalo số điện thoại!')),
+                      const SnackBar(content: Text('Mã OTP xác thực đặt lại mật khẩu đã được gửi đến Zalo số điện thoại')),
                     );
                   },
                   child: Text('Quên mật khẩu?', style: TextStyle(fontSize: 12, color: AppColors.mossAccent)),
@@ -1194,7 +1177,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
               ),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline, size: 16, color: AppColors.mossAccent),
+                  Icon(Icons.info_outline, size: 16, color: AppColors.textMuted),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -1207,7 +1190,7 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                       _loginEmailController.text = service.currentTeacher?.email ?? 'hung.nguyen@thptchuyen.edu.vn';
                       _loginPasswordController.text = '123456';
                     },
-                    child: Text('Điền mẫu', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.mossLight)),
+                    child: Text('Điền mẫu', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.mossLight)),
                   ),
                 ],
               ),
@@ -1227,8 +1210,8 @@ class _TeacherAuthScreenState extends State<TeacherAuthScreen>
                 ),
                 icon: Icon(Icons.login, size: 20),
                 label: Text(
-                  '⚡ Đăng Nhập Studio Giáo Viên',
-                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
+                  'Đăng nhập Studio giáo viên',
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
                 ),
               ),
             ),

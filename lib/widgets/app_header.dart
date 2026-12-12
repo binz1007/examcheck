@@ -18,8 +18,8 @@ class AppHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.onQuickAction,
-    this.quickActionLabel = '⚡ Chấm Bài Mới',
-    this.quickActionIcon = Icons.document_scanner,
+    this.quickActionLabel = 'Chấm bài',
+    this.quickActionIcon = Icons.document_scanner_outlined,
     this.onNavigateToStudentPortal,
     this.onNavigateToTeacherStudio,
     this.isStudentPortalActive = false,
@@ -33,28 +33,21 @@ class AppHeader extends StatelessWidget {
 
     if (isMobile) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: AppColors.background,
-          border: Border(bottom: BorderSide(color: AppColors.border, width: 1.2)),
+          border: Border(bottom: BorderSide(color: AppColors.border)),
         ),
         child: SafeArea(
           bottom: false,
           child: Row(
             children: [
-              // Drawer Menu Hamburger Button
-              IconButton(
-                icon: Icon(Icons.menu_rounded, color: AppColors.mossAccent, size: 24),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                tooltip: 'Mở danh mục chức năng',
-                onPressed: () {
-                  Scaffold.of(context).openDrawer();
-                },
+              _iconButton(
+                icon: Icons.menu,
+                tooltip: 'Menu',
+                onPressed: () => Scaffold.of(context).openDrawer(),
               ),
-              const SizedBox(width: 10),
-
-              // Title & Room info
+              const SizedBox(width: 8),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,55 +58,34 @@ class AppHeader extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.textPrimary,
                       ),
                     ),
                     Text(
-                      isStudentPortalActive ? '🎓 Phòng Thi Trực Tuyến' : '👨‍🏫 ${service.selectedClass} · Studio',
+                      isStudentPortalActive ? 'Phòng thi trực tuyến' : service.selectedClass,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 11, color: AppColors.mossLight, fontWeight: FontWeight.w600),
+                      style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                   ],
                 ),
               ),
-
-              const SizedBox(width: 6),
-
-              // Student / Teacher Portal Switch Button
-              if (isStudentPortalActive)
-                IconButton(
-                  icon: Icon(Icons.dashboard_rounded, color: AppColors.mossAccent, size: 22),
-                  tooltip: 'Về Studio Giáo Viên',
-                  onPressed: onNavigateToTeacherStudio,
-                )
-              else
-                IconButton(
-                  icon: Icon(Icons.school_rounded, color: AppColors.mossAccent, size: 22),
-                  tooltip: 'Cổng Học Sinh Vào Thi',
-                  onPressed: onNavigateToStudentPortal,
-                ),
-
-              // Auth / Register Icon Button
-              IconButton(
-                icon: Icon(Icons.account_circle_outlined, color: AppColors.mossLight, size: 24),
-                tooltip: 'Đăng ký / Đăng nhập tài khoản',
+              _iconButton(
+                icon: isStudentPortalActive ? Icons.space_dashboard_outlined : Icons.school_outlined,
+                tooltip: isStudentPortalActive ? 'Về studio giáo viên' : 'Cổng học sinh',
+                onPressed: isStudentPortalActive ? onNavigateToTeacherStudio : onNavigateToStudentPortal,
+              ),
+              _iconButton(
+                icon: Icons.person_outline,
+                tooltip: 'Tài khoản',
                 onPressed: () => _openTeacherAuthModal(context, true),
               ),
-
-              // Theme Toggle Button (Sáng / Tối)
-              IconButton(
-                icon: Icon(
-                  service.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                  color: service.isDarkMode ? AppColors.cream : AppColors.teal,
-                  size: 22,
-                ),
-                tooltip: service.isDarkMode ? 'Chuyển sang Giao diện Sáng tươi tắn' : 'Chuyển sang Giao diện Tối',
-                onPressed: () {
-                  service.toggleTheme();
-                },
+              _iconButton(
+                icon: service.isDarkMode ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+                tooltip: service.isDarkMode ? 'Giao diện sáng' : 'Giao diện tối',
+                onPressed: service.toggleTheme,
               ),
             ],
           ),
@@ -122,287 +94,153 @@ class AppHeader extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+      height: 64,
+      padding: const EdgeInsets.symmetric(horizontal: 32),
       decoration: BoxDecoration(
         color: AppColors.background,
-        border: Border(bottom: BorderSide(color: AppColors.border, width: 1.2)),
+        border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
       child: Row(
         children: [
-          // Title & Subtitle
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        title,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.textPrimary,
-                          letterSpacing: -0.3,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.mossDeep,
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: AppColors.mossAccent.withValues(alpha: 0.3),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: const BoxDecoration(
-                              color: AppColors.mossAccent,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            'AI Vision 2.5',
-                            style: TextStyle(
-                              color: AppColors.mossLight,
-                              fontSize: 10.5,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.textPrimary,
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AppColors.textMuted,
-                  ),
+                  style: TextStyle(fontSize: 13, color: AppColors.textMuted),
                 ),
               ],
             ),
           ),
 
-          const SizedBox(width: 12),
+          const SizedBox(width: 16),
 
-          // Neat & Compact Class Selector Pill (Lớp 12A1...)
+          // Chọn lớp
           Container(
-            height: 38,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            height: 36,
+            padding: const EdgeInsets.only(left: 12, right: 8),
             decoration: BoxDecoration(
               color: AppColors.card,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: AppColors.mossAccent.withValues(alpha: 0.35),
-                width: 1.1,
-              ),
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: AppColors.border),
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: AppColors.mossDeep,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Icon(
-                    Icons.school_rounded,
-                    size: 13,
-                    color: AppColors.mossLight,
-                  ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: service.selectedClass,
+                isDense: true,
+                dropdownColor: AppColors.card,
+                borderRadius: BorderRadius.circular(8),
+                icon: Padding(
+                  padding: const EdgeInsets.only(left: 8),
+                  child: Icon(Icons.expand_more, color: AppColors.textMuted, size: 16),
                 ),
-                const SizedBox(width: 8),
-                DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: service.selectedClass,
-                    isDense: true,
-                    dropdownColor: AppColors.card,
-                    borderRadius: BorderRadius.circular(12),
-                    icon: const Padding(
-                      padding: EdgeInsets.only(left: 4),
-                      child: Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        color: AppColors.mossAccent,
-                        size: 16,
-                      ),
-                    ),
-                    style: TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                    items: service.availableClasses.map((c) {
-                      final isCurrent = c == service.selectedClass;
-                      return DropdownMenuItem(
-                        value: c,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              c,
-                              style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: isCurrent ? FontWeight.w800 : FontWeight.w500,
-                                color: isCurrent ? AppColors.mossAccent : AppColors.textPrimary,
-                              ),
-                            ),
-                            if (isCurrent) ...[
-                              const SizedBox(width: 8),
-                              Icon(Icons.check, size: 14, color: AppColors.mossAccent),
-                            ],
-                          ],
+                selectedItemBuilder: (context) => service.availableClasses
+                    .map((c) => Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            c,
+                            style: TextStyle(fontSize: 14, color: AppColors.textPrimary),
+                          ),
+                        ))
+                    .toList(),
+                style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
+                items: service.availableClasses.map((c) {
+                  final isCurrent = c == service.selectedClass;
+                  return DropdownMenuItem(
+                    value: c,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          c,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: isCurrent ? FontWeight.w500 : FontWeight.w400,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
-                      );
-                    }).toList(),
-                    onChanged: (newClass) {
-                      if (newClass != null) {
-                        service.selectClass(newClass);
-                      }
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(width: 10),
-
-          // Student Portal / Teacher Studio Toggle Button
-          if (isStudentPortalActive)
-            SizedBox(
-              height: 38,
-              child: ElevatedButton.icon(
-                onPressed: onNavigateToTeacherStudio,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.mossDeep,
-                  foregroundColor: AppColors.teal,
-                  side: BorderSide(color: AppColors.teal),
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                icon: Icon(Icons.dashboard_rounded, size: 15, color: AppColors.teal),
-                label: const Text(
-                  '🏫 Studio Giáo Viên',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
-                ),
-              ),
-            )
-          else
-            SizedBox(
-              height: 38,
-              child: OutlinedButton.icon(
-                onPressed: onNavigateToStudentPortal,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: AppColors.terracotta,
-                  side: const BorderSide(color: AppColors.terracotta, width: 1.2),
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                ),
-                icon: const Icon(Icons.school_rounded, size: 15, color: AppColors.terracotta),
-                label: const Text(
-                  '🎓 Cổng Thi',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
-                ),
-              ),
-            ),
-
-          const SizedBox(width: 8),
-
-          // Register / Login Button (Teacher & Student)
-          SizedBox(
-            height: 38,
-            child: OutlinedButton.icon(
-              onPressed: () => _openTeacherAuthModal(context, true),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.isDark ? AppColors.mossLight : AppColors.teal,
-                side: BorderSide(color: AppColors.border),
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-              icon: Icon(Icons.person_add_alt_1, size: 15, color: AppColors.isDark ? AppColors.mossAccent : AppColors.teal),
-              label: const Text(
-                'Tài Khoản',
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+                        if (isCurrent) ...[
+                          const SizedBox(width: 8),
+                          Icon(Icons.check, size: 16, color: AppColors.mossAccent),
+                        ],
+                      ],
+                    ),
+                  );
+                }).toList(),
+                onChanged: (newClass) {
+                  if (newClass != null) service.selectClass(newClass);
+                },
               ),
             ),
           ),
 
           const SizedBox(width: 8),
 
-          // Theme Toggle Button (Giao diện Sáng ☀️ / Tối 🌙)
-          SizedBox(
-            height: 38,
-            child: OutlinedButton.icon(
-              onPressed: () {
-                service.toggleTheme();
-              },
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.textPrimary,
-                backgroundColor: AppColors.cardHover,
-                side: BorderSide(color: AppColors.border),
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-              icon: Icon(
-                service.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                size: 15,
-                color: service.isDarkMode ? AppColors.cream : AppColors.teal,
-              ),
-              label: Text(
-                service.isDarkMode ? '☀️ Sáng' : '🌙 Tối',
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
-              ),
+          // Chuyển giữa studio giáo viên và cổng học sinh: liên kết chữ, không phải nút thứ hai
+          TextButton(
+            onPressed: isStudentPortalActive ? onNavigateToTeacherStudio : onNavigateToStudentPortal,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.textSecondary,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              minimumSize: const Size(0, 36),
             ),
+            child: Text(isStudentPortalActive ? 'Studio giáo viên' : 'Cổng học sinh'),
+          ),
+
+          _iconButton(
+            icon: Icons.person_outline,
+            tooltip: 'Tài khoản',
+            onPressed: () => _openTeacherAuthModal(context, true),
+          ),
+          _iconButton(
+            icon: service.isDarkMode ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
+            tooltip: service.isDarkMode ? 'Giao diện sáng' : 'Giao diện tối',
+            onPressed: service.toggleTheme,
           ),
 
           const SizedBox(width: 8),
 
-          // Primary Quick Action Button
           SizedBox(
-            height: 38,
+            height: 36,
             child: ElevatedButton.icon(
               onPressed: onQuickAction,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.teal,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                elevation: 2,
-              ),
-              icon: Icon(quickActionIcon, size: 15, color: Colors.white),
-              label: Text(
-                quickActionLabel,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12.5,
-                  color: Colors.white,
-                ),
-              ),
+              icon: Icon(quickActionIcon, size: 16),
+              label: Text(quickActionLabel),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _iconButton({
+    required IconData icon,
+    required String tooltip,
+    VoidCallback? onPressed,
+  }) {
+    return IconButton(
+      onPressed: onPressed,
+      tooltip: tooltip,
+      icon: Icon(icon, size: 18, color: AppColors.textSecondary),
+      style: IconButton.styleFrom(
+        minimumSize: const Size(36, 36),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        hoverColor: AppColors.cardHover,
       ),
     );
   }

@@ -28,7 +28,7 @@ class ExamCheckApp extends StatelessWidget {
       animation: DataService(),
       builder: (context, _) {
         return MaterialApp(
-          title: 'EXAMCHECK AI • Hệ Thống Chấm Bài Tự Động & Quản Lý Lớp Học',
+          title: 'ExamCheck · Chấm bài và quản lý lớp học',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.themeData,
           home: const MainLayoutScreen(),
@@ -51,7 +51,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   bool _isSidebarCollapsed = false;
 
   // Draggable Chatbox Button state (Tự do kéo thả dọc theo mép ngoài cùng bên phải)
-  double _chatButtonY = 460.0;
+  double _chatButtonY = double.infinity; // mặc định nằm sát đáy, không che nội dung
   double _chatButtonRight = 16.0;
   bool _isDraggingChatButton = false;
   double _totalDragDistance = 0.0;
@@ -73,29 +73,29 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   }
 
   final List<String> _pageTitles = [
-    'Tổng Quan Studio Giảng Dạy',
-    'AI Chấm Bài Tự Động (OMR & Tự Luận)',
-    'Soạn Đề 1-Click & Thư Viện Đề Thi',
-    'Điểm Danh Thông Minh & Báo Zalo',
-    'Quản Lý Học Sinh & Sổ Liên Lạc',
-    'Sổ Thu Học Phí & Mã VietQR Tự Động',
-    'Phân Tích Phổ Điểm & Báo Cáo Sư Phạm',
-    'Cài Đặt Hệ Thống & Tích Hợp AI Engine',
-    'Cổng Học Sinh Làm Bài Thi Online',
-    'EduBot AI • Trợ Lý Giáo Dục & Ôn Thi (Chỉ Kiến Thức Học Đường)',
+    'Tổng quan',
+    'Chấm bài',
+    'Soạn đề và thư viện',
+    'Điểm danh',
+    'Học sinh và lớp học',
+    'Học phí',
+    'Phân tích phổ điểm',
+    'Cài đặt',
+    'Cổng học sinh thi',
+    'EduBot',
   ];
 
   final List<String> _pageSubtitles = [
-    'Studio 1 Chạm — Quản lý lớp học và chấm bài trên một màn hình',
-    'Nhận diện phiếu tô OMR 0.3s & Chấm bài tự luận đối chiếu barem điểm',
-    'Ngân hàng đề thi chuẩn ma trận BGD và trợ lý AI sinh đề trắc nghiệm',
-    'Điểm danh 1 chạm, quét QR code động và nhận diện khuôn mặt Face AI',
-    'Hồ sơ học bạ điện tử, theo dõi tiến độ và đánh giá năng lực học sinh',
-    'Tự động tính học phí theo buổi học thực tế và tạo mã chuyển khoản VietQR',
-    'Phổ điểm chuẩn Bell Curve, phát hiện câu hỏi bẫy và tối ưu chất lượng',
-    'Cấu hình mô hình Gemini Pro Vision, OpenAI, Zalo OA và bảo mật thi',
-    'Phòng thi trực tuyến thời gian thực, đồng hồ đếm ngược và nhận kết quả AI tức thì',
-    'Giải bài tập, công thức môn học, định hướng đại học • Khiên an toàn nghiêm cấm chính trị, tôn giáo, giới tính',
+    'Lớp học, bài chấm và học phí trên một màn hình',
+    'Phiếu trắc nghiệm OMR và bài tự luận đối chiếu barem',
+    'Đề theo ma trận của Bộ GD&ĐT, soạn nhanh bằng AI',
+    'Điểm danh bằng QR động hoặc nhận diện khuôn mặt',
+    'Học bạ điện tử, tiến độ và năng lực từng học sinh',
+    'Tính theo buổi học thực tế, thu qua mã VietQR',
+    'Phân bố điểm, câu hỏi gây nhầm lẫn và chất lượng đề',
+    'Mô hình AI, Zalo OA và bảo mật phòng thi',
+    'Phòng thi trực tuyến có đồng hồ đếm ngược và kết quả ngay sau khi nộp',
+    'Trợ lý học tập, chỉ trả lời kiến thức học đường',
   ];
 
   void _onNavigate(int index) {
@@ -108,7 +108,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     if (_currentIndex == 1) {
       // Already on AI grading
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('⚡ Đang ở Studio Chấm Bài AI! Bấm nút "Quét & Chấm Thử AI" để trải nghiệm.')),
+        const SnackBar(content: Text('Bạn đang ở màn Chấm bài. Bấm "Quét và chấm thử" để bắt đầu')),
       );
     } else {
       setState(() => _currentIndex = 1);
@@ -157,7 +157,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                           title: _pageTitles[_currentIndex],
                           subtitle: _pageSubtitles[_currentIndex],
                           onQuickAction: _handleQuickAction,
-                          quickActionLabel: _currentIndex == 1 ? 'Quét Phiếu Mới' : '⚡ Chấm Bài AI',
+                          quickActionLabel: _currentIndex == 1 ? 'Quét phiếu mới' : 'Chấm bài',
                           onNavigateToStudentPortal: () => _onNavigate(8),
                           onNavigateToTeacherStudio: () => _onNavigate(0),
                           isStudentPortalActive: _currentIndex == 8,
@@ -228,64 +228,35 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                       onTap: () {
                         EducationalChatScreen.showAsDialog(context);
                       },
-                      child: AnimatedScale(
-                        scale: _isDraggingChatButton ? 1.08 : 1.0,
+                      child: AnimatedContainer(
                         duration: const Duration(milliseconds: 150),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: _isDraggingChatButton
-                                  ? [AppColors.cream, AppColors.cyan]
-                                  : [AppColors.cyan, AppColors.teal],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            ),
-                            borderRadius: BorderRadius.circular(30),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.mossAccent.withOpacity(_isDraggingChatButton ? 0.6 : 0.35),
-                                blurRadius: _isDraggingChatButton ? 20 : 12,
-                                spreadRadius: _isDraggingChatButton ? 3 : 1,
-                                offset: const Offset(0, 4),
-                              ),
-                            ],
-                            border: Border.all(
-                              color: Colors.white.withOpacity(0.4),
-                              width: 1.5,
-                            ),
+                        curve: Curves.easeOutCubic,
+                        height: 40,
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: AppColors.card,
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: _isDraggingChatButton ? AppColors.mossAccent : AppColors.border,
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.drag_indicator_rounded,
-                                size: 16,
-                                color: AppColors.background.withOpacity(0.75),
+                          boxShadow: const [
+                            BoxShadow(color: Color(0x0F000000), blurRadius: 24, offset: Offset(0, 8)),
+                          ],
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.forum_outlined, size: 16, color: AppColors.mossAccent),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Hỏi EduBot',
+                              style: TextStyle(
+                                color: AppColors.textPrimary,
+                                fontWeight: FontWeight.w500,
+                                fontSize: 14,
                               ),
-                              const SizedBox(width: 4),
-                              Icon(
-                                Icons.school_rounded,
-                                size: 18,
-                                color: AppColors.background,
-                              ),
-                              const SizedBox(width: 6),
-                              Text(
-                                'AI Học Tập',
-                                style: TextStyle(
-                                  color: AppColors.background,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 13,
-                                  letterSpacing: 0.3,
-                                ),
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '🛡️',
-                                style: TextStyle(fontSize: 12),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),

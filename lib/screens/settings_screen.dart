@@ -44,15 +44,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   color: AppColors.card,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.border, width: 1.2),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isDark ? const Color(0x30000000) : const Color(0x0A007979),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.border, width: 1),
                 ),
                 child: Row(
                   children: [
@@ -71,17 +64,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Cài Đặt Hệ Thống & Tích Hợp AI Engine',
+                            'Cài đặt hệ thống & tích hợp AI engine',
                             style: TextStyle(
                               fontSize: 17,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
                             ),
                           ),
-                          const SizedBox(height: 3),
+                          const SizedBox(height: 4),
                           Text(
                             'Tùy biến mô hình nhận diện phiếu thi, API Keys, kết nối Zalo OA và chế độ giao diện',
-                            style: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                            style: TextStyle(fontSize: 13, color: AppColors.textMuted),
                           ),
                         ],
                       ),
@@ -97,28 +90,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   color: AppColors.card,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.border, width: 1.2),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isDark ? const Color(0x30000000) : const Color(0x0A007979),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.border, width: 1),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.palette_outlined, size: 20, color: AppColors.teal),
+                        Icon(Icons.palette_outlined, size: 20, color: AppColors.textMuted),
                         const SizedBox(width: 8),
                         Text(
-                          'Giao Diện & Màu Sắc Hệ Thống',
+                          'Giao diện & màu sắc hệ thống',
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
                         ),
@@ -158,10 +144,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFFE2AF).withOpacity(0.5),
+                                      color: const Color(0xFFEFE9DE).withOpacity(0.5),
                                       shape: BoxShape.circle,
                                     ),
-                                    child: const Icon(Icons.light_mode_rounded, color: Color(0xFFE37434), size: 20),
+                                    child: const Icon(Icons.light_mode_rounded, color: Color(0xFFC2551F), size: 20),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
@@ -169,10 +155,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '☀️ Giao Diện Sáng (Light)',
+                                          'Giao diện sáng (Light)',
                                           style: TextStyle(
-                                            fontSize: 13.5,
-                                            fontWeight: FontWeight.w800,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
                                             color: AppColors.textPrimary,
                                           ),
                                         ),
@@ -219,10 +205,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFF004343),
+                                      color: const Color(0xFF262421),
                                       shape: BoxShape.circle,
                                     ),
-                                    child: const Icon(Icons.dark_mode_rounded, color: Color(0xFF5ED4D4), size: 20),
+                                    child: const Icon(Icons.dark_mode_rounded, color: Color(0xFF3AA9A2), size: 20),
                                   ),
                                   const SizedBox(width: 12),
                                   Expanded(
@@ -230,10 +216,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          '🌙 Giao Diện Tối (Dark)',
+                                          'Giao diện tối (Dark)',
                                           style: TextStyle(
-                                            fontSize: 13.5,
-                                            fontWeight: FontWeight.w800,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w600,
                                             color: AppColors.textPrimary,
                                           ),
                                         ),
@@ -265,26 +251,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   color: AppColors.card,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.border, width: 1.2),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isDark ? const Color(0x30000000) : const Color(0x0A007979),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.border, width: 1),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.psychology_outlined, size: 20, color: AppColors.teal),
+                        Icon(Icons.psychology_outlined, size: 20, color: AppColors.textMuted),
                         const SizedBox(width: 8),
                         Text(
                           '1. AI Vision Model (Bộ Xử Lý Thị Giác Chấm Thi)',
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                         ),
                       ],
                     ),
@@ -292,13 +271,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     DropdownButtonFormField<String>(
                       value: _selectedAiModel,
                       dropdownColor: AppColors.card,
-                      style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textPrimary),
                       decoration: InputDecoration(
                         labelText: 'Mô hình AI chủ đạo',
                         labelStyle: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                         filled: true,
-                        fillColor: isDark ? AppColors.canvas : const Color(0xFFF7FCFC),
-                        prefixIcon: Icon(Icons.hub_outlined, color: AppColors.teal, size: 20),
+                        fillColor: isDark ? AppColors.canvas : const Color(0xFFF6F5F2),
+                        prefixIcon: Icon(Icons.hub_outlined, color: AppColors.textMuted, size: 20),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -317,7 +296,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         'Gemini 2.5 Pro Vision (Khuyên dùng)',
                         'OpenAI GPT-4o Omni Vision',
                         'Anthropic Claude 3.5 Sonnet',
-                        'On-Device OpenCV High-Speed OMR',
+                        'On-device OpenCV high-speed OMR',
                       ].map((m) => DropdownMenuItem(value: m, child: Text(m))).toList(),
                       onChanged: (v) => setState(() => _selectedAiModel = v!),
                     ),
@@ -325,13 +304,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     TextField(
                       controller: _apiKeyController,
                       obscureText: true,
-                      style: TextStyle(fontSize: 13.5, color: AppColors.textPrimary, fontFamily: 'monospace'),
+                      style: TextStyle(fontSize: 14, color: AppColors.textPrimary, fontFamily: 'monospace'),
                       decoration: InputDecoration(
                         labelText: 'API Secret Key',
                         labelStyle: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                         filled: true,
-                        fillColor: isDark ? AppColors.canvas : const Color(0xFFF7FCFC),
-                        prefixIcon: Icon(Icons.key_outlined, color: AppColors.teal, size: 20),
+                        fillColor: isDark ? AppColors.canvas : const Color(0xFFF6F5F2),
+                        prefixIcon: Icon(Icons.key_outlined, color: AppColors.textMuted, size: 20),
                         suffixIcon: Icon(Icons.visibility_off, color: AppColors.textMuted, size: 18),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         border: OutlineInputBorder(
@@ -359,39 +338,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   color: AppColors.card,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AppColors.border, width: 1.2),
-                  boxShadow: [
-                    BoxShadow(
-                      color: isDark ? const Color(0x30000000) : const Color(0x0A007979),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.border, width: 1),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.share_outlined, size: 20, color: AppColors.teal),
+                        Icon(Icons.share_outlined, size: 20, color: AppColors.textMuted),
                         const SizedBox(width: 8),
                         Text(
-                          '2. Tích Hợp Zalo OA & Sổ Liên Lạc Phụ Huynh',
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
+                          '2. Tích hợp Zalo OA & sổ liên lạc phụ huynh',
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
                     TextField(
                       controller: _zaloOaController,
-                      style: TextStyle(fontSize: 13.5, color: AppColors.textPrimary),
+                      style: TextStyle(fontSize: 14, color: AppColors.textPrimary),
                       decoration: InputDecoration(
                         labelText: 'Zalo Official Account ID',
                         labelStyle: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                         filled: true,
-                        fillColor: isDark ? AppColors.canvas : const Color(0xFFF7FCFC),
-                        prefixIcon: Icon(Icons.chat_bubble_outline_rounded, color: AppColors.teal, size: 20),
+                        fillColor: isDark ? AppColors.canvas : const Color(0xFFF6F5F2),
+                        prefixIcon: Icon(Icons.chat_bubble_outline_rounded, color: AppColors.textMuted, size: 20),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -414,11 +386,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       activeColor: AppColors.teal,
                       title: Text(
                         'Tự động gửi thông báo điểm & điểm danh cho phụ huynh qua Zalo',
-                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
                       ),
                       subtitle: Text(
                         'Gửi tức thì khi giáo viên lưu điểm danh hoặc khóa sổ điểm',
-                        style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                        style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                       ),
                       onChanged: (v) => setState(() => _enableAutoZalo = v),
                     ),
@@ -429,11 +401,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       activeColor: AppColors.teal,
                       title: Text(
                         'Giám sát chống gian lận trong các bài thi online',
-                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
                       ),
                       subtitle: Text(
                         'Ghi log mỗi khi học sinh chuyển tab hoặc thoát toàn màn hình',
-                        style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                        style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                       ),
                       onChanged: (v) => setState(() => _enableAntiCheating = v),
                     ),
@@ -444,11 +416,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       activeColor: AppColors.teal,
                       title: Text(
                         'Kích hoạt nhận diện chữ viết tay tiếng Việt tự luận (OCR V-Handwriting)',
-                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w600),
+                        style: TextStyle(fontSize: 13, color: AppColors.textPrimary, fontWeight: FontWeight.w500),
                       ),
                       subtitle: Text(
                         'Tự động trích xuất nội dung bài làm văn và đối chiếu barem điểm',
-                        style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                        style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                       ),
                       onChanged: (v) => setState(() => _enableOcrHandwriting = v),
                     ),
@@ -464,20 +436,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: ElevatedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('✓ Đã lưu cài đặt hệ thống & cấu hình AI Engine thành công!')),
+                      const SnackBar(content: Text('Đã lưu cài đặt hệ thống & cấu hình AI Engine thành công')),
                     );
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.teal,
                     foregroundColor: Colors.white,
-                    elevation: 2,
+                    elevation: 0,
                     padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   icon: const Icon(Icons.check, size: 18, color: Colors.white),
                   label: const Text(
-                    'Lưu Tất Cả Cài Đặt',
-                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5, color: Colors.white),
+                    'Lưu tất cả cài đặt',
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: Colors.white),
                   ),
                 ),
               ),

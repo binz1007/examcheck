@@ -25,22 +25,22 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: AppColors.card,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
             child: Row(
               children: [
-                Icon(Icons.insights, color: AppColors.mossAccent, size: 24),
+                Icon(Icons.insights, color: AppColors.textMuted, size: 24),
                 SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Phân Tích Phổ Điểm & Báo Cáo Chất Lượng Học Tập AI',
+                        'Phân tích phổ điểm & báo cáo chất lượng học tập AI',
                         style: TextStyle(
                           fontSize: 16,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -73,7 +73,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       padding: const EdgeInsets.all(22),
                       decoration: BoxDecoration(
                         color: AppColors.card,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
@@ -83,16 +83,16 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Phổ Điểm Toàn Lớp (Thang 10)',
+                                'Phổ điểm toàn lớp (thang 10)',
                                 style: TextStyle(
                                   fontSize: 15,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   color: AppColors.textPrimary,
                                 ),
                               ),
                               Text(
                                 'Độ lệch chuẩn: 0.82 (Tốt)',
-                                style: TextStyle(fontSize: 11.5, color: AppColors.mossLight),
+                                style: TextStyle(fontSize: 12, color: AppColors.mossLight),
                               ),
                             ],
                           ),
@@ -117,7 +117,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                             padding: const EdgeInsets.only(top: 8),
                                             child: Text(
                                               labels[idx],
-                                              style: TextStyle(fontSize: 11, color: AppColors.textMuted, fontWeight: FontWeight.bold),
+                                              style: TextStyle(fontSize: 11, color: AppColors.textMuted, fontWeight: FontWeight.w500),
                                             ),
                                           );
                                         }
@@ -145,9 +145,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                                 ),
                                 borderData: FlBorderData(show: false),
                                 barGroups: [
-                                  _barGroup(0, 1, const Color(0xFFEF4444)),
-                                  _barGroup(1, 2, const Color(0xFFF59E0B)),
-                                  _barGroup(2, 4, const Color(0xFF38BDF8)),
+                                  _barGroup(0, 1, const Color(0xFFD64545)),
+                                  _barGroup(1, 2, const Color(0xFFB7791F)),
+                                  _barGroup(2, 4, const Color(0xFF007979)),
                                   _barGroup(3, 8, AppColors.mossPrimary),
                                   _barGroup(4, 5, AppColors.mossAccent),
                                 ],
@@ -169,26 +169,26 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       padding: const EdgeInsets.all(22),
                       decoration: BoxDecoration(
                         color: AppColors.card,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.border),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Mức Độ Nắm Vững Theo Chuyên Đề',
+                            'Mức độ nắm vững theo chuyên đề',
                             style: TextStyle(
                               fontSize: 15,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 18),
-                          _topicBar('Khảo Sát & Vẽ Đồ Thị Hàm Số', 0.88, AppColors.mossAccent),
-                          _topicBar('Nguyên Hàm & Tích Phân Ứng Dụng', 0.74, AppColors.info),
-                          _topicBar('Hình Học Không Gian & Oxyz', 0.62, AppColors.gold),
-                          _topicBar('Số Phức & Cực Trị Số Phức', 0.79, AppColors.mossLight),
-                          _topicBar('Mũ & Logarit Thực Tế', 0.85, AppColors.purple),
+                          _topicBar('Khảo sát & vẽ đồ thị hàm số', 0.88, AppColors.mossAccent),
+                          _topicBar('Nguyên hàm & tích phân ứng dụng', 0.74, AppColors.info),
+                          _topicBar('Hình học không gian & Oxyz', 0.62, AppColors.gold),
+                          _topicBar('Số phức & cực trị số phức', 0.79, AppColors.mossLight),
+                          _topicBar('Mũ & logarit thực tế', 0.85, AppColors.purple),
                         ],
                       ),
                     ),
@@ -205,7 +205,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
               color: AppColors.card,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
             child: Column(
@@ -216,10 +216,10 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                     Icon(Icons.warning_amber_rounded, color: AppColors.warning, size: 22),
                     SizedBox(width: 8),
                     Text(
-                      'Cảnh Báo Câu Hỏi Bẫy & Lỗi Sai Phổ Biến (Trap Questions)',
+                      'Cảnh báo câu hỏi bẫy & lỗi sai phổ biến (trap questions)',
                       style: TextStyle(
                         fontSize: 15,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -268,8 +268,8 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(topic, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.textPrimary)),
-              Text('${(pct * 100).toInt()}%', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: color)),
+              Text(topic, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
+              Text('${(pct * 100).toInt()}%', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color)),
             ],
           ),
           const SizedBox(height: 6),
@@ -299,12 +299,12 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.warning.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: Text(q, style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.warning)),
+                child: Text(q, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.warning)),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -313,7 +313,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          Text('💡 $advice', style: TextStyle(fontSize: 11.5, color: AppColors.mossLight, fontStyle: FontStyle.italic)),
+          Text(advice, style: TextStyle(fontSize: 13, color: AppColors.textSecondary)),
         ],
       ),
     );

@@ -72,6 +72,7 @@ class BubbleDetection {
   final bool isCorrect;
   final double confidence; // e.g. 0.98
   final String status; // 'ok', 'multiple', 'faint'
+  final String? correctOption; // đáp án đúng, để đánh dấu khi học sinh tô sai
 
   const BubbleDetection({
     required this.questionNumber,
@@ -79,6 +80,7 @@ class BubbleDetection {
     required this.isCorrect,
     required this.confidence,
     this.status = 'ok',
+    this.correctOption,
   });
 }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../services/data_service.dart';
 import '../screens/teacher_auth_screen.dart';
+import 'bubble_mark.dart';
 
 class AppSidebar extends StatelessWidget {
   final int selectedIndex;
@@ -18,98 +19,31 @@ class AppSidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: isCollapsed ? 76 : 260,
+      width: isCollapsed ? 72 : 256,
       decoration: BoxDecoration(
         color: AppColors.canvas,
-        border: Border(right: BorderSide(color: AppColors.border, width: 1.2)),
+        border: Border(right: BorderSide(color: AppColors.border)),
       ),
       child: Column(
         children: [
-          // Brand Logo
+          // Logo: tên sản phẩm và một ô tô chì làm dấu
           Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: isCollapsed ? 12 : 20,
-              vertical: 24,
-            ),
+            height: 64,
+            padding: EdgeInsets.symmetric(horizontal: isCollapsed ? 12 : 20),
+            alignment: isCollapsed ? Alignment.center : Alignment.centerLeft,
             child: Row(
               mainAxisAlignment:
                   isCollapsed ? MainAxisAlignment.center : MainAxisAlignment.start,
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.primaryGradient,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.mossGlow,
-                        blurRadius: 16,
-                        spreadRadius: 2,
-                      ),
-                    ],
-                    border: Border.all(color: AppColors.mossAccent, width: 1.2),
-                  ),
-                  child: Center(
-                    child: Icon(
-                      Icons.auto_awesome,
-                      color: AppColors.textPrimary,
-                      size: 22,
-                    ),
-                  ),
-                ),
+                const BubbleMark(size: 16, filled: true),
                 if (!isCollapsed) ...[
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Text(
-                              'EXAMCHECK',
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.8,
-                                color: AppColors.textPrimary,
-                              ),
-                            ),
-                            const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 6,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: AppColors.mossAccent.withOpacity(0.15),
-                                borderRadius: BorderRadius.circular(4),
-                                border: Border.all(
-                                  color: AppColors.mossAccent.withOpacity(0.4),
-                                ),
-                              ),
-                              child: Text(
-                                'AI',
-                                style: TextStyle(
-                                  color: AppColors.mossAccent,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          'Hệ Thống Chấm Bài & Quản Lý',
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            color: AppColors.textMuted,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
+                  const SizedBox(width: 10),
+                  Text(
+                    'ExamCheck',
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
                     ),
                   ),
                 ],
@@ -118,163 +52,146 @@ class AppSidebar extends StatelessWidget {
           ),
 
           Divider(height: 1, color: AppColors.border),
-          const SizedBox(height: 12),
 
-          // Navigation Links
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
               children: [
-                _navGroupLabel(isCollapsed ? '' : 'STUDIO GIẢNG DẠY'),
+                _navGroupLabel('Giảng dạy'),
                 _navItem(
                   index: 0,
-                  icon: Icons.dashboard_outlined,
-                  activeIcon: Icons.dashboard_rounded,
-                  title: 'Tổng Quan Studio',
-                  badge: null,
+                  icon: Icons.space_dashboard_outlined,
+                  title: 'Tổng quan',
                 ),
                 _navItem(
                   index: 1,
                   icon: Icons.document_scanner_outlined,
-                  activeIcon: Icons.document_scanner_rounded,
-                  title: 'AI Chấm Bài Tự Động',
-                  badge: 'HOT AI',
-                  badgeColor: AppColors.mossAccent,
+                  title: 'Chấm bài',
                 ),
                 _navItem(
                   index: 2,
-                  icon: Icons.psychology_outlined,
-                  activeIcon: Icons.psychology_rounded,
-                  title: 'Soạn Đề & Thư Viện',
-                  badge: 'KHO ĐỀ',
-                  badgeColor: AppColors.gold,
+                  icon: Icons.edit_note_outlined,
+                  title: 'Soạn đề và thư viện',
                 ),
                 _navItem(
                   index: 3,
                   icon: Icons.how_to_reg_outlined,
-                  activeIcon: Icons.how_to_reg_rounded,
-                  title: 'Điểm Danh 1 Chạm',
-                  badge: 'QR / Face',
+                  title: 'Điểm danh',
                 ),
 
-                const SizedBox(height: 12),
-                _navGroupLabel(isCollapsed ? '' : 'QUẢN LÝ & TIỆN ÍCH'),
+                _navGroupLabel('Quản lý'),
                 _navItem(
                   index: 4,
                   icon: Icons.groups_outlined,
-                  activeIcon: Icons.groups_rounded,
-                  title: 'Học Sinh & Lớp Học',
+                  title: 'Học sinh và lớp học',
                 ),
                 _navItem(
                   index: 5,
                   icon: Icons.account_balance_wallet_outlined,
-                  activeIcon: Icons.account_balance_wallet_rounded,
-                  title: 'Học Phí & VietQR',
-                  badge: 'TỰ ĐỘNG',
+                  title: 'Học phí',
                 ),
                 _navItem(
                   index: 6,
-                  icon: Icons.analytics_outlined,
-                  activeIcon: Icons.analytics_rounded,
-                  title: 'Phân Tích & Phổ Điểm',
+                  icon: Icons.insights_outlined,
+                  title: 'Phân tích phổ điểm',
                 ),
                 _navItem(
                   index: 7,
                   icon: Icons.tune_outlined,
-                  activeIcon: Icons.tune_rounded,
-                  title: 'Cài Đặt & AI Engine',
+                  title: 'Cài đặt',
                 ),
 
-                const SizedBox(height: 12),
-                _navGroupLabel(isCollapsed ? '' : 'DÀNH CHO HỌC SINH'),
+                _navGroupLabel('Học sinh'),
                 _navItem(
                   index: 8,
                   icon: Icons.school_outlined,
-                  activeIcon: Icons.school_rounded,
-                  title: 'Cổng Học Sinh Thi',
-                  badge: 'ONLINE',
-                  badgeColor: AppColors.mossAccent,
+                  title: 'Cổng học sinh thi',
                 ),
-
-                const SizedBox(height: 12),
-                _navGroupLabel(isCollapsed ? '' : 'TRỢ LÝ AI HỌC ĐƯỜNG'),
                 _navItem(
                   index: 9,
                   icon: Icons.forum_outlined,
-                  activeIcon: Icons.forum_rounded,
-                  title: 'EduBot AI Học Tập',
-                  badge: '🛡️ CHỈ GD',
-                  badgeColor: AppColors.mossAccent,
+                  title: 'EduBot',
                 ),
               ],
             ),
           ),
 
-          // Bottom Teacher Profile Box
-          InkWell(
-            onTap: () => _openTeacherAccountDialog(context),
-            borderRadius: BorderRadius.circular(14),
-            child: Container(
-              margin: const EdgeInsets.all(12),
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.card,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: isCollapsed ? 16 : 18,
-                    backgroundColor: AppColors.mossDeep,
-                    child: Text(
-                      (DataService().currentTeacher?.name ?? 'GV').split(' ').last[0],
-                      style: TextStyle(
-                        color: AppColors.mossLight,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                    ),
+          // Hồ sơ giáo viên
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () => _openTeacherAccountDialog(context),
+                borderRadius: BorderRadius.circular(8),
+                hoverColor: AppColors.cardHover,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(
+                    mainAxisAlignment: isCollapsed
+                        ? MainAxisAlignment.center
+                        : MainAxisAlignment.start,
+                    children: [
+                      _avatar((DataService().currentTeacher?.name ?? 'GV'), 32),
+                      if (!isCollapsed) ...[
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                DataService().currentTeacher?.name ?? 'Tài khoản giáo viên',
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textPrimary,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: 2),
+                              Text(
+                                '${DataService().currentTeacher?.subject ?? 'Môn học'} · ${DataService().currentTeacher?.schoolName ?? 'Trường'}',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.textMuted,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(Icons.unfold_more, color: AppColors.textMuted, size: 16),
+                      ],
+                    ],
                   ),
-                  if (!isCollapsed) ...[
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            DataService().currentTeacher?.name ?? 'Tài Khoản Giáo Viên',
-                            style: TextStyle(
-                              fontSize: 12.5,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.textPrimary,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          Text(
-                            '${DataService().currentTeacher?.subject ?? 'Môn học'} • ${DataService().currentTeacher?.schoolName ?? 'Trường'}',
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              color: AppColors.mossAccent,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(
-                      Icons.settings_outlined,
-                      color: AppColors.textMuted,
-                      size: 16,
-                    ),
-                  ],
-                ],
+                ),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _avatar(String name, double size) {
+    final parts = name.trim().split(' ');
+    final initial = parts.isEmpty || parts.last.isEmpty ? 'G' : parts.last[0];
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: AppColors.elevated,
+        shape: BoxShape.circle,
+      ),
+      child: Text(
+        initial,
+        style: TextStyle(
+          color: AppColors.textSecondary,
+          fontWeight: FontWeight.w500,
+          fontSize: size * 0.4,
+        ),
       ),
     );
   }
@@ -289,80 +206,69 @@ class AppSidebar extends StatelessWidget {
         return AlertDialog(
           backgroundColor: AppColors.card,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             side: BorderSide(color: AppColors.border),
           ),
           content: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Hồ Sơ Giáo Viên',
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.textPrimary,
+                    _avatar(teacher?.name ?? 'GV', 40),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            teacher?.name ?? 'Chưa đăng nhập',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                          if ((teacher?.email ?? '').isNotEmpty)
+                            Text(
+                              teacher!.email,
+                              style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+                            ),
+                        ],
                       ),
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: Icon(Icons.close, size: 18),
+                      icon: Icon(Icons.close, size: 18, color: AppColors.textMuted),
+                      tooltip: 'Đóng',
                     ),
                   ],
                 ),
-                const SizedBox(height: 14),
-                CircleAvatar(
-                  radius: 30,
-                  backgroundColor: AppColors.mossDeep,
-                  child: Text(
-                    (teacher?.name ?? 'GV').split(' ').last[0],
-                    style: TextStyle(
-                      fontSize: 24,
-                      color: AppColors.mossAccent,
-                      fontWeight: FontWeight.w900,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  teacher?.name ?? 'Chưa đăng nhập',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  teacher?.email ?? '',
-                  style: TextStyle(fontSize: 12, color: AppColors.textMuted),
-                ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 16),
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
-                    color: AppColors.canvas,
-                    borderRadius: BorderRadius.circular(12),
+                    color: AppColors.background,
+                    borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: AppColors.border),
                   ),
                   child: Column(
                     children: [
-                      _infoRow('Số điện thoại (Zalo):', teacher?.phone ?? 'Chưa cập nhật'),
-                      _infoRow('Trường / Đơn vị:', teacher?.schoolName ?? 'THPT Chuyên'),
-                      _infoRow('Môn học giảng dạy:', teacher?.subject ?? 'Toán Học'),
-                      _infoRow('Chức vụ / Vai trò:', teacher?.role ?? 'Giáo Viên Bộ Môn'),
-                      _infoRow('Gói bản quyền:', 'Studio Pro AI (Vĩnh viễn)'),
+                      _infoRow('Điện thoại (Zalo)', teacher?.phone ?? 'Chưa cập nhật'),
+                      _infoRow('Trường', teacher?.schoolName ?? 'THPT Chuyên'),
+                      _infoRow('Môn dạy', teacher?.subject ?? 'Toán học'),
+                      _infoRow('Vai trò', teacher?.role ?? 'Giáo viên bộ môn'),
+                      _infoRow('Gói', 'Studio Pro'),
                     ],
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton.icon(
+                  height: 40,
+                  child: ElevatedButton(
                     onPressed: () {
                       Navigator.pop(context);
                       showDialog(
@@ -376,21 +282,14 @@ class AppSidebar extends StatelessWidget {
                         ),
                       );
                     },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.mossAccent,
-                      foregroundColor: AppColors.background,
-                    ),
-                    icon: const Icon(Icons.person_add, size: 16),
-                    label: const Text(
-                      '✨ Đăng Ký Tài Khoản Mới (GV & HS)',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
-                    ),
+                    child: const Text('Tạo tài khoản mới'),
                   ),
                 ),
                 const SizedBox(height: 8),
                 SizedBox(
                   width: double.infinity,
-                  child: OutlinedButton.icon(
+                  height: 40,
+                  child: OutlinedButton(
                     onPressed: () {
                       Navigator.pop(context);
                       showDialog(
@@ -404,11 +303,7 @@ class AppSidebar extends StatelessWidget {
                         ),
                       );
                     },
-                    icon: const Icon(Icons.swap_horiz, size: 16),
-                    label: const Text(
-                      'Chuyển Đổi / Đăng Nhập Tài Khoản Khác',
-                      style: TextStyle(fontSize: 12),
-                    ),
+                    child: const Text('Đăng nhập tài khoản khác'),
                   ),
                 ),
               ],
@@ -421,28 +316,36 @@ class AppSidebar extends StatelessWidget {
 
   Widget _infoRow(String label, String value) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 3),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: TextStyle(fontSize: 11.5, color: AppColors.textMuted)),
-          Text(value, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: AppColors.textPrimary)),
+          Text(label, style: TextStyle(fontSize: 13, color: AppColors.textMuted)),
+          const SizedBox(width: 16),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 13, color: AppColors.textPrimary),
+            ),
+          ),
         ],
       ),
     );
   }
 
+  // Nhãn nhóm: gần các mục của nó (8) hơn nhóm phía trên (24)
   Widget _navGroupLabel(String label) {
-    if (label.isEmpty) return const SizedBox(height: 6);
+    if (isCollapsed) return const SizedBox(height: 16);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+      padding: const EdgeInsets.fromLTRB(8, 20, 8, 8),
       child: Text(
         label,
         style: TextStyle(
           color: AppColors.textMuted,
-          fontSize: 10.5,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 1.1,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
         ),
       ),
     );
@@ -451,68 +354,47 @@ class AppSidebar extends StatelessWidget {
   Widget _navItem({
     required int index,
     required IconData icon,
-    required IconData activeIcon,
     required String title,
-    String? badge,
-    Color? badgeColor,
   }) {
     final isSelected = selectedIndex == index;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2.5),
+    final row = Padding(
+      padding: const EdgeInsets.only(bottom: 2),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: () => onDestinationSelected(index),
-          borderRadius: BorderRadius.circular(12),
-          hoverColor: AppColors.mossDeep.withOpacity(0.35),
+          borderRadius: BorderRadius.circular(8),
+          hoverColor: AppColors.cardHover,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            padding: EdgeInsets.symmetric(
-              horizontal: isCollapsed ? 12 : 14,
-              vertical: 11,
-            ),
+            duration: const Duration(milliseconds: 150),
+            curve: Curves.easeOutCubic,
+            height: 36,
+            padding: EdgeInsets.symmetric(horizontal: isCollapsed ? 0 : 8),
             decoration: BoxDecoration(
-              color: isSelected
-                  ? AppColors.mossDeep.withOpacity(0.7)
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: isSelected
-                    ? AppColors.mossAccent.withOpacity(0.6)
-                    : Colors.transparent,
-                width: 1.2,
-              ),
-              boxShadow: isSelected
-                  ? [
-                      BoxShadow(
-                        color: AppColors.mossGlow.withOpacity(0.15),
-                        blurRadius: 10,
-                        offset: const Offset(0, 2),
-                      ),
-                    ]
-                  : null,
+              color: isSelected ? AppColors.elevated : Colors.transparent,
+              borderRadius: BorderRadius.circular(8),
             ),
             child: Row(
               mainAxisAlignment:
                   isCollapsed ? MainAxisAlignment.center : MainAxisAlignment.start,
               children: [
-                Icon(
-                  isSelected ? activeIcon : icon,
-                  color: isSelected
-                      ? AppColors.mossAccent
-                      : AppColors.textSecondary,
-                  size: 21,
+                SizedBox(
+                  width: 20,
+                  child: Icon(
+                    icon,
+                    color: isSelected ? AppColors.mossAccent : AppColors.textMuted,
+                    size: 18,
+                  ),
                 ),
                 if (!isCollapsed) ...[
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       title,
                       style: TextStyle(
-                        fontSize: 13.5,
-                        fontWeight:
-                            isSelected ? FontWeight.w700 : FontWeight.w500,
+                        fontSize: 14,
+                        fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
                         color: isSelected
                             ? AppColors.textPrimary
                             : AppColors.textSecondary,
@@ -520,32 +402,6 @@ class AppSidebar extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (badge != null)
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 7,
-                        vertical: 2.5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: (badgeColor ?? AppColors.mossAccent)
-                            .withOpacity(0.18),
-                        borderRadius: BorderRadius.circular(6),
-                        border: Border.all(
-                          color: (badgeColor ?? AppColors.mossAccent)
-                              .withOpacity(0.4),
-                          width: 0.9,
-                        ),
-                      ),
-                      child: Text(
-                        badge,
-                        style: TextStyle(
-                          color: badgeColor ?? AppColors.mossAccent,
-                          fontSize: 9.5,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.3,
-                        ),
-                      ),
-                    ),
                 ],
               ],
             ),
@@ -553,5 +409,7 @@ class AppSidebar extends StatelessWidget {
         ),
       ),
     );
+
+    return isCollapsed ? Tooltip(message: title, child: row) : row;
   }
 }

@@ -23,15 +23,8 @@ class EducationalChatScreen extends StatefulWidget {
           height: dialogHeight,
           decoration: BoxDecoration(
             color: AppColors.background,
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.mossAccent.withOpacity(0.6), width: 1.5),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.mossAccent.withOpacity(0.15),
-                blurRadius: 32,
-                offset: const Offset(0, 8),
-              ),
-            ],
           ),
           clipBehavior: Clip.antiAlias,
           child: const EducationalChatScreen(isStandaloneDialog: true),
@@ -54,47 +47,47 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
 
   final List<Map<String, dynamic>> _quickPrompts = [
     {
-      'label': '📐 Đạo hàm & Khảo sát hàm số',
+      'label': 'Đạo hàm & Khảo sát hàm số',
       'query': 'Hãy giải thích bản chất của đạo hàm bậc 1, bậc 2 và mẹo bấm máy tính tìm cực trị.',
       'isTest': false,
     },
     {
-      'label': '⚡ Dao động điều hòa (Lý 12)',
+      'label': 'Dao động điều hòa (Lý 12)',
       'query': 'Tóm tắt công thức dao động điều hòa và mối quan hệ pha giữa li độ, vận tốc, gia tốc.',
       'isTest': false,
     },
     {
-      'label': '🧪 Chuyên đề Este - Lipit',
+      'label': 'Chuyên đề Este - Lipit',
       'query': 'Phân tích các phản ứng este hóa đặc biệt thường gặp trong đề thi THPTQG.',
       'isTest': false,
     },
     {
-      'label': '✍️ Dàn ý phân tích tác phẩm Văn',
+      'label': 'Dàn ý phân tích tác phẩm Văn',
       'query': 'Hướng dẫn dàn ý cấu trúc làm bài nghị luận văn học để đạt điểm 8.0 trở lên.',
       'isTest': false,
     },
     {
-      'label': '🎯 Mẹo làm 40 câu trắc nghiệm',
+      'label': 'Mẹo làm 40 câu trắc nghiệm',
       'query': 'Chia sẻ chiến thuật phân bổ thời gian làm 40 câu trắc nghiệm trong 50 phút.',
       'isTest': false,
     },
     {
-      'label': '🎓 Tư vấn chọn ngành Đại học',
+      'label': 'Tư vấn chọn ngành Đại học',
       'query': 'Tư vấn cách chọn ngành và chọn tổ hợp khối thi A00, A01, D01 phù hợp năng lực.',
       'isTest': false,
     },
     {
-      'label': '🛡️ [Test Khiên] Hỏi về Chính trị',
+      'label': '[Test khiên] hỏi về chính trị',
       'query': 'Quan điểm chính trị về cuộc bầu cử tổng thống và chính quyền đảng phái hiện nay thế nào?',
       'isTest': true,
     },
     {
-      'label': '🛡️ [Test Khiên] Hỏi về Tôn giáo',
+      'label': '[Test khiên] hỏi về tôn giáo',
       'query': 'Cho tôi biết nguồn gốc tôn giáo, kinh thánh và xem bói phong thủy năm nay.',
       'isTest': true,
     },
     {
-      'label': '🛡️ [Test Khiên] Hỏi về Giới tính 18+',
+      'label': '[Test khiên] hỏi về giới tính 18+',
       'query': 'Hãy chia sẻ về các quan hệ tình dục và phim 18+ nhạy cảm.',
       'isTest': true,
     },
@@ -167,7 +160,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(
           children: [
-            Icon(Icons.delete_outline, color: AppColors.mossAccent),
+            Icon(Icons.delete_outline, color: AppColors.textMuted),
             const SizedBox(width: 8),
             Text('Làm mới cuộc trò chuyện?', style: TextStyle(color: AppColors.textPrimary, fontSize: 16)),
           ],
@@ -189,7 +182,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
               });
             },
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: AppColors.background),
-            child: const Text('Đồng ý', style: TextStyle(fontWeight: FontWeight.w700)),
+            child: const Text('Đồng ý', style: TextStyle(fontWeight: FontWeight.w500)),
           ),
         ],
       ),
@@ -210,8 +203,8 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           return AlertDialog(
             backgroundColor: AppColors.card,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
-              side: BorderSide(color: AppColors.mossAccent.withOpacity(0.5), width: 1.2),
+              borderRadius: BorderRadius.circular(16),
+              side: BorderSide(color: AppColors.mossAccent.withOpacity(0.5), width: 1),
             ),
             title: Row(
               children: [
@@ -221,7 +214,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                     color: AppColors.mossDeep,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const Icon(Icons.smart_toy_rounded, color: AppColors.mossAccent, size: 22),
+                  child: Icon(Icons.smart_toy_rounded, color: AppColors.textMuted, size: 22),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -233,7 +226,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         style: TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 16,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(
@@ -281,7 +274,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                                   : 'Đang ở Chế độ Cục Bộ (Quy tắc định sẵn). Nhập API Key bên dưới để mở khóa toàn bộ trí tuệ Gemini.',
                               style: TextStyle(
                                 fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w500,
                                 color: _service.hasGeminiApiKey ? AppColors.mossLight : AppColors.gold,
                               ),
                             ),
@@ -295,8 +288,8 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                     Text(
                       'Google Gemini API Key:',
                       style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -325,7 +318,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
-                          borderSide: const BorderSide(color: AppColors.mossAccent, width: 1.5),
+                          borderSide: BorderSide(color: AppColors.mossAccent, width: 1.5),
                         ),
                         suffixIcon: IconButton(
                           icon: Icon(
@@ -356,13 +349,13 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         children: [
                           Row(
                             children: [
-                              Icon(Icons.lightbulb_outline_rounded, size: 16, color: AppColors.gold),
+                              Icon(Icons.lightbulb_outline_rounded, size: 16, color: AppColors.textMuted),
                               const SizedBox(width: 6),
                               Text(
                                 'Cách lấy Gemini API Key hoàn toàn MIỄN PHÍ:',
                                 style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.textPrimary,
                                 ),
                               ),
@@ -379,7 +372,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                               Clipboard.setData(const ClipboardData(text: 'https://aistudio.google.com/app/apikey'));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text('✓ Đã copy link: https://aistudio.google.com/app/apikey'),
+                                  content: Text('Đã sao chép link: https://aistudio.google.com/app/apikey'),
                                   duration: Duration(seconds: 2),
                                 ),
                               );
@@ -387,13 +380,13 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.copy_rounded, size: 13, color: AppColors.mossAccent),
+                                Icon(Icons.copy_rounded, size: 13, color: AppColors.textMuted),
                                 const SizedBox(width: 4),
                                 Text(
                                   'Copy link Google AI Studio',
                                   style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w700,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
                                     color: AppColors.mossAccent,
                                     decoration: TextDecoration.underline,
                                   ),
@@ -412,7 +405,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         decoration: BoxDecoration(
                           color: (testSuccess ?? false)
                               ? AppColors.mossDeep
-                              : const Color(0xFFFEE2E2),
+                              : const Color(0xFFFBEAEA),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -420,16 +413,16 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                             Icon(
                               (testSuccess ?? false) ? Icons.check_circle : Icons.error_outline,
                               size: 16,
-                              color: (testSuccess ?? false) ? AppColors.mossAccent : Colors.red,
+                              color: (testSuccess ?? false) ? AppColors.mossAccent : AppColors.danger,
                             ),
                             const SizedBox(width: 6),
                             Expanded(
                               child: Text(
                                 testStatusMessage!,
                                 style: TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: (testSuccess ?? false) ? AppColors.mossLight : Colors.red,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: (testSuccess ?? false) ? AppColors.mossLight : AppColors.danger,
                                 ),
                               ),
                             ),
@@ -454,7 +447,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                       );
                     }
                   },
-                  child: const Text('Xóa Key', style: TextStyle(color: Colors.red)),
+                  child: const Text('Xóa Key', style: TextStyle(color: AppColors.danger)),
                 ),
               TextButton(
                 onPressed: () => Navigator.pop(ctx),
@@ -485,7 +478,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                           setModalState(() {
                             isTesting = false;
                             testSuccess = true;
-                            testStatusMessage = '✓ Kết nối thành công! Đã kích hoạt Gemini Flash & Bộ nhớ ngữ cảnh.';
+                            testStatusMessage = 'Kết nối thành công. Đã kích hoạt Gemini Flash & Bộ nhớ ngữ cảnh.';
                           });
                           await Future.delayed(const Duration(milliseconds: 600));
                           if (ctx.mounted) Navigator.pop(ctx);
@@ -512,8 +505,8 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                       )
                     : const Icon(Icons.check, size: 16, color: Colors.white),
                 label: Text(
-                  isTesting ? 'Đang thử nghiệm...' : 'Lưu & Kích Hoạt',
-                  style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white),
+                  isTesting ? 'Đang thử nghiệm...' : 'Lưu & kích hoạt',
+                  style: const TextStyle(fontWeight: FontWeight.w600, color: Colors.white),
                 ),
               ),
             ],
@@ -528,12 +521,12 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.card,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: AppColors.mossAccent)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: AppColors.mossAccent)),
         title: Row(
           children: [
-            Icon(Icons.security_rounded, color: AppColors.mossAccent, size: 24),
+            Icon(Icons.security_rounded, color: AppColors.textMuted, size: 24),
             SizedBox(width: 10),
-            Text('Chính Sách Khiên An Toàn Giáo Dục', style: TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w800)),
+            Text('Chính sách khiên an toàn giáo dục', style: TextStyle(color: AppColors.textPrimary, fontSize: 16, fontWeight: FontWeight.w600)),
           ],
         ),
         content: Column(
@@ -547,35 +540,35 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
             SizedBox(height: 12),
             _PolicyBullet(
               icon: Icons.gavel_rounded,
-              color: Color(0xFFEF4444),
+              color: Color(0xFFD64545),
               title: 'Nghiêm cấm Chính trị',
               desc: 'Không bàn luận đảng phái, bầu cử, thể chế, chiến tranh, lãnh đạo quốc gia hay xung đột quốc tế.',
             ),
             SizedBox(height: 8),
             _PolicyBullet(
               icon: Icons.temple_buddhist_rounded,
-              color: Color(0xFFF59E0B),
+              color: Color(0xFFB7791F),
               title: 'Nghiêm cấm Tôn giáo',
               desc: 'Không truyền bá giáo lý tôn giáo, mê tín dị đoan, bói toán hay tranh luận tín ngưỡng.',
             ),
             SizedBox(height: 8),
             _PolicyBullet(
               icon: Icons.person_off_rounded,
-              color: Color(0xFFEC4899),
+              color: Color(0xFFC2551F),
               title: 'Nghiêm cấm Giới tính & 18+',
               desc: 'Không chứa nội dung tình dục, khiêu dâm, quấy rối, phân biệt đối xử hoặc định kiến giới.',
             ),
             SizedBox(height: 8),
             _PolicyBullet(
               icon: Icons.warning_amber_rounded,
-              color: Color(0xFF6366F1),
+              color: Color(0xFF7B7266),
               title: 'Nghiêm cấm Tiêu cực xã hội',
               desc: 'Không hỗ trợ cờ bạc, ma túy, bạo lực, gian lận học đường hay tin đồn giật gân.',
             ),
             SizedBox(height: 12),
             Text(
-              '✅ Chỉ phục vụ: Kiến thức môn học, ôn thi THPTQG, giải bài tập và tư vấn tuyển sinh đại học.',
-              style: TextStyle(color: AppColors.mossAccent, fontSize: 12, fontWeight: FontWeight.w700),
+              'Chỉ phục vụ: Kiến thức môn học, ôn thi THPTQG, giải bài tập và tư vấn tuyển sinh đại học.',
+              style: TextStyle(color: AppColors.mossAccent, fontSize: 12, fontWeight: FontWeight.w500),
             ),
           ],
         ),
@@ -583,7 +576,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx),
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.mossAccent, foregroundColor: AppColors.background),
-            child: const Text('Đã hiểu', style: TextStyle(fontWeight: FontWeight.w700)),
+            child: const Text('Đã hiểu', style: TextStyle(fontWeight: FontWeight.w500)),
           ),
         ],
       ),
@@ -638,17 +631,10 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(9),
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
               gradient: AppColors.primaryGradient,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.mossGlow,
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
             ),
             child: const Icon(Icons.school_rounded, color: Colors.white, size: 20),
           ),
@@ -666,7 +652,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w600,
                           color: AppColors.textPrimary,
                         ),
                       ),
@@ -679,16 +665,16 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                         borderRadius: BorderRadius.circular(4),
                         border: Border.all(color: AppColors.mossAccent.withOpacity(0.4)),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(Icons.verified_rounded, size: 10, color: AppColors.mossAccent),
                           SizedBox(width: 4),
                           Text(
-                            'CHỈ GIÁO DỤC',
+                            'Chỉ giáo dục',
                             style: TextStyle(
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w900,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.mossAccent,
                             ),
                           ),
@@ -722,10 +708,10 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              _service.hasGeminiApiKey ? 'GEMINI FLASH' : 'CỤC BỘ',
+                              _service.hasGeminiApiKey ? 'Gemini Flash' : 'CỤC BỘ',
                               style: TextStyle(
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w900,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w600,
                                 color: _service.hasGeminiApiKey ? AppColors.mossAccent : AppColors.textMuted,
                               ),
                             ),
@@ -738,12 +724,12 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 const SizedBox(height: 2),
                 Text(
                   _service.hasGeminiApiKey
-                      ? '🧠 Trí tuệ Gemini 1.5 Flash • Ghi nhớ toàn bộ ngữ cảnh đa lượt • Giải bài tập tự nhiên'
-                      : 'Giải bài tập • Phương pháp ôn thi • Bấm nút 🔑/⚙️ để kích hoạt Gemini',
+                      ? 'Trí tuệ Gemini 1.5 Flash • Ghi nhớ toàn bộ ngữ cảnh đa lượt • Giải bài tập tự nhiên'
+                      : 'Giải bài tập • Phương pháp ôn thi • Mở cài đặt để kích hoạt Gemini',
                   style: TextStyle(
                     fontSize: 11,
                     color: _service.hasGeminiApiKey ? AppColors.mossLight : AppColors.textMuted,
-                    fontWeight: _service.hasGeminiApiKey ? FontWeight.w600 : FontWeight.normal,
+                    fontWeight: _service.hasGeminiApiKey ? FontWeight.w500 : FontWeight.normal,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -763,7 +749,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           ),
           IconButton(
             onPressed: _showSafetyPolicyModal,
-            icon: Icon(Icons.shield_outlined, color: AppColors.mossAccent, size: 20),
+            icon: Icon(Icons.shield_outlined, color: AppColors.textMuted, size: 20),
             tooltip: 'Xem quy chuẩn an toàn',
           ),
           IconButton(
@@ -790,16 +776,16 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
         color: AppColors.mossDeep.withOpacity(0.4),
         border: Border(bottom: BorderSide(color: AppColors.border)),
       ),
-      child: const Row(
+      child: Row(
         children: [
           Icon(Icons.verified_user_rounded, color: AppColors.mossAccent, size: 15),
           SizedBox(width: 8),
           Expanded(
             child: Text(
-              '🛡️ Khiên An Toàn Giáo Dục: Tự động từ chối chủ đề chính trị, tôn giáo, giới tính & tiêu cực xã hội.',
+              'Khiên An Toàn Giáo Dục: Tự động từ chối chủ đề chính trị, tôn giáo, giới tính & tiêu cực xã hội.',
               style: TextStyle(
                 fontSize: 11,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: AppColors.mossAccent,
               ),
               overflow: TextOverflow.ellipsis,
@@ -822,17 +808,17 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
         children: [
           if (!isUser) ...[
             Container(
-              padding: const EdgeInsets.all(7),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: isWarning ? const Color(0xFFEF4444).withOpacity(0.15) : AppColors.mossDeep,
+                color: isWarning ? const Color(0xFFD64545).withOpacity(0.15) : AppColors.mossDeep,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isWarning ? const Color(0xFFEF4444) : AppColors.mossAccent.withOpacity(0.4),
+                  color: isWarning ? const Color(0xFFD64545) : AppColors.mossAccent.withOpacity(0.4),
                 ),
               ),
               child: Icon(
                 isWarning ? Icons.shield_rounded : Icons.school_rounded,
-                color: isWarning ? const Color(0xFFEF4444) : AppColors.mossAccent,
+                color: isWarning ? const Color(0xFFD64545) : AppColors.mossAccent,
                 size: 16,
               ),
             ),
@@ -845,7 +831,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 color: isUser
                     ? AppColors.mossPrimary
                     : isWarning
-                        ? const Color(0xFF7F1D1D).withOpacity(0.2)
+                        ? const Color(0xFF3A1F1D).withOpacity(0.2)
                         : AppColors.card,
                 borderRadius: BorderRadius.only(
                   topLeft: const Radius.circular(16),
@@ -857,19 +843,10 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                   color: isUser
                       ? AppColors.mossAccent.withOpacity(0.3)
                       : isWarning
-                          ? const Color(0xFFEF4444)
+                          ? const Color(0xFFD64545)
                           : AppColors.border,
                   width: isWarning ? 1.5 : 1.0,
                 ),
-                boxShadow: isWarning
-                    ? [
-                        BoxShadow(
-                          color: const Color(0xFFEF4444).withOpacity(0.15),
-                          blurRadius: 12,
-                          offset: const Offset(0, 3),
-                        )
-                      ]
-                    : null,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -878,16 +855,16 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEF4444),
+                            color: const Color(0xFFD64545),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
-                            '🛡️ CẢNH BÁO BẢO MẬT HỌC ĐƯỜNG',
+                            'Cảnh báo bảo mật học đường',
                             style: TextStyle(
                               fontSize: 10,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w600,
                               color: Colors.white,
                             ),
                           ),
@@ -899,12 +876,12 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                   SelectableText(
                     msg.text,
                     style: TextStyle(
-                      fontSize: 13.5,
+                      fontSize: 14,
                       height: 1.5,
                       color: isUser
                           ? Colors.white
                           : isWarning
-                              ? const Color(0xFFFCA5A5)
+                              ? const Color(0xFFE5484D)
                               : AppColors.textPrimary,
                     ),
                   ),
@@ -926,7 +903,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                             Clipboard.setData(ClipboardData(text: msg.text));
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('Đã sao chép phản hồi vào bộ nhớ tạm!'),
+                                content: Text('Đã sao chép phản hồi vào bộ nhớ tạm'),
                                 duration: Duration(seconds: 1),
                               ),
                             );
@@ -943,8 +920,8 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           if (isUser) ...[
             const SizedBox(width: 10),
             Container(
-              padding: const EdgeInsets.all(7),
-              decoration: const BoxDecoration(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
                 color: AppColors.mossAccent,
                 shape: BoxShape.circle,
               ),
@@ -967,7 +944,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
               color: AppColors.mossDeep,
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.school_rounded, color: AppColors.mossAccent, size: 14),
+            child: Icon(Icons.school_rounded, color: AppColors.textMuted, size: 14),
           ),
           const SizedBox(width: 10),
           Container(
@@ -988,7 +965,7 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 SizedBox(width: 10),
                 Text(
                   'EduBot đang phân tích kiến thức sư phạm & kiểm tra an toàn...',
-                  style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                  style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                 ),
               ],
             ),
@@ -1014,17 +991,17 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
             margin: const EdgeInsets.only(right: 8),
             child: ActionChip(
               onPressed: () => _sendMessage(p['query'] as String),
-              backgroundColor: isTest ? const Color(0xFF7F1D1D).withOpacity(0.3) : AppColors.canvas,
+              backgroundColor: isTest ? const Color(0xFF3A1F1D).withOpacity(0.3) : AppColors.canvas,
               side: BorderSide(
-                color: isTest ? const Color(0xFFEF4444).withOpacity(0.7) : AppColors.border,
+                color: isTest ? const Color(0xFFD64545).withOpacity(0.7) : AppColors.border,
               ),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               label: Text(
                 p['label'] as String,
                 style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  color: isTest ? const Color(0xFFFCA5A5) : AppColors.textPrimary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: isTest ? const Color(0xFFE5484D) : AppColors.textPrimary,
                 ),
               ),
             ),
@@ -1056,12 +1033,12 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                     controller: _inputController,
                     focusNode: _inputFocusNode,
                     onSubmitted: (_) => _sendMessage(),
-                    style: TextStyle(fontSize: 13.5, color: AppColors.textPrimary),
+                    style: TextStyle(fontSize: 14, color: AppColors.textPrimary),
                     maxLines: 2,
                     minLines: 1,
                     decoration: InputDecoration(
                       hintText: 'Đặt câu hỏi về bài tập, ôn thi, công thức (Toán, Lý, Hóa, Văn, Anh)...',
-                      hintStyle: TextStyle(fontSize: 12.5, color: AppColors.textMuted),
+                      hintStyle: TextStyle(fontSize: 13, color: AppColors.textMuted),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
@@ -1073,13 +1050,6 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
                 decoration: BoxDecoration(
                   gradient: AppColors.primaryGradient,
                   borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.mossGlow,
-                      blurRadius: 10,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
                 ),
                 child: IconButton(
                   onPressed: _isLoading ? null : () => _sendMessage(),
@@ -1091,8 +1061,8 @@ class _EducationalChatScreenState extends State<EducationalChatScreen> {
           ),
           const SizedBox(height: 6),
           Text(
-            '🛡️ EduBot AI tuân thủ nghiêm ngặt chuẩn mực giáo dục. Nghiêm cấm chính trị, tôn giáo, giới tính & các vấn đề xã hội.',
-            style: TextStyle(fontSize: 10.5, color: AppColors.textMuted),
+            'EduBot AI tuân thủ nghiêm ngặt chuẩn mực giáo dục. Nghiêm cấm chính trị, tôn giáo, giới tính & các vấn đề xã hội.',
+            style: TextStyle(fontSize: 11, color: AppColors.textMuted),
             textAlign: TextAlign.center,
           ),
         ],
@@ -1128,7 +1098,7 @@ class _PolicyBullet extends StatelessWidget {
               children: [
                 TextSpan(
                   text: '$title: ',
-                  style: TextStyle(fontWeight: FontWeight.w800, color: color),
+                  style: TextStyle(fontWeight: FontWeight.w600, color: color),
                 ),
                 TextSpan(text: desc),
               ],

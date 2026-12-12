@@ -78,10 +78,10 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               Icon(Icons.check_circle, color: AppColors.mossAccent, size: 20),
               const SizedBox(width: 10),
               Text(
-                '✓ AI đã quét & chấm xong bài ${newResult.studentName} • Điểm: ${newResult.score}/10 (0.32s)',
+                'AI đã quét & chấm xong bài ${newResult.studentName} • Điểm: ${newResult.score}/10 (0.32s)',
                 style: TextStyle(
                   color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
@@ -128,32 +128,25 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               indicator: BoxDecoration(
                 color: AppColors.mossPrimary,
                 borderRadius: BorderRadius.circular(12),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.mossGlow,
-                    blurRadius: 10,
-                    offset: Offset(0, 2),
-                  ),
-                ],
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
               labelColor: Colors.white,
               unselectedLabelColor: AppColors.textMuted,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
-              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+              labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
               tabs: const [
                 Tab(
                   icon: Icon(Icons.document_scanner, size: 18),
-                  text: 'Chấm Trắc Nghiệm OMR AI (Phiếu Tô)',
+                  text: 'Chấm trắc nghiệm OMR AI (phiếu tô)',
                 ),
                 Tab(
                   icon: Icon(Icons.draw, size: 18),
-                  text: 'Chấm Tự Luận AI Vision (Chữ Viết Tay & Barem)',
+                  text: 'Chấm tự luận AI Vision (chữ viết tay & barem)',
                 ),
                 Tab(
                   icon: Icon(Icons.shield_outlined, size: 18),
-                  text: 'Chấm Online & Giám Sát Chống Gian Lận',
+                  text: 'Chấm online & giám sát chống gian lận',
                 ),
               ],
             ),
@@ -191,7 +184,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
             color: AppColors.card,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
           child: LayoutBuilder(
@@ -222,7 +215,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                               style: TextStyle(
                                 color: AppColors.textPrimary,
                                 fontSize: 13,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w500,
                               ),
                               items: service.exams.map((e) {
                                 return DropdownMenuItem(
@@ -252,7 +245,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                               style: TextStyle(
                                 color: AppColors.mossAccent,
                                 fontSize: 13,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                               ),
                               items: ['Mã 101', 'Mã 102', 'Mã 103', 'Mã 104', 'Tự nhận diện AI']
                                   .map((c) => DropdownMenuItem(value: c, child: Text(c)))
@@ -282,9 +275,9 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                               child: Text(
                                 '${(_confidenceThreshold * 100).toInt()}%',
                                 style: TextStyle(
-                                  fontSize: 11.5,
+                                  fontSize: 12,
                                   color: AppColors.mossAccent,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
@@ -307,19 +300,19 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           backgroundColor: AppColors.mossAccent,
                           foregroundColor: AppColors.background,
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          elevation: 3,
+                          elevation: 0,
                         ),
                         icon: const Icon(Icons.camera_alt_rounded, size: 16),
                         label: const Text(
-                          '📸 Quét Camera (Điện Thoại)',
-                          style: TextStyle(fontWeight: FontWeight.w800),
+                          'Quét camera (điện thoại)',
+                          style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                       OutlinedButton.icon(
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text('📂 Đã mở hộp thoại chọn tệp ảnh phiếu tô hoặc PDF (batch)...'),
+                              content: Text('Đã mở hộp thoại chọn tệp ảnh phiếu tô hoặc PDF (batch)...'),
                             ),
                           );
                         },
@@ -335,7 +328,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                         ),
                         icon: service.isScanning
-                            ? const SizedBox(
+                            ? SizedBox(
                                 width: 16,
                                 height: 16,
                                 child: CircularProgressIndicator(
@@ -347,8 +340,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                         label: Text(
                           service.isScanning
                               ? 'Đang quét AI (${(service.scanningProgress * 100).toInt()}%)...'
-                              : '⚡ Quét & Chấm Thử AI',
-                          style: const TextStyle(fontWeight: FontWeight.w800),
+                              : 'Quét & chấm thử AI',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ),
                     ],
@@ -365,23 +358,9 @@ class _AiGradingScreenState extends State<AiGradingScreen>
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                AppColors.mossPrimary.withOpacity(0.35),
-                AppColors.card,
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
+            color: AppColors.card,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.mossAccent.withOpacity(0.4)),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.mossAccent.withOpacity(0.06),
-                blurRadius: 12,
-                offset: const Offset(0, 3),
-              ),
-            ],
+            border: Border.all(color: AppColors.border),
           ),
           child: LayoutBuilder(
             builder: (context, c) {
@@ -401,7 +380,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.mossAccent.withOpacity(0.4)),
                         ),
-                        child: Icon(Icons.document_scanner_rounded, color: AppColors.mossAccent, size: 22),
+                        child: Icon(Icons.document_scanner_rounded, color: AppColors.textMuted, size: 22),
                       ),
                       const SizedBox(width: 12),
                       Flexible(
@@ -411,34 +390,18 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                             Row(
                               children: [
                                 Text(
-                                  'Chấm Bằng Camera Điện Thoại',
+                                  'Chấm bằng camera điện thoại',
                                   style: TextStyle(
                                     fontSize: 15,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w600,
                                     color: AppColors.textPrimary,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.mossAccent,
-                                    borderRadius: BorderRadius.circular(6),
-                                  ),
-                                  child: Text(
-                                    'LIVE AI',
-                                    style: TextStyle(
-                                      fontSize: 9.5,
-                                      fontWeight: FontWeight.w900,
-                                      color: AppColors.background,
-                                    ),
                                   ),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'Đưa camera quét phiếu trắc nghiệm — lập tức hiện Tên học sinh và Điểm số sau 0.3s',
+                              'Đưa camera vào phiếu trắc nghiệm, tên học sinh và điểm hiện sau khoảng 0,3 giây',
                               style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                             ),
                           ],
@@ -454,12 +417,12 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                       foregroundColor: AppColors.background,
                       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      elevation: 2,
+                      elevation: 0,
                     ),
                     icon: const Icon(Icons.videocam_rounded, size: 18),
                     label: const Text(
-                      'Bật Khung Quét Camera',
-                      style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                      'Bật khung quét camera',
+                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
                     ),
                   ),
                 ],
@@ -513,15 +476,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.borderLight, width: 1.2),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x33000000),
-            blurRadius: 15,
-            offset: Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.borderLight, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -536,7 +492,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: AppColors.mossAccent.withOpacity(0.4)),
                 ),
-                child: Icon(Icons.qr_code_scanner, color: AppColors.mossAccent, size: 20),
+                child: Icon(Icons.qr_code_scanner, color: AppColors.textMuted, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -544,24 +500,23 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'PHIẾU TRẢ LỜI TRẮC NGHIỆM AI • ${result.studentName}',
+                      'Phiếu trả lời trắc nghiệm AI • ${result.studentName}',
                       style: TextStyle(
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
-                        letterSpacing: 0.2,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       'Mã đề nhận diện: ${result.examCode} • SBD: ${result.studentCode} • Tốc độ: ${result.processingSeconds}s',
-                      style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                      style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                     ),
                   ],
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.mossAccent.withOpacity(0.15),
                   borderRadius: BorderRadius.circular(8),
@@ -577,7 +532,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                       style: TextStyle(
                         fontSize: 11,
                         color: AppColors.mossAccent,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -591,11 +546,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           // Legend
           Row(
             children: [
-              _legendItem(const Color(0xFF22C55E), 'Tô ĐÚNG'),
+              _legendItem(const Color(0xFF1E8E4E), 'Tô ĐÚNG'),
               const SizedBox(width: 14),
-              _legendItem(const Color(0xFFEF4444), 'Tô SAI (đáp án chuẩn bên cạnh)'),
+              _legendItem(const Color(0xFFD64545), 'Tô SAI (đáp án chuẩn bên cạnh)'),
               const SizedBox(width: 14),
-              _legendItem(const Color(0xFFFBBF24), 'Tô mờ / Nghi vấn'),
+              _legendItem(const Color(0xFFB7791F), 'Tô mờ / Nghi vấn'),
             ],
           ),
 
@@ -667,12 +622,12 @@ class _AiGradingScreenState extends State<AiGradingScreen>
         );
 
         return Container(
-          margin: const EdgeInsets.symmetric(vertical: 3),
+          margin: const EdgeInsets.symmetric(vertical: 4),
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           decoration: BoxDecoration(
             color: bubble.isCorrect
                 ? Colors.transparent
-                : const Color(0xFF3B1515).withOpacity(0.4),
+                : const Color(0xFF3A1F1D).withOpacity(0.4),
             borderRadius: BorderRadius.circular(6),
           ),
           child: Row(
@@ -683,10 +638,10 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   '$qNum.',
                   style: TextStyle(
                     fontSize: 11,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                     color: bubble.isCorrect
                         ? AppColors.textMuted
-                        : const Color(0xFFEF4444),
+                        : const Color(0xFFD64545),
                   ),
                 ),
               ),
@@ -699,12 +654,12 @@ class _AiGradingScreenState extends State<AiGradingScreen>
 
                 if (isChosen) {
                   if (bubble.isCorrect) {
-                    bgColor = const Color(0xFF22C55E);
-                    borderColor = const Color(0xFF22C55E);
+                    bgColor = const Color(0xFF1E8E4E);
+                    borderColor = const Color(0xFF1E8E4E);
                     textColor = Colors.white;
                   } else {
-                    bgColor = const Color(0xFFEF4444);
-                    borderColor = const Color(0xFFEF4444);
+                    bgColor = const Color(0xFFD64545);
+                    borderColor = const Color(0xFFD64545);
                     textColor = Colors.white;
                   }
                 }
@@ -716,14 +671,14 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   decoration: BoxDecoration(
                     color: bgColor,
                     shape: BoxShape.circle,
-                    border: Border.all(color: borderColor, width: 1.2),
+                    border: Border.all(color: borderColor, width: 1),
                   ),
                   alignment: Alignment.center,
                   child: Text(
                     letter,
                     style: TextStyle(
                       fontSize: 10,
-                      fontWeight: isChosen ? FontWeight.w900 : FontWeight.w500,
+                      fontWeight: isChosen ? FontWeight.w600 : FontWeight.w500,
                       color: textColor,
                     ),
                   ),
@@ -743,7 +698,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -753,25 +708,25 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Báo Cáo Điểm Số AI',
+                'Báo cáo điểm số AI',
                 style: TextStyle(
                   fontSize: 15,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: AppColors.mossDeep,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  'Đã Khóa Điểm',
+                  'Đã khóa điểm',
                   style: TextStyle(
-                    fontSize: 10.5,
+                    fontSize: 11,
                     color: AppColors.mossAccent,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -785,9 +740,6 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 decoration: BoxDecoration(
                   gradient: AppColors.primaryGradient,
                   borderRadius: BorderRadius.circular(16),
-                  boxShadow: [
-                    BoxShadow(color: AppColors.mossGlow, blurRadius: 12),
-                  ],
                 ),
                 child: Column(
                   children: [
@@ -795,16 +747,15 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                       '${result.score}',
                       style: TextStyle(
                         fontSize: 32,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w600,
                         color: Colors.white,
-                        letterSpacing: -1,
                       ),
                     ),
                     Text(
-                      'THANG ĐIỂM 10',
+                      'Thang điểm 10',
                       style: TextStyle(
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.mossLight,
                       ),
                     ),
@@ -820,7 +771,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                       'Đúng ${result.correctCount}/${result.totalCount} câu hỏi',
                       style: TextStyle(
                         fontSize: 14,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -850,7 +801,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.psychology, color: AppColors.mossAccent, size: 18),
+                Icon(Icons.psychology, color: AppColors.textMuted, size: 18),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -872,7 +823,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 child: OutlinedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('📲 Đã gửi tin nhắn thông báo điểm qua Zalo cho Phụ Huynh!')),
+                      const SnackBar(content: Text('Đã gửi tin nhắn thông báo điểm qua Zalo cho Phụ Huynh')),
                     );
                   },
                   icon: const Icon(Icons.share, size: 14),
@@ -884,11 +835,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 child: ElevatedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('✓ Đã cập nhật điểm vào Sổ Điểm Học Bạ của lớp!')),
+                      const SnackBar(content: Text('Đã cập nhật điểm vào Sổ Điểm Học Bạ của lớp')),
                     );
                   },
                   icon: const Icon(Icons.save, size: 14),
-                  label: const Text('Lưu Sổ Điểm', style: TextStyle(fontSize: 12)),
+                  label: const Text('Lưu sổ điểm', style: TextStyle(fontSize: 12)),
                 ),
               ),
             ],
@@ -903,7 +854,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -913,10 +864,10 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Danh Sách Bài Đã Chấm (${service.omrResults.length})',
+                'Danh sách bài đã chấm (${service.omrResults.length})',
                 style: TextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w600,
                   color: AppColors.textPrimary,
                 ),
               ),
@@ -953,7 +904,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           '${index + 1}',
                           style: TextStyle(
                             fontSize: 10,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: AppColors.mossLight,
                           ),
                         ),
@@ -966,14 +917,14 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                             Text(
                               item.studentName,
                               style: TextStyle(
-                                fontSize: 12.5,
-                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
                                 color: AppColors.textPrimary,
                               ),
                             ),
                             Text(
                               '${item.studentCode} · ${item.examCode}',
-                              style: TextStyle(fontSize: 10.5, color: AppColors.textMuted),
+                              style: TextStyle(fontSize: 11, color: AppColors.textMuted),
                             ),
                           ],
                         ),
@@ -982,7 +933,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                         '${item.score}',
                         style: TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w600,
                           color: item.score >= 8.5 ? AppColors.mossAccent : AppColors.gold,
                         ),
                       ),
@@ -1011,7 +962,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: AppColors.card,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(color: AppColors.border),
           ),
           child: Row(
@@ -1023,7 +974,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.mossAccent.withOpacity(0.4)),
                 ),
-                child: Icon(Icons.history_edu, color: AppColors.mossAccent, size: 24),
+                child: Icon(Icons.history_edu, color: AppColors.textMuted, size: 24),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -1034,14 +985,14 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                       essay.examTitle,
                       style: TextStyle(
                         fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 3),
+                    const SizedBox(height: 4),
                     Text(
                       'Đề bài: "${essay.topic}"',
-                      style: TextStyle(fontSize: 12.5, color: AppColors.mossLight),
+                      style: TextStyle(fontSize: 13, color: AppColors.mossLight),
                     ),
                   ],
                 ),
@@ -1060,8 +1011,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     dropdownColor: AppColors.card,
                     style: TextStyle(
                       color: AppColors.textPrimary,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
                     ),
                     items: List.generate(service.essayResults.length, (idx) {
                       return DropdownMenuItem(
@@ -1096,7 +1047,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     padding: const EdgeInsets.all(22),
                     decoration: BoxDecoration(
                       color: AppColors.card,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
@@ -1106,25 +1057,25 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Bài Làm Của Thí Sinh (Đã OCR Văn Bản)',
+                              'Bài làm của thí sinh (đã OCR Văn bản)',
                               style: TextStyle(
                                 fontSize: 14,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.textPrimary,
                               ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
                                 color: AppColors.mossDeep,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                'Độ Nguyên Bản: ${essay.originalityPercentage}%',
+                                'Độ nguyên bản: ${essay.originalityPercentage}%',
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: AppColors.mossAccent,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
@@ -1141,7 +1092,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           child: Text(
                             essay.studentText,
                             style: TextStyle(
-                              fontSize: 13.5,
+                              fontSize: 14,
                               height: 1.7,
                               color: AppColors.textPrimary,
                             ),
@@ -1152,7 +1103,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           'Nhận Xét Sư Phạm Toàn Diện:',
                           style: TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.mossAccent,
                           ),
                         ),
@@ -1160,7 +1111,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                         Text(
                           essay.summaryFeedback,
                           style: TextStyle(
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: AppColors.textSecondary,
                             height: 1.5,
                           ),
@@ -1174,17 +1125,17 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    '✓ Điểm Mạnh Nổi Bật:',
+                                    'Điểm mạnh nổi bật:',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      fontWeight: FontWeight.w800,
-                                      color: Color(0xFF22C55E),
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFF1E8E4E),
                                     ),
                                   ),
                                   ...essay.strengths.map((s) => Text(
                                         '• $s',
                                         style: TextStyle(
-                                            fontSize: 11.5, color: AppColors.textMuted),
+                                            fontSize: 12, color: AppColors.textMuted),
                                       )),
                                 ],
                               ),
@@ -1195,17 +1146,17 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    '⚠ Điểm Cần Cải Thiện:',
+                                    'Điểm cần cải thiện:',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      fontWeight: FontWeight.w800,
-                                      color: Color(0xFFFBBF24),
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0xFFB7791F),
                                     ),
                                   ),
                                   ...essay.improvements.map((im) => Text(
                                         '• $im',
                                         style: TextStyle(
-                                            fontSize: 11.5, color: AppColors.textMuted),
+                                            fontSize: 12, color: AppColors.textMuted),
                                       )),
                                 ],
                               ),
@@ -1227,7 +1178,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                     padding: const EdgeInsets.all(22),
                     decoration: BoxDecoration(
                       color: AppColors.card,
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.border),
                     ),
                     child: Column(
@@ -1237,10 +1188,10 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Barem Điểm Chi Tiết (Rubric)',
+                              'Barem điểm chi tiết (rubric)',
                               style: TextStyle(
-                                fontSize: 14.5,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.textPrimary,
                               ),
                             ),
@@ -1248,7 +1199,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                               '${essay.totalScore} / ${essay.maxScore}',
                               style: TextStyle(
                                 fontSize: 20,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.mossAccent,
                               ),
                             ),
@@ -1275,8 +1226,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                       child: Text(
                                         c.name,
                                         style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w500,
                                           color: AppColors.textPrimary,
                                         ),
                                       ),
@@ -1284,8 +1235,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                                     Text(
                                       '${c.awardedScore}/${c.maxScore}đ',
                                       style: TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
                                         color: AppColors.mossLight,
                                       ),
                                     ),
@@ -1318,7 +1269,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                             onPressed: () {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text('✓ Giáo viên đã phê duyệt điểm tự luận & lưu vào học bạ!'),
+                                  content: Text('Giáo viên đã phê duyệt điểm tự luận & lưu vào học bạ'),
                                 ),
                               );
                             },
@@ -1329,8 +1280,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                             ),
                             icon: const Icon(Icons.verified, size: 18),
                             label: const Text(
-                              'Phê Duyệt & Khóa Điểm Tự Luận',
-                              style: TextStyle(fontWeight: FontWeight.w800),
+                              'Phê duyệt & khóa điểm tự luận',
+                              style: TextStyle(fontWeight: FontWeight.w600),
                             ),
                           ),
                         ),
@@ -1354,7 +1305,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
         color: AppColors.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.border),
       ),
       child: Column(
@@ -1367,10 +1318,10 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Giám Sát Bài Thi Trực Tuyến & Cảnh Báo Bất Thường',
+                    'Giám sát bài thi trực tuyến & cảnh báo bất thường',
                     style: TextStyle(
                       fontSize: 16,
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w600,
                       color: AppColors.textPrimary,
                     ),
                   ),
@@ -1382,22 +1333,22 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 ],
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF22C55E).withOpacity(0.15),
+                  color: const Color(0xFF1E8E4E).withOpacity(0.15),
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: const Color(0xFF22C55E)),
+                  border: Border.all(color: const Color(0xFF1E8E4E)),
                 ),
                 child: const Row(
                   children: [
-                    Icon(Icons.fiber_manual_record, color: Color(0xFF22C55E), size: 10),
+                    Icon(Icons.fiber_manual_record, color: Color(0xFF1E8E4E), size: 10),
                     SizedBox(width: 6),
                     Text(
-                      'Hệ Thống Đang Trực Tiếp',
+                      'Hệ thống đang trực tiếp',
                       style: TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF22C55E),
-                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF1E8E4E),
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
@@ -1420,11 +1371,11 @@ class _AiGradingScreenState extends State<AiGradingScreen>
               TableRow(
                 decoration: BoxDecoration(color: AppColors.canvas),
                 children: [
-                  _tableHead('Họ Tên Thí Sinh'),
-                  _tableHead('Thời Gian Bắt Đầu'),
-                  _tableHead('Tiến Độ Nộp'),
-                  _tableHead('Cảnh Báo Chuyển Tab'),
-                  _tableHead('Điểm AI Tạm Tính'),
+                  _tableHead('Họ tên thí sinh'),
+                  _tableHead('Thời gian bắt đầu'),
+                  _tableHead('Tiến độ nộp'),
+                  _tableHead('Cảnh báo chuyển tab'),
+                  _tableHead('Điểm AI tạm tính'),
                   _tableHead('Hành Động'),
                 ],
               ),
@@ -1446,8 +1397,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w800,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
           color: AppColors.mossLight,
         ),
       ),
@@ -1462,8 +1413,8 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           child: Text(
             name,
             style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
               color: AppColors.textPrimary,
             ),
           ),
@@ -1481,9 +1432,9 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           child: Text(
             warning,
             style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: isSuspect ? FontWeight.w800 : FontWeight.w600,
-              color: isSuspect ? const Color(0xFFEF4444) : const Color(0xFF22C55E),
+              fontSize: 12,
+              fontWeight: isSuspect ? FontWeight.w600 : FontWeight.w500,
+              color: isSuspect ? const Color(0xFFD64545) : const Color(0xFF1E8E4E),
             ),
           ),
         ),
@@ -1493,7 +1444,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
             score,
             style: TextStyle(
               fontSize: 13,
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w600,
               color: AppColors.mossAccent,
             ),
           ),
@@ -1641,15 +1592,8 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
         height: dialogHeight,
         decoration: BoxDecoration(
           color: AppColors.card,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(color: AppColors.mossAccent.withOpacity(0.6), width: 1.5),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.mossAccent.withOpacity(0.12),
-              blurRadius: 30,
-              offset: const Offset(0, 8),
-            ),
-          ],
         ),
         child: Column(
           children: [
@@ -1659,8 +1603,8 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
               decoration: BoxDecoration(
                 color: AppColors.canvas,
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(24),
-                  topRight: Radius.circular(24),
+                  topLeft: Radius.circular(16),
+                  topRight: Radius.circular(16),
                 ),
                 border: Border(bottom: BorderSide(color: AppColors.border)),
               ),
@@ -1672,7 +1616,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                       color: AppColors.mossAccent.withOpacity(0.15),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(Icons.camera_alt_rounded, color: AppColors.mossAccent, size: 20),
+                    child: Icon(Icons.camera_alt_rounded, color: AppColors.textMuted, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -1680,16 +1624,16 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Quét Camera Chấm Phiếu Trắc Nghiệm',
+                          'Quét camera chấm phiếu trắc nghiệm',
                           style: TextStyle(
                             fontSize: 15,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w600,
                             color: AppColors.textPrimary,
                           ),
                         ),
                         Text(
                           'Mã đề: ${widget.selectedExamCode} • Tự nhận diện và hiện điểm ngay',
-                          style: TextStyle(fontSize: 11.5, color: AppColors.textMuted),
+                          style: TextStyle(fontSize: 12, color: AppColors.textMuted),
                         ),
                       ],
                     ),
@@ -1728,24 +1672,23 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
         children: [
           // Success Badge
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
               color: AppColors.mossAccent.withOpacity(0.15),
               borderRadius: BorderRadius.circular(30),
               border: Border.all(color: AppColors.mossAccent),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(Icons.check_circle_rounded, color: AppColors.mossAccent, size: 18),
                 SizedBox(width: 8),
                 Text(
-                  '✓ ĐÃ QUÉT & CHẤM XONG BẰNG AI',
+                  'Đã quét & chấm xong bằng AI',
                   style: TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w900,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.mossAccent,
-                    letterSpacing: 0.5,
                   ),
                 ),
               ],
@@ -1759,16 +1702,9 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
             width: double.infinity,
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  AppColors.mossPrimary.withOpacity(0.4),
-                  AppColors.card,
-                ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: AppColors.mossAccent.withOpacity(0.5), width: 1.5),
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
@@ -1777,7 +1713,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                   children: [
                     Container(
                       padding: const EdgeInsets.all(10),
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: AppColors.mossAccent,
                         shape: BoxShape.circle,
                       ),
@@ -1789,19 +1725,18 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'HỌC SINH ĐƯỢC CHẤM:',
+                            'Học sinh được chấm:',
                             style: TextStyle(
                               fontSize: 11,
                               color: AppColors.textMuted,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.5,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                           Text(
                             res.studentName,
                             style: TextStyle(
                               fontSize: 22,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w600,
                               color: AppColors.textPrimary,
                             ),
                           ),
@@ -1833,25 +1768,17 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
             padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
             decoration: BoxDecoration(
               color: AppColors.canvas,
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.mossAccent.withOpacity(0.3)),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.mossGlow,
-                  blurRadius: 20,
-                  offset: Offset(0, 4),
-                ),
-              ],
             ),
             child: Column(
               children: [
                 Text(
-                  'KẾT QUẢ ĐIỂM SỐ',
+                  'Kết quả điểm số',
                   style: TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w600,
                     color: AppColors.textMuted,
-                    letterSpacing: 1,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -1864,7 +1791,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                       res.score.toStringAsFixed(2),
                       style: TextStyle(
                         fontSize: 52,
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w600,
                         color: AppColors.mossAccent,
                         height: 1.0,
                       ),
@@ -1874,7 +1801,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                       '/ 10.0',
                       style: TextStyle(
                         fontSize: 20,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w500,
                         color: AppColors.textMuted,
                       ),
                     ),
@@ -1884,18 +1811,18 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                   decoration: BoxDecoration(
-                    color: isGood ? const Color(0xFF16A34A).withOpacity(0.2) : const Color(0xFFEAB308).withOpacity(0.2),
+                    color: isGood ? const Color(0xFF16A34A).withOpacity(0.2) : const Color(0xFFB7791F).withOpacity(0.2),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: isGood ? const Color(0xFF22C55E) : const Color(0xFFEAB308),
+                      color: isGood ? const Color(0xFF1E8E4E) : const Color(0xFFB7791F),
                     ),
                   ),
                   child: Text(
-                    isGood ? '🌟 XẾP LOẠI: XUẤT SẮC' : '👍 XẾP LOẠI: ĐẠT YÊU CẦU',
+                    isGood ? 'Xếp loại: Xuất sắc' : 'Xếp loại: Đạt yêu cầu',
                     style: TextStyle(
                       fontSize: 12,
-                      fontWeight: FontWeight.w800,
-                      color: isGood ? const Color(0xFF4ADE80) : const Color(0xFFFACC15),
+                      fontWeight: FontWeight.w600,
+                      color: isGood ? const Color(0xFF1E8E4E) : const Color(0xFFB7791F),
                     ),
                   ),
                 ),
@@ -1911,7 +1838,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
               Expanded(
                 child: _buildResultStatTile(
                   icon: Icons.check_circle_outline,
-                  color: const Color(0xFF22C55E),
+                  color: const Color(0xFF1E8E4E),
                   title: 'Số câu đúng',
                   value: '${res.correctCount}/${res.totalCount}',
                 ),
@@ -1920,7 +1847,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
               Expanded(
                 child: _buildResultStatTile(
                   icon: Icons.cancel_outlined,
-                  color: const Color(0xFFEF4444),
+                  color: const Color(0xFFD64545),
                   title: 'Số câu sai',
                   value: '${res.totalCount - res.correctCount}',
                 ),
@@ -1951,7 +1878,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   icon: Icon(Icons.remove_red_eye_outlined, size: 18),
-                  label: Text('Xem Chi Tiết & Lưu', style: TextStyle(fontWeight: FontWeight.w700)),
+                  label: Text('Xem chi tiết & lưu', style: TextStyle(fontWeight: FontWeight.w500)),
                 ),
               ),
               const SizedBox(width: 12),
@@ -1963,10 +1890,10 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                     foregroundColor: AppColors.background,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    elevation: 3,
+                    elevation: 0,
                   ),
                   icon: const Icon(Icons.qr_code_scanner_rounded, size: 18),
-                  label: const Text('Quét Tiếp Bài Khác ➔', style: TextStyle(fontWeight: FontWeight.w800)),
+                  label: const Text('Quét tiếp bài khác', style: TextStyle(fontWeight: FontWeight.w600)),
                 ),
               ),
             ],
@@ -1978,7 +1905,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
 
   Widget _buildMetaChip(IconData icon, String text) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: AppColors.canvas,
         borderRadius: BorderRadius.circular(8),
@@ -1989,7 +1916,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
         children: [
           Icon(icon, size: 14, color: AppColors.textMuted),
           const SizedBox(width: 6),
-          Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+          Text(text, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
         ],
       ),
     );
@@ -2016,7 +1943,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
             value,
             style: TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w600,
               color: color,
             ),
           ),
@@ -2042,14 +1969,14 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
           // CAMERA SIMULATION FRAME WITH SCANNING LASER
           Expanded(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               child: Stack(
                 children: [
                   // Camera dark background
                   Container(
                     width: double.infinity,
                     height: double.infinity,
-                    color: const Color(0xFF040705),
+                    color: const Color(0xFF12110F),
                   ),
 
                   // Paper outline guide watermark
@@ -2072,19 +1999,18 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                           Icon(Icons.description_rounded, size: 48, color: Colors.white.withOpacity(0.15)),
                           const SizedBox(height: 8),
                           Text(
-                            'PHIẾU TRẮC NGHIỆM',
+                            'Phiếu trắc nghiệm',
                             style: TextStyle(
                               fontSize: 12,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w600,
                               color: Colors.white.withOpacity(0.3),
-                              letterSpacing: 1.5,
                             ),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'Căn 4 góc giấy thi vào 4 góc xanh',
                             style: TextStyle(
-                              fontSize: 10.5,
+                              fontSize: 11,
                               color: Colors.white.withOpacity(0.25),
                             ),
                           ),
@@ -2119,13 +2045,6 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                           height: 2.5,
                           decoration: BoxDecoration(
                             color: AppColors.mossAccent,
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.mossAccent.withOpacity(0.9),
-                                blurRadius: 10,
-                                spreadRadius: 3,
-                              ),
-                            ],
                           ),
                         ),
                       );
@@ -2141,10 +2060,10 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
                             color: Colors.black.withOpacity(0.7),
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: Colors.redAccent.withOpacity(0.5)),
                           ),
                           child: const Row(
@@ -2153,10 +2072,10 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                               CircleAvatar(radius: 4, backgroundColor: Colors.redAccent),
                               SizedBox(width: 6),
                               Text(
-                                'LIVE CAMERA',
+                                'Live camera',
                                 style: TextStyle(
                                   fontSize: 11,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w600,
                                   color: Colors.white,
                                 ),
                               ),
@@ -2195,7 +2114,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const SizedBox(
+                            SizedBox(
                               width: 46,
                               height: 46,
                               child: CircularProgressIndicator(
@@ -2205,18 +2124,17 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                             ),
                             const SizedBox(height: 16),
                             Text(
-                              'AI ĐANG NHẬN DIỆN VÀ CHẤM BÀI...',
+                              'AI đang nhận diện và chấm bài...',
                               style: TextStyle(
                                 fontSize: 13,
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.mossAccent,
-                                letterSpacing: 1,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
                               'Đọc ô tô trắc nghiệm (0.3s)',
-                              style: TextStyle(fontSize: 11.5, color: Colors.white.withOpacity(0.7)),
+                              style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7)),
                             ),
                           ],
                         ),
@@ -2239,11 +2157,11 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
             ),
             child: Row(
               children: [
-                Icon(Icons.person_search_rounded, color: AppColors.mossAccent, size: 20),
+                Icon(Icons.person_search_rounded, color: AppColors.textMuted, size: 20),
                 const SizedBox(width: 10),
                 Text(
                   'Học sinh quét:',
-                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.textMuted),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textMuted),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -2254,7 +2172,7 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
                       style: TextStyle(
                         color: AppColors.textPrimary,
                         fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w500,
                       ),
                       isExpanded: true,
                       items: _sampleStudents.map((s) {
@@ -2287,12 +2205,12 @@ class _LiveCameraOmrScannerDialogState extends State<LiveCameraOmrScannerDialog>
               foregroundColor: AppColors.background,
               minimumSize: const Size.fromHeight(50),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              elevation: 4,
+              elevation: 0,
             ),
             icon: const Icon(Icons.center_focus_strong_rounded, size: 22),
             label: const Text(
-              '⚡ BẤM QUÉT & CHẤM NGAY (0.3S)',
-              style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w900, letterSpacing: 0.5),
+              'Bấm quét & chấm ngay (0.3s)',
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
             ),
           ),
         ],

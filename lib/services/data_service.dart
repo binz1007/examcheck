@@ -509,17 +509,25 @@ class DataService extends ChangeNotifier {
     double score,
     double timeSec,
   ) {
+    // Câu sai rải rác theo từng học sinh, nghiêng về các câu vận dụng cao ở cuối đề
+    final seed = studentCode.codeUnits.fold<int>(7, (a, b) => (a * 31 + b) & 0xFFFFFF);
+    int weight(int q) => (q * 7919 + seed) % 97 + q * 2;
+    final order = List<int>.generate(totalCount, (k) => k + 1)
+      ..sort((a, b) => weight(a).compareTo(weight(b)));
+    final wrongQuestions = order.reversed.take(totalCount - correctCount).toSet();
+
     final bubbles = <BubbleDetection>[];
     for (int i = 1; i <= totalCount; i++) {
-      final isCorrect = i <= correctCount;
+      final isCorrect = !wrongQuestions.contains(i);
       final correctOpt = ['A', 'B', 'C', 'D'][(i * 3 + 1) % 4];
-      final chosen = isCorrect ? correctOpt : ['A', 'B', 'C', 'D'][(i * 3 + 2) % 4];
+      final chosen = isCorrect ? correctOpt : ['A', 'B', 'C', 'D'][(i * 3 + 2 + seed % 2) % 4];
       bubbles.add(BubbleDetection(
         questionNumber: i,
         chosenOption: chosen,
         isCorrect: isCorrect,
         confidence: 0.94 + (Random().nextDouble() * 0.05),
         status: (i == 17 && !isCorrect) ? 'faint' : 'ok',
+        correctOption: correctOpt,
       ));
     }
 
@@ -930,6 +938,7 @@ class DataService extends ChangeNotifier {
         chosenOption: chosenLetter,
         isCorrect: isCorrect,
         confidence: 1.0,
+        correctOption: ['A', 'B', 'C', 'D'][q.correctIndex],
       ));
     }
 
