@@ -118,6 +118,29 @@ jobs:
         uses: actions/deploy-pages@v4
 
   # ============================================================================
+  # JOB: ĐƯA WEB LÊN FIREBASE, link examcheckvn.web.app (chỉ khi bấm Run workflow)
+  # ============================================================================
+  deploy-firebase:
+    name: 🔥 Deploy to Firebase Hosting
+    needs: [build-and-verify, test-database]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout repository
+        uses: actions/checkout@v4
+      - name: 📥 Download web build
+        uses: actions/download-artifact@v4
+        with:
+          name: flutter-web-bundle
+          path: build/web
+      - name: 🚀 Deploy
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EXAMCHECKVN }}
+          projectId: examcheckvn
+          channelId: live
+
+  # ============================================================================
   # JOB 2: DOCKER IMAGE BUILD & CLOUD DEPLOYMENT
   # ============================================================================
   docker-and-deploy:
