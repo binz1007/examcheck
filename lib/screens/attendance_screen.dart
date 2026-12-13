@@ -33,7 +33,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 2, vsync: this);
     service.addListener(_onServiceUpdate);
     _startQrTimer();
   }
@@ -108,10 +108,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                     icon: Icon(Icons.qr_code_2, size: 18),
                     text: 'Quét mã QR động (đổi sau 1 phút)',
                   ),
-                  Tab(
-                    icon: Icon(Icons.face_retouching_natural, size: 18),
-                    text: 'Khuôn mặt (đang phát triển)',
-                  ),
                 ],
               ),
             ),
@@ -123,13 +119,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
           AnimatedBuilder(
             animation: _tabController,
             builder: (context, _) {
-              if (_tabController.index == 0) {
-                return _buildOneTapAttendance();
-              } else if (_tabController.index == 1) {
-                return _buildQrAttendance();
-              } else {
-                return _buildFaceAiAttendance();
-              }
+              return _tabController.index == 0 ? _buildOneTapAttendance() : _buildQrAttendance();
             },
           ),
         ],
@@ -1135,66 +1125,6 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                 color: AppColors.mossAccent,
                 minHeight: 6,
                 borderRadius: BorderRadius.circular(3),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // =========================================================================
-  // TAB 3: FACE AI RECOGNITION
-  // =========================================================================
-  Widget _buildFaceAiAttendance() {
-    return Container(
-      padding: const EdgeInsets.all(28),
-      decoration: BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                  color: AppColors.canvas,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppColors.border),
-                ),
-                child: Text(
-                  'Đang phát triển',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Icon(Icons.face_outlined, size: 40, color: AppColors.textMuted),
-              const SizedBox(height: 12),
-              Text(
-                'Điểm danh bằng khuôn mặt chưa dùng được',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Tính năng này chưa bật camera và chưa nhận diện ai. '
-                'Khi làm xong sẽ cần ảnh đăng ký của từng học sinh và sự đồng ý của phụ huynh. '
-                'Trong lúc chờ, thầy cô dùng điểm danh 1 chạm hoặc mã QR.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
-              ),
-              const SizedBox(height: 20),
-              PressEffect(
-                child: OutlinedButton.icon(
-                  onPressed: () => _tabController.animateTo(1),
-                  icon: const Icon(Icons.qr_code_2, size: 16),
-                  label: const Text('Dùng mã QR'),
-                ),
               ),
             ],
           ),
