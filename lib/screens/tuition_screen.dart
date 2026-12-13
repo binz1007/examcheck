@@ -1,3 +1,4 @@
+import '../utils/vietqr.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -17,25 +18,6 @@ class _TuitionScreenState extends State<TuitionScreen> {
   final service = DataService();
   final currencyFormat = NumberFormat('#,##0', 'vi_VN');
 
-  // Danh sách các ngân hàng hỗ trợ VietQR tại Việt Nam
-  final Map<String, String> _banksList = {
-    'Vietcombank (VCB)': 'VCB',
-    'MB Bank (Quân Đội)': 'MB',
-    'Techcombank (TCB)': 'TCB',
-    'ACB (Á Châu)': 'ACB',
-    'VPBank (Việt Nam Thịnh Vượng)': 'VPB',
-    'BIDV (Đầu tư & Phát triển)': 'BIDV',
-    'VietinBank (Công Thương)': 'CTG',
-    'TPBank (Tiên Phong)': 'TPB',
-    'Sacombank (Sài Gòn Thương Tín)': 'STB',
-    'Agribank (Nông Nghiệp)': 'VBA',
-    'HDBank': 'HDB',
-    'OCB (Phương Đông)': 'OCB',
-    'VIB (Quốc Tế)': 'VIB',
-    'MSB (Hàng Hải)': 'MSB',
-    'SeABank': 'SEAB',
-    'LPBank (Bưu Điện Liên Việt)': 'LPB',
-  };
 
   @override
   void initState() {
@@ -55,8 +37,9 @@ class _TuitionScreenState extends State<TuitionScreen> {
 
   // ----------------- HỘP THOẠI CÀI ĐẶT TÀI KHOẢN NGÂN HÀNG CỦA TÔI -----------------
   void _showBankConfigDialog() {
-    String selectedBankName = service.bankName;
-    String selectedBankCode = service.bankCode;
+    final savedBank = bankFor(bin: service.bankCode, name: service.bankName);
+    String selectedBankName = savedBank.name;
+    String selectedBankCode = savedBank.bin;
     final accountController = TextEditingController(text: service.bankAccountNumber);
     final holderController = TextEditingController(text: service.bankAccountHolder);
     final syntaxController = TextEditingController(text: service.transferSyntax);
@@ -116,19 +99,21 @@ class _TuitionScreenState extends State<TuitionScreen> {
                       const SizedBox(height: 6),
                       DropdownButtonFormField<String>(
                         value: selectedBankName,
+                        isExpanded: true,
+                        menuMaxHeight: 360,
                         dropdownColor: AppColors.card,
                         decoration: const InputDecoration(contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 10)),
-                        items: _banksList.keys.map((bName) {
+                        items: vietQrBanks.map((bank) {
                           return DropdownMenuItem(
-                            value: bName,
-                            child: Text(bName, style: TextStyle(fontSize: 13, color: AppColors.textPrimary)),
+                            value: bank.name,
+                            child: Text(bank.name, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: AppColors.textPrimary)),
                           );
                         }).toList(),
                         onChanged: (newBank) {
                           if (newBank != null) {
                             setModalState(() {
                               selectedBankName = newBank;
-                              selectedBankCode = _banksList[newBank] ?? 'VCB';
+                              selectedBankCode = bankFor(name: newBank).bin;
                             });
                           }
                         },
@@ -241,9 +226,14 @@ class _TuitionScreenState extends State<TuitionScreen> {
 
   // ----------------- HỘP THOẠI HIỂN THỊ MÃ VIETQR THEO TÀI KHOẢN CỦA GIÁO VIÊN -----------------
   void _showVietQrDialog(TuitionItem item) {
-    final memo = '${service.transferSyntax} ${item.studentName.toUpperCase()}';
-    // Chuỗi mã QR Napas247 / VietQR thực tế
-    final qrData = '2|99|${service.bankAccountNumber}|${service.bankAccountHolder}|${service.bankName}|0|0|${item.totalFee}|$memo|transfer_p2p';
+    final memo = plainTransferText('${service.transferSyntax} ${item.studentName}');
+    // Mã VietQR chuẩn Napas, app ngân hàng quét là điền sẵn số tiền và nội dung
+    final qrData = buildVietQr(
+      bankBin: bankFor(bin: service.bankCode, name: service.bankName).bin,
+      accountNumber: service.bankAccountNumber,
+      amount: item.totalFee,
+      message: memo,
+    );
 
     showDialog(
       context: context,

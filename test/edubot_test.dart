@@ -7,6 +7,12 @@ void main() {
     const cases = {
       '1+1': '= 2',
       '1+1 bằng mấy?': '= 2',
+      '2+3 bằng máy': '= 5',
+      '2+3 bằng mây': '= 5',
+      '7*8 bằng bao nhiu': '= 56',
+      '9-4 = mấy ạ': '= 5',
+      '6 chia 3 bang may': '= 2',
+      'một cộng một bằng máy': '= 2',
       '1 + 1 = ?': '= 2',
       'một cộng một bằng mấy': '= 2',
       'Xin chào 1+1 bằng mấy?': '= 2',

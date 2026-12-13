@@ -35,8 +35,8 @@ class DataService extends ChangeNotifier {
   bool isLoggedIn = true;
 
   // Bank Account Configuration for VietQR (Tài khoản ngân hàng của giáo viên)
-  String bankName = 'Vietcombank (VCB)';
-  String bankCode = 'VCB';
+  String bankName = 'Vietcombank (Ngoại Thương)';
+  String bankCode = '970436';
   // Số mẫu toàn 0: không để số giống tài khoản thật trên bản công khai
   String bankAccountNumber = '0000 0000 0000';
   String bankAccountHolder = 'TAI KHOAN MAU';

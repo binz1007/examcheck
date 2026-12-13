@@ -40,7 +40,7 @@ jobs:
         run: flutter analyze --no-fatal-infos
 
       - name: 🧪 Test
-        run: flutter test test/edubot_test.dart test/question_parser_test.dart
+        run: flutter test test/edubot_test.dart test/question_parser_test.dart test/vietqr_test.dart
 
       - name: 🚀 Build Flutter Web Release
         env:

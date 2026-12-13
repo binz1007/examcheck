@@ -26,7 +26,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
 
   // Dynamic QR Code Timer
   Timer? _qrTimer;
-  int _qrCountdown = 15;
+  static const int _qrSeconds = 60;
+  int _qrCountdown = _qrSeconds;
   String _qrPayload = 'EXAMCHECK_ATTENDANCE_SESSION_882910';
 
   @override
@@ -44,7 +45,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
         if (_qrCountdown > 1) {
           _qrCountdown--;
         } else {
-          _qrCountdown = 15;
+          _qrCountdown = _qrSeconds;
           _qrPayload = 'EXAMCHECK_ATTENDANCE_SESSION_${DateTime.now().millisecondsSinceEpoch}';
         }
       });
@@ -105,7 +106,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   ),
                   Tab(
                     icon: Icon(Icons.qr_code_2, size: 18),
-                    text: 'Quét mã QR động (đổi sau 15s)',
+                    text: 'Quét mã QR động (đổi sau 1 phút)',
                   ),
                   Tab(
                     icon: Icon(Icons.face_retouching_natural, size: 18),
@@ -1088,7 +1089,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                'Mã QR tự động đổi sau mỗi 15 giây để chống gửi ảnh điểm danh hộ.',
+                'Mã QR tự đổi sau mỗi phút để chống gửi ảnh điểm danh hộ',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: AppColors.textMuted),
               ),
@@ -1129,7 +1130,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               ),
               const SizedBox(height: 10),
               LinearProgressIndicator(
-                value: _qrCountdown / 15.0,
+                value: _qrCountdown / _qrSeconds,
                 backgroundColor: AppColors.canvas,
                 color: AppColors.mossAccent,
                 minHeight: 6,

@@ -73,6 +73,11 @@ String _normalize(String input) {
   s = s.replaceAllMapped(RegExp(r'%\s*của'), (m) => '% *');
   s = _swap(s, 'bằng', '=');
   s = _swap(s, _filler, ' ');
+  // Sau dấu bằng chỉ còn chữ, không có số hay x: đó là chữ hỏi kết quả gõ sai dấu ("bằng máy", "bằng bao nhiu")
+  final asked = RegExp(r'^(.*\S)\s*=\s*[^=\dx()]*$').firstMatch(s);
+  if (asked != null && !RegExp(r'\d|x').hasMatch(s.substring(s.lastIndexOf('=') + 1))) {
+    s = asked[1]!;
+  }
   // "bằng mấy" đã thành "= " sau khi thay "bằng": dấu bằng ở cuối là dấu hỏi kết quả
   s = s.replaceAll(RegExp(r'^[\s.,;:]+|[=\s.,;:]+$'), '');
   s = _numbersFromWords(s);
