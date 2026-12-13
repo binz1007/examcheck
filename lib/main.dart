@@ -119,7 +119,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     'Lớp học, bài chấm và học phí trên một màn hình',
     'Phiếu trắc nghiệm OMR và bài tự luận đối chiếu barem',
     'Đề theo ma trận của Bộ GD&ĐT, soạn nhanh bằng AI',
-    'Điểm danh bằng QR động hoặc nhận diện khuôn mặt',
+    'Điểm danh 1 chạm hoặc bằng mã QR',
     'Học bạ điện tử, tiến độ và năng lực từng học sinh',
     'Tính theo buổi học thực tế, thu qua mã VietQR',
     'Phân bố điểm, câu hỏi gây nhầm lẫn và chất lượng đề',

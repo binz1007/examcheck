@@ -110,7 +110,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   ),
                   Tab(
                     icon: Icon(Icons.face_retouching_natural, size: 18),
-                    text: 'Nhận diện khuôn mặt AI (Face ID)',
+                    text: 'Khuôn mặt (đang phát triển)',
                   ),
                 ],
               ),
@@ -1156,98 +1156,44 @@ class _AttendanceScreenState extends State<AttendanceScreen>
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 580),
+          constraints: const BoxConstraints(maxWidth: 520),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.face_retouching_natural, color: AppColors.textMuted, size: 24),
-                  SizedBox(width: 8),
-                  Text(
-                    'Nhận diện khuôn mặt AI (Face ID camera)',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                    ),
-                  ),
-                ],
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: AppColors.canvas,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Text(
+                  'Đang phát triển',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Icon(Icons.face_outlined, size: 40, color: AppColors.textMuted),
+              const SizedBox(height: 12),
+              Text(
+                'Điểm danh bằng khuôn mặt chưa dùng được',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
               ),
               const SizedBox(height: 8),
               Text(
-                'Camera AI quét nhận diện học sinh khi bước vào cửa lớp (Tốc độ 0.2s - Độ chính xác 99.8%)',
+                'Tính năng này chưa bật camera và chưa nhận diện ai. '
+                'Khi làm xong sẽ cần ảnh đăng ký của từng học sinh và sự đồng ý của phụ huynh. '
+                'Trong lúc chờ, thầy cô dùng điểm danh 1 chạm hoặc mã QR.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+                style: TextStyle(fontSize: 14, height: 1.5, color: AppColors.textSecondary),
               ),
-              const SizedBox(height: 24),
-
-              // Camera Simulator Frame
-              Container(
-                height: 260,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  color: AppColors.canvas,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.mossAccent.withOpacity(0.5), width: 1.5),
-                ),
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Icon(Icons.videocam_outlined, size: 64, color: AppColors.borderLight),
-                    // Face Detection Bounding Box
-                    Container(
-                      width: 140,
-                      height: 170,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.positive, width: 2),
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: Padding(
-                          padding: EdgeInsets.all(6),
-                          child: Text(
-                            'Trần Bảo Châu\n99.4% Match',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 11,
-                              color: AppColors.positive,
-                              fontWeight: FontWeight.w500,
-                              backgroundColor: Colors.black87,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 12,
-                      right: 14,
-                      child: Row(
-                        children: [
-                          Icon(Icons.fiber_manual_record, color: AppColors.danger, size: 12),
-                          SizedBox(width: 6),
-                          Text('Live 60FPS', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w500)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 20),
               PressEffect(
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Điểm danh Face ID thành công cho Trần Bảo Châu')),
-                    );
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.mossPrimary,
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  ),
-                  icon: const Icon(Icons.camera_alt, size: 16),
-                  label: const Text('Bật camera điểm danh tự động'),
+                child: OutlinedButton.icon(
+                  onPressed: () => _tabController.animateTo(1),
+                  icon: const Icon(Icons.qr_code_2, size: 16),
+                  label: const Text('Dùng mã QR'),
                 ),
               ),
             ],
