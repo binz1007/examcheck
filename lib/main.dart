@@ -16,6 +16,8 @@ import 'screens/educational_chat_screen.dart';
 import 'config/cloud_config.dart';
 import 'screens/classroom/classroom_screen.dart';
 import 'services/data_service.dart';
+import 'services/app_role.dart';
+import 'services/cloud_api.dart';
 import 'widgets/press_effect.dart';
 
 Future<void> main() async {
@@ -77,17 +79,22 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   void initState() {
     super.initState();
     service.addListener(_onServiceUpdate);
+    CloudApi().addListener(_onServiceUpdate);
   }
 
   @override
   void dispose() {
     service.removeListener(_onServiceUpdate);
+    CloudApi().removeListener(_onServiceUpdate);
     super.dispose();
   }
 
   void _onServiceUpdate() {
     if (!mounted) return;
-    setState(() {});
+    setState(() {
+      // Vừa đăng nhập bằng tài khoản học sinh mà đang ở trang giáo viên: đưa về trang học sinh
+      if (!AppRole.canOpen(_currentIndex)) _currentIndex = AppRole.studentHome;
+    });
     // AppColors là biến tĩnh nên widget const không tự biết nền vừa đổi.
     // Vẽ lại cả cây thay vì đổi key: đổi key sẽ xoá bài thi và đề đang soạn dở.
     if (_wasDark != service.isDarkMode) {
@@ -132,7 +139,9 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   void _onNavigate(int index) {
     setState(() {
       // Cổng học sinh mẫu nhường chỗ cho lớp học thật khi đã có máy chủ
-      _currentIndex = CloudConfig.isConfigured && index == 8 ? _classroomIndex : index;
+      final target = CloudConfig.isConfigured && index == 8 ? _classroomIndex : index;
+      // Học sinh không mở được trang của giáo viên
+      _currentIndex = AppRole.canOpen(target) ? target : AppRole.studentHome;
     });
   }
 
@@ -152,6 +161,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isDesktop = constraints.maxWidth >= 900;
+        final isStudent = AppRole.isStudent;
 
         return Scaffold(
           backgroundColor: AppColors.background,
@@ -194,6 +204,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                           onNavigateToTeacherStudio: () => _onNavigate(0),
                           isStudentPortalActive: _currentIndex == 8,
                           isClassroomActive: _currentIndex == _classroomIndex,
+                          isStudent: isStudent,
                         ),
                         if (CloudConfig.isConfigured && _currentIndex < 7)
                           _SampleDataNotice(onOpenClassroom: () => _onNavigate(_classroomIndex)),
@@ -211,7 +222,9 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                               const TuitionScreen(),
                               const AnalyticsScreen(),
                               const SettingsScreen(),
-                              StudentExamRoomScreen(onBackToTeacherStudio: () => _onNavigate(0)),
+                              StudentExamRoomScreen(
+                                onBackToTeacherStudio: isStudent ? null : () => _onNavigate(0),
+                              ),
                               const EducationalChatScreen(),
                               if (CloudConfig.isConfigured) const ClassroomScreen(),
                             ],
@@ -307,7 +320,8 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
           ),
           // Mobile Bottom Bar if not on desktop
           // Thanh dưới chỉ có 5 mục đầu; ở mục khác thì ẩn để không sáng nhầm
-          bottomNavigationBar: isDesktop || _currentIndex > 4
+          // Học sinh không có thanh dưới: 5 mục đó đều là việc của giáo viên
+          bottomNavigationBar: isDesktop || isStudent || _currentIndex > 4
               ? null
               : Container(
                   decoration: BoxDecoration(

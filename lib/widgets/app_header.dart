@@ -18,6 +18,9 @@ class AppHeader extends StatelessWidget {
   /// Đang ở lớp học thật: ẩn phần chọn lớp và nút chấm của dữ liệu mẫu.
   final bool isClassroomActive;
 
+  /// Học sinh: ẩn chọn lớp, nút chấm bài và lối sang studio giáo viên.
+  final bool isStudent;
+
   const AppHeader({
     super.key,
     required this.title,
@@ -29,6 +32,7 @@ class AppHeader extends StatelessWidget {
     this.onNavigateToTeacherStudio,
     this.isStudentPortalActive = false,
     this.isClassroomActive = false,
+    this.isStudent = false,
   });
 
   @override
@@ -72,7 +76,7 @@ class AppHeader extends StatelessWidget {
                     Text(
                       isClassroomActive
                           ? 'Lưu theo tài khoản'
-                          : (isStudentPortalActive ? 'Phòng thi trực tuyến' : service.selectedClass),
+                          : (isStudentPortalActive || isStudent ? 'Phòng thi trực tuyến' : service.selectedClass),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 12, color: AppColors.textMuted),
@@ -80,7 +84,7 @@ class AppHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              _iconButton(
+              if (!isStudent) _iconButton(
                 icon: isStudentPortalActive ? Icons.space_dashboard_outlined : Icons.school_outlined,
                 tooltip: isStudentPortalActive ? 'Về studio giáo viên' : 'Cổng học sinh',
                 onPressed: isStudentPortalActive ? onNavigateToTeacherStudio : onNavigateToStudentPortal,
@@ -139,7 +143,7 @@ class AppHeader extends StatelessWidget {
           const SizedBox(width: 16),
 
           // Chọn lớp
-          if (!isClassroomActive) Container(
+          if (!isClassroomActive && !isStudent) Container(
             height: 36,
             padding: const EdgeInsets.only(left: 12, right: 8),
             decoration: BoxDecoration(
@@ -200,7 +204,7 @@ class AppHeader extends StatelessWidget {
           const SizedBox(width: 8),
 
           // Chuyển giữa studio giáo viên và cổng học sinh: liên kết chữ, không phải nút thứ hai
-          if (!isClassroomActive) PressEffect(
+          if (!isClassroomActive && !isStudent) PressEffect(
             child: TextButton(
               onPressed: isStudentPortalActive ? onNavigateToTeacherStudio : onNavigateToStudentPortal,
               style: TextButton.styleFrom(
@@ -227,7 +231,7 @@ class AppHeader extends StatelessWidget {
 
           const SizedBox(width: 8),
 
-          if (!isClassroomActive) SizedBox(
+          if (!isClassroomActive && !isStudent) SizedBox(
             height: 36,
             child: PressEffect(
               child: ElevatedButton.icon(
@@ -275,7 +279,7 @@ class AppHeader extends StatelessWidget {
           insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
           child: TeacherAuthScreen(
             initialIsRegister: isRegister,
-            initialIsStudent: isStudentPortalActive,
+            initialIsStudent: isStudentPortalActive || isStudent,
             onSuccess: () => Navigator.of(context).maybePop(),
             onOpenStudentRoom: () {
               onNavigateToStudentPortal?.call();

@@ -3,6 +3,7 @@ import '../theme/app_theme.dart';
 import '../config/cloud_config.dart';
 import '../services/cloud_api.dart';
 import '../services/data_service.dart';
+import '../services/app_role.dart';
 import '../screens/teacher_auth_screen.dart';
 import 'bubble_mark.dart';
 import 'press_effect.dart';
@@ -57,9 +58,11 @@ class AppSidebar extends StatelessWidget {
           Divider(height: 1, color: AppColors.border),
 
           Expanded(
-            child: ListView(
+            child: ListenableBuilder(
+              listenable: CloudApi(),
+              builder: (context, _) => ListView(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-              children: [
+              children: AppRole.isStudent ? _studentItems() : [
                 if (CloudConfig.isConfigured) ...[
                   _navGroupLabel('Lớp thật'),
                   _navItem(
@@ -125,6 +128,7 @@ class AppSidebar extends StatelessWidget {
                 ),
               ],
             ),
+            ),
           ),
 
           // Tài khoản
@@ -137,6 +141,18 @@ class AppSidebar extends StatelessWidget {
     );
   }
 
+  /// Học sinh chỉ thấy phần học tập: chấm bài, soạn đề, học phí... là việc của giáo viên.
+  List<Widget> _studentItems() {
+    return [
+      _navGroupLabel('Học tập'),
+      if (CloudConfig.isConfigured)
+        _navItem(index: 10, icon: Icons.cloud_done_outlined, title: 'Lớp học trực tuyến')
+      else
+        _navItem(index: 8, icon: Icons.school_outlined, title: 'Cổng học sinh thi'),
+      _navItem(index: 9, icon: Icons.forum_outlined, title: 'EduBot'),
+    ];
+  }
+
   /// Có máy chủ thì hiện tài khoản thật, không hiện giáo viên mẫu.
   Widget _accountCard(BuildContext context) {
     final String name;
@@ -146,9 +162,16 @@ class AppSidebar extends StatelessWidget {
       name = api.isSignedIn ? api.fullName : 'Chưa đăng nhập';
       detail = api.isSignedIn ? (api.isTeacher ? 'Giáo viên' : 'Học sinh') : 'Mở lớp học để đăng nhập';
     } else {
-      final teacher = DataService().currentTeacher;
-      name = teacher?.name ?? 'Tài khoản giáo viên';
-      detail = '${teacher?.subject ?? 'Môn học'} · ${teacher?.schoolName ?? 'Trường'}';
+      final service = DataService();
+      final student = service.currentStudent;
+      if (service.isStudentMode && student != null) {
+        name = student.name;
+        detail = 'Học sinh · ${student.className}';
+      } else {
+        final teacher = service.currentTeacher;
+        name = teacher?.name ?? 'Tài khoản giáo viên';
+        detail = '${teacher?.subject ?? 'Môn học'} · ${teacher?.schoolName ?? 'Trường'}';
+      }
     }
     return Padding(
       padding: const EdgeInsets.all(12),
@@ -235,6 +258,22 @@ class AppSidebar extends StatelessWidget {
     }
     final service = DataService();
     final teacher = service.currentTeacher;
+
+    // Học sinh không xem thông tin giáo viên: mở thẳng hộp đăng nhập/đổi tài khoản
+    if (service.isStudentMode) {
+      showDialog(
+        context: context,
+        builder: (_) => Dialog(
+          backgroundColor: Colors.transparent,
+          child: TeacherAuthScreen(
+            initialIsRegister: false,
+            initialIsStudent: true,
+            onOpenStudentRoom: () => onDestinationSelected(8),
+          ),
+        ),
+      );
+      return;
+    }
 
     showDialog(
       context: context,

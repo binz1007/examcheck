@@ -9,12 +9,13 @@ import 'teacher_auth_screen.dart';
 import '../widgets/press_effect.dart';
 
 class StudentExamRoomScreen extends StatefulWidget {
-  final VoidCallback onBackToTeacherStudio;
+  /// Bỏ trống khi người dùng là học sinh: không hiện lối sang studio giáo viên.
+  final VoidCallback? onBackToTeacherStudio;
   final String? initialExamId;
 
   const StudentExamRoomScreen({
     super.key,
-    required this.onBackToTeacherStudio,
+    this.onBackToTeacherStudio,
     this.initialExamId,
   });
 
@@ -165,6 +166,21 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
   // =========================================================================
   // GIAI ĐOẠN 1: ĐĂNG KÝ HỌC SINH & THAM GIA PHÒNG THI
   // =========================================================================
+  Widget _retryButton() {
+    return PressEffect(
+      child: ElevatedButton.icon(
+        onPressed: () => setState(() => _stage = 0),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.card,
+          foregroundColor: AppColors.textPrimary,
+          side: BorderSide(color: AppColors.border),
+        ),
+        icon: Icon(Icons.replay, size: 16),
+        label: Text('Làm bài thi khác'),
+      ),
+    );
+  }
+
   Widget _buildStudentRegisterView() {
     final exam = service.exams.firstWhere(
       (e) => e.id == _selectedExamId,
@@ -517,8 +533,8 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
 
                 const SizedBox(height: 12),
 
-                // Nút Quay Về Studio Giáo Viên
-                Center(
+                // Nút Quay Về Studio Giáo Viên (học sinh không thấy)
+                if (widget.onBackToTeacherStudio != null) Center(
                   child: PressEffect(
                     child: TextButton.icon(
                       onPressed: widget.onBackToTeacherStudio,
@@ -1328,8 +1344,11 @@ class _StudentExamRoomScreenState extends State<StudentExamRoomScreen> {
 
               const SizedBox(height: 24),
 
-              // Action Buttons
-              ResponsiveBar(
+              // Action Buttons: học sinh chỉ có nút làm bài khác
+              if (widget.onBackToTeacherStudio == null) Align(
+                alignment: Alignment.centerLeft,
+                child: _retryButton(),
+              ) else ResponsiveBar(
                 breakpoint: 560,
                 leading: PressEffect(
                   child: ElevatedButton.icon(

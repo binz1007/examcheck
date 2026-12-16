@@ -49,6 +49,8 @@ class DataService extends ChangeNotifier {
   StudentAccount? currentStudent;
   List<StudentAccount> registeredStudents = [];
   bool isStudentLoggedIn = false;
+  /// Đang dùng với tư cách học sinh: ẩn các mục chỉ dành cho giáo viên.
+  bool isStudentMode = false;
   List<AssignmentItem> assignments = [];
 
   String selectedClass = 'Lớp 12A1';
@@ -795,6 +797,7 @@ class DataService extends ChangeNotifier {
     registeredTeachers.insert(0, newTeacher);
     currentTeacher = newTeacher;
     isLoggedIn = true;
+    isStudentMode = false;
     notifyListeners();
     return true;
   }
@@ -806,6 +809,7 @@ class DataService extends ChangeNotifier {
     );
     currentTeacher = found;
     isLoggedIn = true;
+    isStudentMode = false;
     notifyListeners();
     return true;
   }
@@ -819,6 +823,7 @@ class DataService extends ChangeNotifier {
     currentTeacher = teacher;
     bankAccountHolder = teacher.name.toUpperCase();
     isLoggedIn = true;
+    isStudentMode = false;
     notifyListeners();
   }
 
@@ -860,6 +865,7 @@ class DataService extends ChangeNotifier {
     registeredStudents.insert(0, newStudent);
     currentStudent = newStudent;
     isStudentLoggedIn = true;
+    isStudentMode = true;
 
     // Tự động bổ sung vào danh sách học sinh của giáo viên nếu chưa có
     final existsInClass = students.any((s) => s.code == code || s.name.toLowerCase() == name.toLowerCase());
@@ -890,12 +896,14 @@ class DataService extends ChangeNotifier {
     );
     currentStudent = found;
     isStudentLoggedIn = true;
+    isStudentMode = true;
     notifyListeners();
     return true;
   }
 
   void logoutStudent() {
     isStudentLoggedIn = false;
+    isStudentMode = false;
     currentStudent = null;
     notifyListeners();
   }
