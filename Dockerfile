@@ -1,7 +1,19 @@
 # ==============================================================================
 # STAGE 1: Build Flutter Web Application
 # ==============================================================================
-FROM ghcr.io/cirruslabs/flutter:stable AS builder
+# Image dựng sẵn ghcr.io/cirruslabs/flutter chỉ có tới Flutter 3.44 (Dart 3.12),
+# còn pubspec cần Dart >= 3.13.4: tự cài Flutter stable 3.50.3 (Dart 3.14).
+FROM debian:bookworm-slim AS builder
+
+ARG FLUTTER_VERSION=3.50.3
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" \
+    | tar -xJ -C /opt \
+    && git config --global --add safe.directory /opt/flutter
+ENV PATH="/opt/flutter/bin:/opt/flutter/bin/cache/dart-sdk/bin:${PATH}"
+RUN flutter config --no-analytics --enable-web && flutter precache --web
 
 WORKDIR /app
 
