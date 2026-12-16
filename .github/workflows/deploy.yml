@@ -146,7 +146,8 @@ jobs:
   docker-and-deploy:
     name: 🐳 Docker Build & Deploy Trigger
     needs: build-and-verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Đẩy lên nhánh nào cũng thử build image để bắt lỗi Dockerfile sớm; chỉ main mới gọi deploy hook
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
 
     steps:
@@ -168,7 +169,7 @@ jobs:
 
       # Trigger Deploy Webhook (Render / Railway / Custom Webhook) nếu có cấu hình
       - name: 🚀 Trigger Render Deploy Hook (Optional)
-        if: env.RENDER_DEPLOY_HOOK_URL != ''
+        if: github.ref == 'refs/heads/main' && env.RENDER_DEPLOY_HOOK_URL != ''
         env:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
@@ -177,7 +178,7 @@ jobs:
           echo "✓ Render deployment triggered successfully!"
 
       - name: 🚀 Trigger Railway Deploy Webhook (Optional)
-        if: env.RAILWAY_DEPLOY_WEBHOOK_URL != ''
+        if: github.ref == 'refs/heads/main' && env.RAILWAY_DEPLOY_WEBHOOK_URL != ''
         env:
           RAILWAY_DEPLOY_WEBHOOK_URL: ${{ secrets.RAILWAY_DEPLOY_WEBHOOK_URL }}
         run: |
