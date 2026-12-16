@@ -1,0 +1,29 @@
+# Git & VCS
+.git/
+.gitignore
+
+# Flutter & Dart build artifacts
+.dart_tool/
+.pub-cache/
+.pub/
+build/
+
+# Unused platform folders for Web deployment
+android/
+ios/
+linux/
+macos/
+windows/
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Logs & temp files
+*.log
+.DS_Store
+.Trash/
+tmp/
