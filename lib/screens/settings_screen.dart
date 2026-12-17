@@ -3,6 +3,9 @@ import '../services/data_service.dart';
 import '../services/educational_ai_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/press_effect.dart';
+import '../config/cloud_config.dart';
+import '../services/app_role.dart';
+import '../services/cloud_api.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -42,6 +45,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = AppColors.isDark;
+    // Học sinh chỉ đổi giao diện và xem tài khoản; AI, Zalo, giám sát thi là việc của giáo viên
+    final isStudent = AppRole.isStudent;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
@@ -76,7 +81,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Cài đặt hệ thống & tích hợp AI engine',
+                            isStudent ? 'Cài đặt' : 'Cài đặt hệ thống & tích hợp AI engine',
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w600,
@@ -85,7 +90,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'Tùy biến mô hình nhận diện phiếu thi, API Keys, kết nối Zalo OA và chế độ giao diện',
+                            isStudent
+                                ? 'Giao diện và tài khoản của bạn'
+                                : 'Tùy biến mô hình nhận diện phiếu thi, API Keys, kết nối Zalo OA và chế độ giao diện',
                             style: TextStyle(fontSize: 13, color: AppColors.textMuted),
                           ),
                         ],
@@ -262,6 +269,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
               const SizedBox(height: 20),
 
+              if (isStudent) _studentAccountCard() else ...[
               // 3. AI ENGINE CONFIGURATION CARD
               Container(
                 padding: const EdgeInsets.all(22),
@@ -473,9 +481,85 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
               ),
+              ],
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  /// Tài khoản học sinh: tên, lớp, mã và nút đăng xuất.
+  Widget _studentAccountCard() {
+    final String name;
+    final List<(String, String)> rows;
+    if (CloudConfig.isConfigured) {
+      final api = CloudApi();
+      name = api.fullName;
+      rows = [('Vai trò', 'Học sinh')];
+    } else {
+      final me = _dataService.currentStudent;
+      name = me?.name ?? 'Học sinh';
+      rows = [
+        ('Mã học sinh', me?.code ?? ''),
+        ('Lớp', me?.className ?? ''),
+        ('Trường', me?.schoolName ?? ''),
+      ];
+    }
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.border, width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.person_outline, size: 20, color: AppColors.textMuted),
+              const SizedBox(width: 8),
+              Text(
+                'Tài khoản',
+                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(name, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
+          const SizedBox(height: 8),
+          for (final (label, value) in rows)
+            if (value.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 120,
+                      child: Text(label, style: TextStyle(fontSize: 13, color: AppColors.textMuted)),
+                    ),
+                    Expanded(
+                      child: Text(value, style: TextStyle(fontSize: 13, color: AppColors.textPrimary)),
+                    ),
+                  ],
+                ),
+              ),
+          const SizedBox(height: 16),
+          PressEffect(
+            child: OutlinedButton.icon(
+              onPressed: () {
+                if (CloudConfig.isConfigured) {
+                  CloudApi().signOut();
+                } else {
+                  _dataService.logoutStudent();
+                }
+              },
+              icon: const Icon(Icons.logout, size: 16),
+              label: const Text('Đăng xuất'),
+            ),
+          ),
+        ],
       ),
     );
   }

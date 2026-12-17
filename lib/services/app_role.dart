@@ -4,9 +4,9 @@ import 'data_service.dart';
 
 /// Ai đang dùng web: học sinh chỉ thấy phần học tập, không thấy công cụ của giáo viên.
 class AppRole {
-  /// Trang 0–7 (tổng quan, chấm bài, soạn đề, điểm danh, học sinh, học phí,
-  /// phân tích, cài đặt) chỉ dành cho giáo viên.
-  static const int firstStudentPage = 8;
+  /// Trang học sinh được mở: điểm danh (3), cài đặt (7), cổng thi (8), EduBot (9),
+  /// lớp học trực tuyến (10). Chấm bài, soạn đề, học sinh, học phí, phân tích là của giáo viên.
+  static const Set<int> studentPages = {3, 7, 8, 9, 10};
 
   /// Có máy chủ thì theo vai trò của tài khoản thật,
   /// bản dùng thử thì theo lần đăng nhập gần nhất (giáo viên hay học sinh).
@@ -18,7 +18,7 @@ class AppRole {
     return DataService().isStudentMode;
   }
 
-  static bool canOpen(int index) => !isStudent || index >= firstStudentPage;
+  static bool canOpen(int index) => !isStudent || studentPages.contains(index);
 
   /// Trang đầu tiên của học sinh: lớp học thật nếu có máy chủ, không thì cổng thi.
   static int get studentHome => CloudConfig.isConfigured ? 10 : 8;

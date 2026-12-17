@@ -761,6 +761,71 @@ class DataService extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ----------------- HỌC SINH TỰ ĐIỂM DANH -----------------
+  /// Mã 6 số đổi cùng mã QR mỗi phút: giáo viên chiếu lên, học sinh nhập để tự điểm danh.
+  String attendanceCode = '';
+  String _previousAttendanceCode = '';
+  DateTime? attendanceCodeIssuedAt;
+
+  void setAttendanceCode(String code) {
+    _previousAttendanceCode = attendanceCode;
+    attendanceCode = code;
+    attendanceCodeIssuedAt = DateTime.now();
+  }
+
+  /// Nhận mã đang hiện, và mã vừa đổi trong 15 giây đầu để ai đang gõ dở không bị từ chối.
+  bool _attendanceCodeMatches(String typed) {
+    if (attendanceCode.isNotEmpty && typed == attendanceCode) return true;
+    final issued = attendanceCodeIssuedAt;
+    return _previousAttendanceCode.isNotEmpty &&
+        typed == _previousAttendanceCode &&
+        issued != null &&
+        DateTime.now().difference(issued) < const Duration(seconds: 15);
+  }
+
+  /// Dòng điểm danh hôm nay của học sinh đang đăng nhập (theo mã học sinh, không có thì theo tên).
+  AttendanceItem? get myAttendance {
+    final me = currentStudent;
+    if (me == null) return null;
+    final inClass = students.where((s) => s.code.toLowerCase() == me.code.toLowerCase());
+    final classId = inClass.isEmpty ? null : inClass.first.id;
+    for (final item in attendanceList) {
+      if (item.studentId == classId) return item;
+    }
+    for (final item in attendanceList) {
+      if (item.studentName.toLowerCase() == me.name.toLowerCase()) return item;
+    }
+    return null;
+  }
+
+  /// Trả về null khi điểm danh được, còn không thì trả về lý do để hiện cho học sinh.
+  String? checkInWithCode(String code) {
+    final me = currentStudent;
+    if (me == null) return 'Bạn cần đăng nhập tài khoản học sinh trước';
+    final typed = code.replaceAll(' ', '');
+    if (!_attendanceCodeMatches(typed)) {
+      return 'Mã không đúng hoặc đã hết hạn. Nhập mã mới đang hiện trên màn hình của giáo viên';
+    }
+    final now = DateTime.now();
+    final time = '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}';
+    final mine = myAttendance;
+    if (mine == null) {
+      attendanceList.add(AttendanceItem(
+        studentId: 'STU_${now.millisecondsSinceEpoch}',
+        studentName: me.name,
+        className: me.className,
+        status: AttendanceStatus.present,
+        checkInTime: time,
+      ));
+    } else {
+      mine.status = AttendanceStatus.present;
+      mine.note = null;
+      mine.checkInTime = time;
+    }
+    notifyListeners();
+    return null;
+  }
+
   // ----------------- GETTERS & STATS -----------------
   int get presentCount => attendanceList.where((a) => a.status == AttendanceStatus.present).length;
   int get lateCount => attendanceList.where((a) => a.status == AttendanceStatus.late).length;

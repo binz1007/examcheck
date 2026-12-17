@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../widgets/responsive_bar.dart';
@@ -6,6 +7,8 @@ import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
 import '../widgets/press_effect.dart';
+import '../services/app_role.dart';
+import 'student_attendance_view.dart';
 
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key});
@@ -28,13 +31,36 @@ class _AttendanceScreenState extends State<AttendanceScreen>
   Timer? _qrTimer;
   static const int _qrSeconds = 60;
   int _qrCountdown = _qrSeconds;
-  String _qrPayload = 'EXAMCHECK_ATTENDANCE_SESSION_882910';
+  String _qrPayload = '';
+  String _code = '';
+  final _random = Random.secure();
+
+  /// Màn này dựng lại khi đổi vai trò: mã còn hạn thì dùng tiếp để không làm sai mã vừa chiếu.
+  void _resumeOrStartSession() {
+    final issued = service.attendanceCodeIssuedAt;
+    final age = issued == null ? _qrSeconds : DateTime.now().difference(issued).inSeconds;
+    if (service.attendanceCode.isEmpty || age >= _qrSeconds) {
+      _newSession();
+      return;
+    }
+    _code = service.attendanceCode;
+    _qrPayload = 'EXAMCHECK_ATTENDANCE_${_code}_${issued!.millisecondsSinceEpoch}';
+    _qrCountdown = _qrSeconds - age;
+  }
+
+  /// Mã 6 số mới cho mỗi phút; mã QR mang cùng mã đó.
+  void _newSession() {
+    _code = (100000 + _random.nextInt(900000)).toString();
+    _qrPayload = 'EXAMCHECK_ATTENDANCE_${_code}_${DateTime.now().millisecondsSinceEpoch}';
+    service.setAttendanceCode(_code);
+  }
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
     service.addListener(_onServiceUpdate);
+    _resumeOrStartSession();
     _startQrTimer();
   }
 
@@ -46,7 +72,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
           _qrCountdown--;
         } else {
           _qrCountdown = _qrSeconds;
-          _qrPayload = 'EXAMCHECK_ATTENDANCE_SESSION_${DateTime.now().millisecondsSinceEpoch}';
+          _newSession();
         }
       });
     });
@@ -67,6 +93,8 @@ class _AttendanceScreenState extends State<AttendanceScreen>
 
   @override
   Widget build(BuildContext context) {
+    // Học sinh chỉ tự điểm danh; màn giáo viên vẫn giữ trong cây để mã tiếp tục đổi mỗi phút
+    if (AppRole.isStudent) return const StudentAttendanceView();
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(24, 20, 24, 96),
       child: Column(
@@ -1079,7 +1107,7 @@ class _AttendanceScreenState extends State<AttendanceScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                'Mã QR tự đổi sau mỗi phút để chống gửi ảnh điểm danh hộ',
+                'Học sinh quét mã QR hoặc nhập mã 6 số ở mục Điểm danh. Mã đổi mỗi phút để chống gửi ảnh điểm danh hộ',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: AppColors.textMuted),
               ),
@@ -1098,6 +1126,22 @@ class _AttendanceScreenState extends State<AttendanceScreen>
                   size: 220,
                   backgroundColor: Colors.white,
                 ),
+              ),
+
+              const SizedBox(height: 16),
+              Text(
+                'Hoặc nhập mã',
+                style: TextStyle(fontSize: 13, color: AppColors.textMuted),
+              ),
+              const SizedBox(height: 4),
+              SelectableText(
+                '${_code.substring(0, 3)} ${_code.substring(3)}',
+                style: AppTheme.withFont(TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 4,
+                  color: AppColors.textPrimary,
+                )),
               ),
 
               const SizedBox(height: 20),

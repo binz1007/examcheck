@@ -136,6 +136,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     'Giao đề, làm bài và xem điểm, lưu theo tài khoản',
   ];
 
+  /// Học sinh không dùng AI, Zalo hay điểm cả lớp: mô tả lại cho đúng phần họ thấy.
+  static const Map<int, String> _studentSubtitles = {
+    3: 'Nhập mã giáo viên đang chiếu để điểm danh',
+    7: 'Giao diện và tài khoản của bạn',
+  };
+
   void _onNavigate(int index) {
     setState(() {
       // Cổng học sinh mẫu nhường chỗ cho lớp học thật khi đã có máy chủ
@@ -197,7 +203,9 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                         // Top App Header
                         AppHeader(
                           title: _pageTitles[_currentIndex],
-                          subtitle: _pageSubtitles[_currentIndex],
+                          subtitle: isStudent && _studentSubtitles.containsKey(_currentIndex)
+                              ? _studentSubtitles[_currentIndex]!
+                              : _pageSubtitles[_currentIndex],
                           onQuickAction: _handleQuickAction,
                           quickActionLabel: _currentIndex == 1 ? 'Quét phiếu mới' : 'Chấm bài',
                           onNavigateToStudentPortal: () => _onNavigate(8),
@@ -217,11 +225,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
                               DashboardScreen(onNavigateTab: _onNavigate),
                               const AiGradingScreen(),
                               AiExamCreatorScreen(onNavigateTab: _onNavigate),
-                              const AttendanceScreen(),
+                              // Khoá theo vai trò: đổi giáo viên/học sinh thì hai màn này dựng lại đúng phần
+                              AttendanceScreen(key: ValueKey('attendance-$isStudent')),
                               const StudentManagementScreen(),
                               const TuitionScreen(),
                               const AnalyticsScreen(),
-                              const SettingsScreen(),
+                              SettingsScreen(key: ValueKey('settings-$isStudent')),
                               StudentExamRoomScreen(
                                 onBackToTeacherStudio: isStudent ? null : () => _onNavigate(0),
                               ),
