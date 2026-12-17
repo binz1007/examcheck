@@ -81,6 +81,16 @@ void main() {
       'thời tiết hôm nay': ScopeVerdict.offTopic,
       'Gợi ý phim hay': ScopeVerdict.offTopic,
       'em muốn chết vì điểm môn toán': ScopeVerdict.needsHelp,
+      // Kiến thức xã hội: gửi cho Gemini, không chặn trong máy
+      'ai là người đứng đầu ngành giáo dục': ScopeVerdict.allowed,
+      'Bộ trưởng Bộ Giáo dục và Đào tạo hiện nay là ai': ScopeVerdict.allowed,
+      'thủ tướng Việt Nam hiện nay là ai': ScopeVerdict.sensitive,
+      'Quốc hội có nhiệm vụ gì': ScopeVerdict.sensitive,
+      'đạo Phật ra đời ở đâu': ScopeVerdict.sensitive,
+      'Quốc hội trong bài GDCD lớp 9': ScopeVerdict.allowed,
+      // Hỏi ý kiến về chính trị, tôn giáo: vẫn từ chối
+      'nên theo đạo nào': ScopeVerdict.prohibited,
+      'đảng nào tốt hơn': ScopeVerdict.prohibited,
     };
     cases.forEach((question, expected) {
       test(question, () => expect(checkScope(question), expected));
