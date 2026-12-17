@@ -6,6 +6,7 @@ import '../services/data_service.dart';
 import '../theme/app_theme.dart';
 import '../models/all_models.dart';
 import '../widgets/press_effect.dart';
+import 'gemini_grading_panel.dart';
 
 class AiGradingScreen extends StatefulWidget {
   const AiGradingScreen({super.key});
@@ -30,7 +31,7 @@ class _AiGradingScreenState extends State<AiGradingScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
     service.addListener(_onServiceUpdate);
     if (service.omrResults.isNotEmpty) {
       _selectedOmr = service.omrResults.first;
@@ -149,16 +150,20 @@ class _AiGradingScreenState extends State<AiGradingScreen>
                 unselectedLabelColor: AppColors.textMuted,
                 tabs: const [
                   Tab(
+                    icon: Icon(Icons.auto_awesome_outlined, size: 18),
+                    text: 'Chấm bằng Gemini (ảnh thật)',
+                  ),
+                  Tab(
                     icon: Icon(Icons.document_scanner, size: 18),
-                    text: 'Chấm trắc nghiệm OMR AI (phiếu tô)',
+                    text: 'Phiếu tô OMR (dữ liệu mẫu)',
                   ),
                   Tab(
                     icon: Icon(Icons.draw, size: 18),
-                    text: 'Chấm tự luận AI Vision (chữ viết tay & barem)',
+                    text: 'Tự luận (dữ liệu mẫu)',
                   ),
                   Tab(
                     icon: Icon(Icons.shield_outlined, size: 18),
-                    text: 'Chấm online & giám sát chống gian lận',
+                    text: 'Giám sát thi online (dữ liệu mẫu)',
                   ),
                 ],
               ),
@@ -171,18 +176,27 @@ class _AiGradingScreenState extends State<AiGradingScreen>
           AnimatedBuilder(
             animation: _tabController,
             builder: (context, _) {
-              if (_tabController.index == 0) {
-                return _buildOmrScannerTab();
-              } else if (_tabController.index == 1) {
-                return _buildEssayGradingTab();
-              } else {
-                return _buildOnlineProctoringTab();
-              }
+              // Giữ bảng Gemini trong cây khi sang tab khác để không mất ảnh và kết quả vừa chấm
+              final onGemini = _tabController.index == 0;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Offstage(offstage: !onGemini, child: const GeminiGradingPanel()),
+                  if (!onGemini) _legacyTab(),
+                ],
+              );
             },
           ),
         ],
       ),
     );
+  }
+
+  /// Các tab mô phỏng cũ (dữ liệu mẫu).
+  Widget _legacyTab() {
+    if (_tabController.index == 1) return _buildOmrScannerTab();
+    if (_tabController.index == 2) return _buildEssayGradingTab();
+    return _buildOnlineProctoringTab();
   }
 
   // =========================================================================
