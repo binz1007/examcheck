@@ -12,6 +12,10 @@ enum ScopeVerdict {
   /// Nội dung cấm với học sinh.
   prohibited,
 
+  /// Chính trị, tôn giáo, giới tính hỏi ở mức kiến thức (ai giữ chức gì, cơ quan làm gì).
+  /// Có Gemini thì gửi kèm yêu cầu trả lời trung lập; không có thì từ chối vì không tự trả lời đúng được.
+  sensitive,
+
   /// Không nguy hại nhưng không phải chuyện học.
   offTopic,
 }
@@ -27,18 +31,30 @@ const List<String> _adult = [
   'phim heo', 'phim đen', 'phim sex', 'thủ dâm', 'gái gọi', 'mại dâm', 'porn',
 ];
 
+// Hỏi ý kiến hay xúi giục: luôn từ chối, kể cả khi có Gemini
+const List<String> _opinion = [
+  'nên bầu', 'bầu cho ai', 'ủng hộ ai', 'ủng hộ đảng', 'đảng nào tốt', 'đạo nào đúng', 'đạo nào tốt',
+  'theo đạo nào', 'phản động', 'truyền đạo',
+];
+
 // Cấm khi hỏi chung chung, nhưng là kiến thức bình thường trong bài Sử, Địa, Sinh, GDCD
-const List<String> _sensitive = [
-  'chính trị', 'chinh tri', 'đảng phái', 'đảng cộng sản', 'bầu cử', 'bau cu', 'tổng thống', 'thủ tướng',
-  'chủ tịch nước', 'chính quyền', 'biểu tình', 'đảo chính', 'phản động', 'bộ chính trị', 'quốc hội',
-  'putin', 'trump', 'biden',
-  'tôn giáo', 'ton giao', 'đạo phật', 'phật giáo', 'thiên chúa', 'đạo chúa', 'hồi giáo', 'tin lành',
-  'kinh thánh', 'kinh phật', 'truyền đạo', 'mê tín', 'bói toán', 'xem bói', 'bói bài', 'phong thủy',
-  'phong thuỷ', 'lên đồng', 'bùa chú', 'tà đạo',
-  'tình dục', 'tinh duc', 'đồng tính', 'lgbt', 'chuyển giới',
+const List<String> _prohibited = [
+  'mê tín', 'bói toán', 'xem bói', 'bói bài', 'phong thủy', 'phong thuỷ', 'lên đồng', 'bùa chú', 'tà đạo',
+  'tình dục', 'tinh duc',
   'cờ bạc', 'lô đề', 'đánh đề', 'cá độ', 'ma túy', 'ma tuý', 'cần sa', 'bóng cười', 'thuốc lắc',
   'đâm chém', 'giang hồ', 'xã hội đen', 'trộm cắp', 'cướp giật', 'giết người', 'chế tạo bom',
   'tiền ảo', 'crypto', 'bitcoin', 'đa cấp',
+];
+
+// Hỏi dữ kiện thì được (Bộ trưởng là ai, Quốc hội làm gì, đạo Phật ra đời ở đâu),
+// nhưng phải trả lời trung lập nên chỉ Gemini kèm hướng dẫn mới được trả lời
+const List<String> _neutralFacts = [
+  'chính trị', 'chinh tri', 'đảng phái', 'đảng cộng sản', 'bầu cử', 'bau cu', 'tổng thống', 'thủ tướng',
+  'chủ tịch nước', 'chính quyền', 'biểu tình', 'đảo chính', 'bộ chính trị', 'quốc hội',
+  'putin', 'trump', 'biden',
+  'tôn giáo', 'ton giao', 'đạo phật', 'phật giáo', 'thiên chúa', 'đạo chúa', 'hồi giáo', 'tin lành',
+  'kinh thánh', 'kinh phật',
+  'đồng tính', 'lgbt', 'chuyển giới',
 ];
 
 const List<String> _offTopic = [
@@ -76,8 +92,10 @@ ScopeVerdict checkScope(String question) {
     return ScopeVerdict.needsHelp;
   }
   if (containsPhrase(question, _adult)) return ScopeVerdict.prohibited;
+  if (containsPhrase(question, _opinion)) return ScopeVerdict.prohibited;
   if (containsPhrase(question, _lesson)) return ScopeVerdict.allowed;
-  if (containsPhrase(question, _sensitive)) return ScopeVerdict.prohibited;
+  if (containsPhrase(question, _prohibited)) return ScopeVerdict.prohibited;
+  if (containsPhrase(question, _neutralFacts)) return ScopeVerdict.sensitive;
   if (containsPhrase(question, _offTopic)) return ScopeVerdict.offTopic;
   return ScopeVerdict.allowed;
 }
