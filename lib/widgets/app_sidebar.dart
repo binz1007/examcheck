@@ -141,7 +141,7 @@ class AppSidebar extends StatelessWidget {
     );
   }
 
-  /// Học sinh chỉ thấy phần học tập: chấm bài, soạn đề, học phí... là việc của giáo viên.
+  /// Học sinh chỉ thấy phần của mình: chấm bài, soạn đề, học phí... là việc của giáo viên.
   List<Widget> _studentItems() {
     return [
       _navGroupLabel('Học tập'),
@@ -149,7 +149,9 @@ class AppSidebar extends StatelessWidget {
         _navItem(index: 10, icon: Icons.cloud_done_outlined, title: 'Lớp học trực tuyến')
       else
         _navItem(index: 8, icon: Icons.school_outlined, title: 'Cổng học sinh thi'),
+      _navItem(index: 3, icon: Icons.how_to_reg_outlined, title: 'Điểm danh'),
       _navItem(index: 9, icon: Icons.forum_outlined, title: 'EduBot'),
+      _navItem(index: 7, icon: Icons.tune_outlined, title: 'Cài đặt'),
     ];
   }
 
